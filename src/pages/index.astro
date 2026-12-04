@@ -1,5 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import VideoSlot from '../components/VideoSlot.astro';
 import { site, services, whatsappHref, telHref } from '../config/site';
 import { buildWhatsAppMessage } from '../lib/whatsapp';
 
@@ -20,22 +22,13 @@ const businesses = services.filter((s) => s.audience === 'businesses');
   current="home"
 >
   <section class="container ledge" aria-labelledby="hero-title">
-    <figure
-      class="photo ledge__field"
-      data-slot="hero"
-      data-alt="A room in a home SG Cleaning has just deep cleaned, in daylight, empty and bright"
-    >
-      <img
-        src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/D%C3%BClmen%2C_Alte_Brennerei_L%C3%B6hning_--_2015_--_8602-6.jpg/1280px-D%C3%BClmen%2C_Alte_Brennerei_L%C3%B6hning_--_2015_--_8602-6.jpg"
-        srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/D%C3%BClmen%2C_Alte_Brennerei_L%C3%B6hning_--_2015_--_8602-6.jpg/960px-D%C3%BClmen%2C_Alte_Brennerei_L%C3%B6hning_--_2015_--_8602-6.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/D%C3%BClmen%2C_Alte_Brennerei_L%C3%B6hning_--_2015_--_8602-6.jpg/1280px-D%C3%BClmen%2C_Alte_Brennerei_L%C3%B6hning_--_2015_--_8602-6.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/D%C3%BClmen%2C_Alte_Brennerei_L%C3%B6hning_--_2015_--_8602-6.jpg/1920px-D%C3%BClmen%2C_Alte_Brennerei_L%C3%B6hning_--_2015_--_8602-6.jpg 1920w"
-        sizes="(min-width: 90rem) 1312px, 100vw"
-        width="3149"
-        height="4728"
-        alt="An empty white room with one arched window at its end"
-        style="object-position: 55% 78%"
-        fetchpriority="high"
-      />
-    </figure>
+    <Photo
+      slot="hero"
+      class="ledge__field"
+      want="A room in a home SG Cleaning has just deep cleaned, in daylight, empty and bright"
+      sizes="(min-width: 90rem) 1312px, 100vw"
+      eager
+    />
     <div class="grid ledge__text">
       <h1 id="hero-title">Deep cleaning for homes and offices.</h1>
       <div class="ledge__side">
@@ -82,28 +75,18 @@ const businesses = services.filter((s) => s.audience === 'businesses');
             <h3>We bring everything</h3>
             <p>A trained, verified team arrives with its own machines and products.</p>
           </div>
-          <figure
-            class="stage__object photo"
-            data-slot="kit"
-            data-alt="The SG Cleaning team unloading or using its own cleaning machines at a job"
-          >
-            <img
-              src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/High-Pressure-Cleaning-with-Personal-Protective-Equipment-01.jpg/1280px-High-Pressure-Cleaning-with-Personal-Protective-Equipment-01.jpg"
-              srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/High-Pressure-Cleaning-with-Personal-Protective-Equipment-01.jpg/960px-High-Pressure-Cleaning-with-Personal-Protective-Equipment-01.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/High-Pressure-Cleaning-with-Personal-Protective-Equipment-01.jpg/1280px-High-Pressure-Cleaning-with-Personal-Protective-Equipment-01.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/High-Pressure-Cleaning-with-Personal-Protective-Equipment-01.jpg/1920px-High-Pressure-Cleaning-with-Personal-Protective-Equipment-01.jpg 1920w"
-              sizes="(min-width: 60rem) 50vw, 100vw"
-              width="3758"
-              height="2505"
-              alt="A worker in waterproofs cleaning with a pressure washer"
-              style="object-position: 40% 50%"
-              loading="lazy"
-            />
-          </figure>
+          <Photo
+            slot="kit"
+            class="stage__object"
+            want="The SG Cleaning team unloading or using its own cleaning machines at a job"
+            sizes="(min-width: 60rem) 50vw, 100vw"
+          />
         </li>
 
         <li class="stage stage--wide">
           <div class="stage__text">
             <h3>Room by room</h3>
-            <p>Every service follows a checklist, so nothing depends on memory.</p>
+            <p>Eleven services, each with its own checklist, so nothing depends on memory.</p>
             <p><a class="textlink" href="/services">See every checklist</a></p>
           </div>
           <div class="stage__object" data-switch>
@@ -112,23 +95,21 @@ const businesses = services.filter((s) => s.audience === 'businesses');
               <button type="button" role="tab" id="tab-business" aria-controls="panel-business" aria-selected="false" tabindex="-1">For businesses</button>
             </div>
             <div class="panel" role="tabpanel" id="panel-homes" aria-labelledby="tab-homes">
-              <ul class="rows">
+              <ul class="rows rows--compact">
                 {homes.map((s) => (
                   <li>
-                    <h4>{s.name}</h4>
-                    <p>{s.line}</p>
-                    <a class="textlink" href={`/contact?service=${s.id}#book`}>Book this</a>
+                    <h4><a href={`/services#${s.id}`}>{s.name}</a></h4>
+                    <a class="textlink" href={`/contact?service=${s.id}#book`} aria-label={`Book this: ${s.name}`}>Book this</a>
                   </li>
                 ))}
               </ul>
             </div>
             <div class="panel" role="tabpanel" id="panel-business" aria-labelledby="tab-business">
-              <ul class="rows">
+              <ul class="rows rows--compact">
                 {businesses.map((s) => (
                   <li>
-                    <h4>{s.name}</h4>
-                    <p>{s.line}</p>
-                    <a class="textlink" href={`/contact?service=${s.id}#book`}>Book this</a>
+                    <h4><a href={`/services#${s.id}`}>{s.name}</a></h4>
+                    <a class="textlink" href={`/contact?service=${s.id}#book`} aria-label={`Book this: ${s.name}`}>Book this</a>
                   </li>
                 ))}
               </ul>
@@ -136,6 +117,17 @@ const businesses = services.filter((s) => s.audience === 'businesses');
           </div>
         </li>
       </ol>
+    </div>
+  </section>
+
+  <section class="section watch" aria-labelledby="watch-title">
+    <div class="container grid">
+      <div class="head">
+        <h2 id="watch-title">See a deep clean</h2>
+        <p class="lead">A whole home deep clean, start to finish.</p>
+        <p><a class="textlink" href="/services">See every service</a></p>
+      </div>
+      <VideoSlot slot="home-video" />
     </div>
   </section>
 

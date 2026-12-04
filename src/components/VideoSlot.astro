@@ -1,0 +1,38 @@
+---
+// A video slot. Until a real video is set in src/config/media.ts, it shows a stand-in poster
+// and says the video is coming. Once `src` is set, it plays SG Cleaning's own video (never autoplays).
+import { videos, srcsetFor, type VideoSlot } from '../config/media';
+
+interface Props {
+  slot: VideoSlot;
+  class?: string;
+  sizes?: string;
+}
+
+const { slot, class: className = '', sizes = '(min-width: 60rem) 55vw, 100vw' } = Astro.props;
+const v = videos[slot];
+const p = v.poster;
+---
+<figure class:list={['video', className]} data-video-slot={slot}>
+  {v.src ? (
+    <div class="photo video__frame">
+      <video controls preload="none" playsinline poster={p.src} width={p.width} height={p.height} aria-label={v.label}>
+        <source src={v.src} type="video/mp4" />
+      </video>
+    </div>
+  ) : (
+    <div class="photo video__frame" data-slot={`video-${slot}`} data-alt={p.alt}>
+      <img
+        src={p.src}
+        srcset={srcsetFor(p)}
+        sizes={sizes}
+        width={p.width}
+        height={p.height}
+        alt={p.alt}
+        style={p.position ? `object-position: ${p.position}` : undefined}
+        loading="lazy"
+      />
+    </div>
+  )}
+  <figcaption class="caption">{v.src ? v.label : `Video coming soon: ${v.label.toLowerCase()}.`}</figcaption>
+</figure>

@@ -32,7 +32,12 @@ import { site, services, whatsappHref } from '../config/site';
     <label for="bf-service">Service</label>
     <select id="bf-service" name="service" required aria-describedby="bf-service-help">
       <option value="">Choose a service</option>
-      {services.map((s) => <option value={s.name} data-id={s.id}>{s.name}</option>)}
+      <optgroup label="Homes">
+        {services.filter((s) => s.audience === 'homes').map((s) => <option value={s.name} data-id={s.id}>{s.name}</option>)}
+      </optgroup>
+      <optgroup label="Businesses">
+        {services.filter((s) => s.audience === 'businesses').map((s) => <option value={s.name} data-id={s.id}>{s.name}</option>)}
+      </optgroup>
     </select>
     <p class="field__help" id="bf-service-help" aria-live="polite"></p>
   </div>

@@ -45,57 +45,196 @@ Noida · Greater Noida · Indirapuram. Only these three areas for now.
 
 ## 2. Services (`/services`)
 
-**Intro:** Four kinds of deep clean. No prices here: every space is different, so we quote after a quick message.
+**Headline:** Deep cleaning, room by room. **Lead:** Every space is different, so we quote after a quick message. No prices.
 
-One section per service, each with: what's included · who it's for · a photo slot · **Get a quote on WhatsApp** (pre-filled with the service name).
+**Jump list** under the headline: the four groups, each with links to its services.
 
-### Home deep clean
-**For:** moving in or out, before a festival or guests, or the clean the weekly help doesn't cover.
+Then one chapter per group (heading and one line), and one section per service: who it's for · **Get a quote on WhatsApp** (pre-filled with the service name) · photo or video slot where listed · what's included · "The exact scope is confirmed in your quote."
+
+The lists below mirror `src/config/site.ts`, which is the source the site reads. Change them there.
+
+### Whole home
+
+Every room in one visit.
+
+#### Home deep clean (`#home`)
+
+Every room, top to bottom, including the corners a weekly clean skips.
+
+**For:** Before a festival or guests, or the clean the weekly help doesn’t cover. 1BHK to villas.
+
+**Media:** video slot `home`
+
 - Ceilings and walls dusted, cobwebs removed
 - Fans, lights and switchboards wiped
 - Doors, door frames and handles cleaned
-- Windows, glass and window grilles cleaned from inside
+- Windows, glass and grilles cleaned from inside
 - Wardrobes and cabinets wiped outside (inside when empty)
 - Furniture dusted and wiped
 - Floors machine-scrubbed and mopped, skirting cleaned
 - Balcony swept, scrubbed and railings wiped
-- Kitchen and bathrooms included (as below)
+- Kitchen and bathrooms included
 
-### Kitchen & bathroom
-**For:** kitchens with built-up grease, bathrooms with hard-water stains.
-- **Kitchen:**
-  - Hob and countertop degreased
-  - Chimney and exhaust fan cleaned outside
-  - Cabinets wiped outside (inside when empty)
-  - Sink and taps descaled
-  - Tiles and grout scrubbed
-  - Fridge, microwave and other appliances wiped outside
-- **Bathroom:**
-  - Toilet, washbasin and taps descaled
-  - Tiles and grout scrubbed
-  - Shower glass and mirrors cleaned
-  - Geyser and exhaust fan wiped outside
-  - Floor scrubbed and drains cleared of surface buildup
+#### Move-in & move-out (`#move`)
 
-### Sofa, carpet & mattress
-**For:** homes with children or pets, or after a spill or a season of use.
-- Sofas and fabric chairs vacuumed and shampooed
+An empty flat cleaned inside every cupboard, before the keys change hands.
+
+**For:** Moving in or out, handing a rental back, or after painting, renovation or construction.
+
+- Every room cleaned top to bottom while it’s empty
+- Inside every wardrobe, cabinet, drawer and shelf
+- Paint, cement and plaster marks lifted from floors, glass and fittings
+- Construction dust cleared from ledges, grilles, fans and lights
+- Kitchen and bathrooms deep cleaned
+- Window frames, tracks and grilles cleaned
+- Floors machine-scrubbed and mopped
+- Balcony and utility area scrubbed
+
+### Rooms and fabrics
+
+One room or one kind of furniture, done in depth.
+
+#### Kitchen deep clean (`#kitchen`)
+
+Grease off the chimney, the hob and every cabinet door.
+
+**For:** Kitchens with built-up grease, oil and smoke stains.
+
+**Media:** photo slot `kitchen`
+
+- Chimney cleaned outside, filters soaked and degreased
+- Gas stove, hob and burners degreased
+- Oven and microwave cleaned inside and out
+- Fridge cleaned inside and out (emptied before we arrive)
+- Cabinets and drawers wiped outside (inside when empty)
+- Countertop, tiles and backsplash degreased
+- Sink and taps descaled, drain cleared of surface buildup
+- Exhaust fan, lights and switchboards cleaned
+- Floor scrubbed and mopped
+
+#### Bathroom deep clean (`#bathroom`)
+
+Scale off the taps, tiles back to their colour.
+
+**For:** Bathrooms with hard-water stains, yellowed grout or soap scum.
+
+- Toilet and commode scrubbed inside and out
+- Washbasin, taps and shower fittings descaled
+- Wall and floor tiles scrubbed, grout cleaned
+- Hard-water marks and soap scum removed
+- Shower glass, partitions and mirrors cleaned
+- Bathtub cleaned, where there is one
+- Exhaust fan and geyser wiped outside
+- Floor traps and drains cleared of surface buildup
+
+#### Sofa & upholstery (`#sofa`)
+
+Fabric and leather cleaned where they’re used every day.
+
+**For:** Homes with children or pets, or after a spill or a season of use.
+
+**Media:** photo slot `sofa`
+
+- Fabric sofas vacuumed and shampooed
+- Leather sofas cleaned and conditioned
+- Recliners and sofa-cum-beds
+- Dining chairs and office chairs
+- Cushions and headboards
+- Spot treatment of stains
+- Pet hair lifted from fabric
+
+#### Carpet, mattress & curtains (`#carpet`)
+
+The fabrics you sleep on, walk on and draw every day.
+
+**For:** Before winter, or when dust has built up in the fabric.
+
 - Carpets and rugs vacuumed and shampooed
 - Mattresses vacuumed and shampooed, both sides
+- Curtains vacuumed and cleaned on the rod
+- Blinds wiped slat by slat
 - Spot treatment of stains
-- Dining chair cushions cleaned
 
-### Office & commercial
-**For:** offices and shops, cleaned outside working hours where possible.
+### Floors, glass and tanks
+
+Work that needs its own machines.
+
+#### Floor & marble polishing (`#floor`)
+
+Dull stone and wood brought back to a shine with polishing machines.
+
+**For:** Marble or granite that has gone dull, scratched wooden floors, or stained grout.
+
+**Media:** video slot `floor`
+
+- Marble floors ground, polished and buffed
+- Granite floors polished
+- Wooden floors cleaned and polished
+- Tile floors machine-scrubbed
+- Grout cleaned and restored
+- Stains lifted from stone where possible
+
+#### Water tank cleaning (`#water-tank`)
+
+Overhead and underground tanks emptied, scrubbed and refilled.
+
+**For:** Houses, building societies and businesses with their own water storage.
+
+- Overhead tanks, plastic or concrete
+- Underground tanks and sumps
+- Tank drained and sludge removed
+- Walls and floor of the tank scrubbed
+- Rinsed clean before refilling
+- Lid and surrounding area cleaned
+
+#### Windows, glass & balcony (`#windows`)
+
+Glass, frames and railings, the parts of a home that face the weather.
+
+**For:** After the dust and monsoon seasons, or for glass a weekly clean can’t reach.
+
+- Window glass cleaned inside, and outside where it can be reached safely
+- Window frames and sliding tracks cleaned
+- Mosquito mesh removed where possible and washed
+- Grilles and balcony railings scrubbed
+- Balcony floor and walls pressure-washed
+- Glass doors and partitions cleaned
+
+### For businesses
+
+Offices, shops, clinics, schools and kitchens.
+
+#### Office & commercial (`#office`)
+
+Offices, shops, clinics and schools cleaned around your working hours.
+
+**For:** Offices, shops, showrooms, clinics and schools. Once, or weekly or monthly on contract.
+
 - Desks, workstations and chairs wiped
+- Conference rooms and reception cleaned
 - Glass partitions, doors and windows cleaned
 - Floors machine-scrubbed and mopped
+- Office carpets and chairs shampooed
 - Washrooms deep cleaned
-- Pantry: counters, sink and appliances outside
+- Pantry and cafeteria counters, sink and appliances outside
 - Fans, lights and switchboards wiped
-- Dusting of shelves, cabinets and reception areas
+- Shelves, cabinets and display areas dusted
 
-**Under every list:** *The exact scope is confirmed in your quote.* This keeps the lists honest when a job differs.
+#### Restaurant & commercial kitchen (`#restaurant`)
+
+Grease cleared from hoods, equipment and floors, outside service hours.
+
+**For:** Restaurants, cafés, cloud kitchens, canteens and hotel kitchens.
+
+- Exhaust hoods and filters degreased
+- Cooking ranges, tandoor surrounds and fryers cleaned outside
+- Steel counters, shelves and sinks degreased
+- Wall tiles and backsplash scrubbed
+- Floors and floor drains scrubbed
+- Dining area tables, chairs and floors cleaned
+- Washrooms deep cleaned
+
+**Closing band:** Not sure which one you need? Describe the space on WhatsApp and we'll suggest the right clean. Businesses can book weekly or monthly visits on contract.
 
 ---
 
@@ -128,6 +267,9 @@ Noida · Greater Noida · Indirapuram
 ---
 
 ## Decisions (from your review)
+
+- **Services widened (4 Dec 2026):** eleven services in four groups. Confirmed offered: move-in and move-out (and after renovation), floor and marble polishing, windows, glass and balcony, water tanks, curtains, blinds and chairs, chimney and appliances, restaurants, clinics, schools, shops and contracts. Not offered, so never on the site: sanitisation or disinfection, mould, odour treatment.
+- **Home page:** the "Room by room" tabs list every service by name, linking to its section; a "See a deep clean" section holds the home video slot.
 - **"What's included" lists:** confirmed, and expanded with what other deep-cleaning sites typically include.
 - **Areas:** only Noida, Greater Noida and Indirapuram for now; more later.
 - **Timing line:** "Same-day and next-day slots available."
