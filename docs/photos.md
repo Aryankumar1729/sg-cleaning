@@ -8,7 +8,7 @@ Every stand-in and video slot is set in one file: `src/config/media.ts`.
 
 | Slot | Where it shows | What to photograph | Shape |
 |---|---|---|---|
-| `hero` | Home page, top, full width | A room you've just deep cleaned, in daylight: empty, bright, floor visible | Landscape, at least 2400px wide |
+| `hero` | Home page, behind the headline, full width | Your team at work in a bright room, in daylight, with the work on the right and calm space on the left for the headline | Landscape, at least 2400px wide |
 | `kit` | Home page, stage 3 "We bring everything" | Your team with its machines at a job (from behind or side-on, no faces needed) | 4:3 landscape |
 | `kitchen` | Services, Kitchen deep clean | A hob, chimney and counter right after a clean | 16:9 landscape |
 | `sofa` | Services, Sofa & upholstery | A sofa just shampooed, or the machine at work on it | 16:9 landscape |

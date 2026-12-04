@@ -20,9 +20,10 @@ const groupCards = groups.map((g) => ({ ...g, items: services.filter((s) => s.gr
   description={site.description}
   current="home"
 >
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="container">
-      <QuoteBuilder>
+  <section class="hero hero--photo" aria-labelledby="hero-title">
+    <Photo slot="hero" class="hero__photo" want="A room SG Cleaning is deep cleaning, in daylight, with the work on the right and calm space on the left" sizes="100vw" eager />
+    <div class="container hero__inner">
+      <QuoteBuilder onPhoto>
         <h1 id="hero-title">Deep cleaning, booked on WhatsApp</h1>
         <p class="lead">Homes and businesses across {site.areas.slice(0, -1).join(', ')} and {site.areas.at(-1)}.</p>
       </QuoteBuilder>

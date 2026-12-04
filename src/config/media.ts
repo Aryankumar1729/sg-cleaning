@@ -31,12 +31,12 @@ export type PhotoSlot = 'hero' | 'kit' | 'kitchen' | 'sofa';
 
 export const photos: Record<PhotoSlot, Picture> = {
   hero: {
-    src: commons('4/47/D%C3%BClmen%2C_Alte_Brennerei_L%C3%B6hning_--_2015_--_8602-6.jpg/1280px-D%C3%BClmen%2C_Alte_Brennerei_L%C3%B6hning_--_2015_--_8602-6.jpg'),
-    width: 3149,
-    height: 4728,
-    alt: 'An empty white room with one arched window at its end',
-    position: '55% 78%',
-    credit: { author: 'Dietmar Rabich', href: 'https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Alte_Brennerei_L%C3%B6hning_--_2015_--_8602-6.jpg', license: 'CC BY-SA 4.0' },
+    src: commons('7/72/Cleaning_a_coffee_table_at_home_with_cleaning_supplies_and_worn_furniture.jpg/1280px-Cleaning_a_coffee_table_at_home_with_cleaning_supplies_and_worn_furniture.jpg'),
+    width: 6048,
+    height: 4032,
+    alt: 'A gloved hand wiping a coffee table with a cloth and spray in a sunlit living room',
+    position: '68% 45%',
+    credit: { author: 'Shixart1985', href: 'https://commons.wikimedia.org/wiki/File:Cleaning_a_coffee_table_at_home_with_cleaning_supplies_and_worn_furniture.jpg', license: 'CC BY 2.0' },
   },
   kit: {
     src: commons('2/20/High-Pressure-Cleaning-with-Personal-Protective-Equipment-01.jpg/1280px-High-Pressure-Cleaning-with-Personal-Protective-Equipment-01.jpg'),

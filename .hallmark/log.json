@@ -3,6 +3,31 @@
   "shape": "Message Builder",
   "theme": "custom",
   "axes": "light/geometric-sans/chromatic-teal",
+  "hero": "Quote builder over a full-bleed photo with a teal-ink scrim",
+  "nav": "light top bar + floating WhatsApp/Call",
+  "footer": "light mint columns",
+  "imagery": "photographs (stand-ins) and video slots",
+  "photos": [
+   "Cleaning_a_coffee_table_at_home",
+   "kitchen",
+   "sofa"
+  ],
+  "entry": "none",
+  "signature": "the tick, which adds a service to the message",
+  "waived": [
+   "59",
+   "77",
+   "49b"
+  ],
+  "prompt": "take the photo hero and floating call/WhatsApp buttons from a reference site",
+  "mode": "redesign",
+  "depth": "restyle",
+  "date": "2026-12-04"
+ },
+ {
+  "shape": "Message Builder",
+  "theme": "custom",
+  "axes": "light/geometric-sans/chromatic-teal",
   "hero": "Quote builder (chips + live WhatsApp bubble)",
   "nav": "light top bar",
   "footer": "light mint columns",

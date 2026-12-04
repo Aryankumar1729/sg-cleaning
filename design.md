@@ -38,6 +38,10 @@ The spacing and type scales, easings and durations live in `tokens.css`. Page ru
 - Only the message card carries a shadow. No borders plus shadows, no gradients, no glows.
 - Teal marks actions, ticks and current states. It never paints a whole section.
 
+## Hero and quick contact
+- Home hero: a full-bleed photograph (`hero` slot) under a teal-ink scrim (`--color-scrim`), darkest on the left where the white text and chips sit. Only the message card is white on it.
+- Quick contact: round WhatsApp (teal) and Call (white) buttons, 56px, fixed bottom right with a soft neutral shadow. They step aside while the hero or the booking form's send button is on screen.
+
 ## Content rules
 - Short pages: a checklist stays closed behind "What’s included" until asked for.
 - Icons: inline Lucide line icons (`src/components/Icon.astro`), one size per context, coloured by their text.

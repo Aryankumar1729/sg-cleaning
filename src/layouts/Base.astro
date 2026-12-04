@@ -1,6 +1,7 @@
 ---
 import '../styles/site.css';
 import Icon from '../components/Icon.astro';
+import QuickContact from '../components/QuickContact.astro';
 import { site, telHref, whatsappHref } from '../config/site';
 import { standInCredits } from '../config/media';
 
@@ -47,6 +48,8 @@ const { title, description, current } = Astro.props;
     <main id="main">
       <slot />
     </main>
+
+    <QuickContact />
 
     <footer class="foot">
       <div class="container">

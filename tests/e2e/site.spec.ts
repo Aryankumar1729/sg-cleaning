@@ -60,6 +60,7 @@ test('the hero shows its headline, the ticks and Send without scrolling', async 
   await page.setViewportSize(isMobile ? { width: 375, height: 812 } : { width: 1280, height: 800 });
   await page.goto('/');
   const hero = page.locator('.hero');
+  await expect(hero.locator('.hero__photo img')).toBeVisible();
   await expect(hero.getByRole('heading', { level: 1 })).toBeInViewport();
   await expect(hero.locator('label.chip').first()).toBeInViewport();
   if (!isMobile) await expect(hero.getByRole('link', { name: 'Send on WhatsApp' })).toBeInViewport();
@@ -75,6 +76,30 @@ test('the nav reaches every page', async ({ page, isMobile }) => {
   await expect(page).toHaveURL(/\/contact$/);
   await page.getByRole('link', { name: 'SG Cleaning, home' }).first().click();
   await expect(page).toHaveURL(/\/$/);
+});
+
+test.describe('floating call and WhatsApp buttons', () => {
+  const quick = (page: Page) => page.getByRole('group', { name: 'Quick contact' });
+
+  test('show on the services page with working links', async ({ page }) => {
+    await page.goto('/services');
+    await expect(quick(page).getByRole('link', { name: 'Chat on WhatsApp' })).toBeVisible();
+    await expect(quick(page).getByRole('link', { name: 'Chat on WhatsApp' })).toHaveAttribute('href', /^https:\/\/wa\.me\/\d{11,15}$/);
+    await expect(quick(page).getByRole('link', { name: /^Call / })).toHaveAttribute('href', /^tel:\+\d{11,15}$/);
+  });
+
+  test('stay out of the way of the hero, then appear', async ({ page }) => {
+    await page.goto('/');
+    await expect(quick(page).getByRole('link', { name: 'Chat on WhatsApp' })).toBeHidden();
+    await page.locator('#where-title').scrollIntoViewIfNeeded();
+    await expect(quick(page).getByRole('link', { name: 'Chat on WhatsApp' })).toBeVisible();
+  });
+
+  test("never cover the booking form's send button", async ({ page }) => {
+    await page.goto('/contact');
+    await page.getByRole('button', { name: 'Send on WhatsApp' }).scrollIntoViewIfNeeded();
+    await expect(quick(page).getByRole('link', { name: 'Chat on WhatsApp' })).toBeHidden();
+  });
 });
 
 test.describe('quote builder', () => {
