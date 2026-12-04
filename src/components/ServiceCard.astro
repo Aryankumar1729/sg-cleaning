@@ -11,12 +11,12 @@ interface Props {
 }
 
 const { service: s } = Astro.props;
-const quote = buildWhatsAppUrl(site.whatsapp, `Hello SG Cleaning, I’d like a quote for: ${s.name}.`);
+const quote = buildWhatsAppUrl(site.whatsapp, `Hello S.G Shine and Shield, I’d like a quote for: ${s.name}.`);
 const want: Record<string, string> = {
-  kitchen: 'A kitchen hob, chimney and counter right after an SG Cleaning deep clean',
-  sofa: 'A sofa just shampooed by SG Cleaning, or the machine at work on it',
-  hero: 'A room SG Cleaning has just deep cleaned',
-  kit: 'The SG Cleaning team with its machines',
+  kitchen: 'A kitchen hob, chimney and counter right after an S.G Shine and Shield deep clean',
+  sofa: 'A sofa just shampooed by S.G Shine and Shield, or the machine at work on it',
+  hero: 'A room S.G Shine and Shield has just deep cleaned',
+  kit: 'The S.G Shine and Shield team with its machines',
 };
 ---
 <article class="card service-card" id={s.id} aria-labelledby={`${s.id}-title`}>

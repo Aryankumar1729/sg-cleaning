@@ -1,19 +1,18 @@
 // Every business fact the site shows lives here, so it only changes in one place.
-// TODO: replace every value marked TODO with SG Cleaning's real details before launch.
+// TODO: replace every value marked TODO with S.G Shine and Shield's real details before launch.
 
 import type { PhotoSlot, VideoSlot } from './media';
 
 export const site = {
-  name: 'SG Cleaning',
+  name: 'S.G Shine and Shield',
   description:
     'Deep cleaning for homes, offices and kitchens in Noida, Greater Noida and Indirapuram: rooms, sofas, floors, windows and water tanks. Book on WhatsApp.',
 
-  // TODO: real phone number, as shown to visitors and as dialled (digits with country code).
-  phoneDisplay: '+91 00000 00000',
-  phoneDial: '+910000000000',
+  phoneDisplay: '+91 95602 57792',
+  phoneDial: '+919560257792',
 
-  // TODO: real WhatsApp number: country code then number, digits only (wa.me format).
-  whatsapp: '910000000000',
+  // WhatsApp: the same number as the phone, digits only with the country code (wa.me format).
+  whatsapp: '919560257792',
 
   // TODO: real email address.
   email: 'hello@example.com',
