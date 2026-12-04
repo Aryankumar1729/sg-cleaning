@@ -1,0 +1,29 @@
+---
+// A photo slot: a stand-in from src/config/media.ts now, SG Cleaning's own photo later.
+import { photos, srcsetFor, type PhotoSlot } from '../config/media';
+
+interface Props {
+  slot: PhotoSlot;
+  class?: string;
+  /** What the real photo should show, for whoever swaps it in. */
+  want: string;
+  sizes?: string;
+  eager?: boolean;
+}
+
+const { slot, class: className = '', want, sizes = '(min-width: 60rem) 55vw, 100vw', eager = false } = Astro.props;
+const p = photos[slot];
+---
+<figure class:list={['photo', className]} data-slot={slot} data-alt={want}>
+  <img
+    src={p.src}
+    srcset={srcsetFor(p)}
+    sizes={sizes}
+    width={p.width}
+    height={p.height}
+    alt={p.alt}
+    style={p.position ? `object-position: ${p.position}` : undefined}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : undefined}
+  />
+</figure>

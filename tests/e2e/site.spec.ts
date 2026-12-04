@@ -1,9 +1,10 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { services } from '../../src/config/site';
 
 const PAGES = [
   { path: '/', h1: 'Deep cleaning for homes and offices.' },
-  { path: '/services', h1: 'Four kinds of deep clean.' },
+  { path: '/services', h1: 'Deep cleaning, room by room.' },
   { path: '/contact', h1: 'Book a clean' },
 ];
 
@@ -127,7 +128,7 @@ test.describe('booking form', () => {
     await page.getByLabel('Name').fill('Asha Verma');
     await page.getByLabel('Phone').fill('98765 43210');
     await page.getByLabel('Area').selectOption('Indirapuram');
-    await page.getByLabel('Service').selectOption('Sofa, carpet & mattress');
+    await page.getByLabel('Service').selectOption('Sofa & upholstery');
     await page.getByLabel('Notes (optional)').fill('3 seater & 2 rugs');
     await page.getByRole('button', { name: 'Send on WhatsApp' }).click();
 
@@ -138,7 +139,7 @@ test.describe('booking form', () => {
     const text = url.searchParams.get('text') ?? '';
     expect(text).toContain('Name: Asha Verma');
     expect(text).toContain('Area: Indirapuram');
-    expect(text).toContain('Service: Sofa, carpet & mattress');
+    expect(text).toContain('Service: Sofa & upholstery');
     expect(text).toContain('Notes: 3 seater & 2 rugs');
     expect(url.searchParams.size).toBe(1); // the "&" in the notes stayed inside the text
   });
@@ -146,5 +147,55 @@ test.describe('booking form', () => {
   test('"Book this" preselects the service', async ({ page }) => {
     await page.goto('/contact?service=office#book');
     await expect(page.getByLabel('Service')).toHaveValue('Office & commercial');
+    await page.goto('/contact?service=water-tank#book');
+    await expect(page.getByLabel('Service')).toHaveValue('Water tank cleaning');
   });
+
+  test('offers every service, grouped for homes and businesses', async ({ page }) => {
+    await page.goto('/contact');
+    const options = await page.locator('#bf-service option[data-id]').evaluateAll((os) => os.map((o) => o.getAttribute('data-id')));
+    expect(options.sort()).toEqual(services.map((s) => s.id).sort());
+    await expect(page.locator('#bf-service optgroup')).toHaveCount(2);
+  });
+});
+
+test.describe('services page', () => {
+  test('has a section for every service, each with a WhatsApp quote link', async ({ page }) => {
+    await page.goto('/services');
+    for (const s of services) {
+      const section = page.locator(`article#${s.id}`);
+      await expect(section.getByRole('heading', { level: 3 })).toHaveText(s.name);
+      const quote = await section.getByRole('link', { name: 'Get a quote on WhatsApp' }).getAttribute('href');
+      expect(new URL(quote ?? '').searchParams.get('text')).toContain(s.name);
+    }
+  });
+
+  test('the jump list reaches every service', async ({ page }) => {
+    await page.goto('/services');
+    const index = page.getByRole('navigation', { name: 'Services on this page' });
+    for (const s of services) {
+      await expect(index.getByRole('link', { name: s.name, exact: true })).toHaveAttribute('href', `#${s.id}`);
+    }
+    await index.getByRole('link', { name: 'Water tank cleaning', exact: true }).click();
+    await expect(page).toHaveURL(/#water-tank$/);
+    await expect(page.locator('#water-tank-title')).toBeInViewport();
+  });
+
+  test('video slots show a poster and say the video is coming', async ({ page }) => {
+    await page.goto('/services');
+    const slot = page.locator('[data-video-slot="floor"]');
+    await slot.scrollIntoViewIfNeeded();
+    await expect(slot.locator('img')).toBeVisible();
+    await expect(slot.locator('figcaption')).toContainText('Video coming soon');
+    const box = await slot.boundingBox();
+    const width = await page.evaluate(() => window.innerWidth);
+    expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThanOrEqual(width);
+  });
+});
+
+test('the home page lists every service and has its video slot', async ({ page }) => {
+  await page.goto('/');
+  const switcher = page.locator('[data-switch]');
+  await expect(switcher.locator('a[href^="/services#"]')).toHaveCount(services.length);
+  await expect(page.locator('[data-video-slot="home-video"] figcaption')).toContainText('Video coming soon');
 });

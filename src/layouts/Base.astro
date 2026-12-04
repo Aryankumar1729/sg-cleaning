@@ -1,6 +1,7 @@
 ---
 import '../styles/site.css';
 import { site, telHref, whatsappHref } from '../config/site';
+import { standInCredits } from '../config/media';
 
 interface Props {
   title: string;
@@ -75,9 +76,11 @@ const hours = site.hours;
           </div>
           <p class="credits" data-credits>
             Photographs (stand-ins):{' '}
-            <a href="https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Alte_Brennerei_L%C3%B6hning_--_2015_--_8602-6.jpg">Dietmar Rabich</a> (CC BY-SA 4.0, Wikimedia Commons),{' '}
-            <a href="https://commons.wikimedia.org/wiki/File:High-Pressure-Cleaning-with-Personal-Protective-Equipment-01.jpg">CEphoto, Uwe Aranas</a> (CC BY-SA 3.0, Wikimedia Commons),{' '}
-            <a href="https://commons.wikimedia.org/wiki/File:Marble_blocks_pattern_texture.jpg">Titus Tscharntke</a> (Public domain, Wikimedia Commons).{' '}
+            {standInCredits.map((c, n) => (
+              <>
+                <a href={c.href}>{c.author}</a> ({c.license}, Wikimedia Commons){n < standInCredits.length - 1 ? ', ' : '.'}{' '}
+              </>
+            ))}
             © {new Date().getFullYear()} {site.name}.
           </p>
         </div>

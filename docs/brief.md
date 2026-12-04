@@ -23,10 +23,14 @@ The source of truth for every fact on the site. If something isn't written here,
 
 ## Services
 
-1. **Home deep clean**: the whole flat or house.
-2. **Kitchen & bathroom**: degreasing, descaling, tiles and fittings.
-3. **Sofa, carpet & mattress**: upholstery and fabric cleaning.
-4. **Office & commercial**: offices, shops and commercial spaces.
+Eleven services in four groups (full checklists in `src/config/site.ts`):
+
+- **Whole home:** home deep clean (1BHK to villas); move-in and move-out, including after painting, renovation or construction.
+- **Rooms and fabrics:** kitchen (chimney filters, hob, oven, microwave and fridge inside); bathroom (descaling, tiles and grout); sofa and upholstery (fabric and leather, recliners, dining and office chairs); carpet, mattress and curtains (and blinds).
+- **Floors, glass and tanks:** floor and marble polishing (marble, granite, wood, grout); water tanks (overhead and underground); windows, glass and balcony (frames, tracks, mesh, railings, pressure washing).
+- **For businesses:** offices, shops, showrooms, clinics and schools, once or on weekly or monthly contract; restaurants and commercial kitchens.
+
+**Not offered (never on the site):** sanitisation or disinfection, mould removal, odour treatment.
 
 No prices on the site. Every quote happens after contact.
 
@@ -82,3 +86,5 @@ All of these live in one file, `src/config/site.ts`, so they only need changing 
 - No logos of clients, partners or "as seen in".
 - No "eco-friendly", "certified" or "insured" until confirmed.
 - No areas beyond the three listed.
+- No "sanitise", "disinfect", "germ-free" or "mould" claims: SG Cleaning doesn't offer them.
+- No promises about drinking-water safety or water tests for tank cleaning.
