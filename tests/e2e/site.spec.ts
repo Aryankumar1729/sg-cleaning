@@ -24,7 +24,7 @@ for (const { path, h1 } of PAGES) {
       const errors = watchConsole(page);
       const res = await page.goto(path);
       expect(res?.status()).toBe(200);
-      await expect(page).toHaveTitle(/SG Cleaning/);
+      await expect(page).toHaveTitle(/S.G Shine and Shield/);
       await expect(page.locator('html')).toHaveAttribute('lang', 'en');
       await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /\S{10,}/);
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(h1);
@@ -69,12 +69,13 @@ test('the hero shows its headline, the ticks and Send without scrolling', async 
 test('the nav reaches every page', async ({ page, isMobile }) => {
   await page.goto('/');
   const nav = page.getByRole('navigation', { name: 'Main' });
-  // On a phone the top bar keeps Contact and Book; Services is in the footer.
-  await (isMobile ? page.locator('footer') : nav).getByRole('link', { name: 'Services' }).click();
+  // On a phone the top bar keeps the wordmark and Book a clean; the page links are in the footer.
+  const links = isMobile ? page.locator('footer') : nav;
+  await links.getByRole('link', { name: 'Services' }).click();
   await expect(page).toHaveURL(/\/services$/);
-  await nav.getByRole('link', { name: 'Contact' }).click();
+  await (isMobile ? page.locator('footer') : nav).getByRole('link', { name: 'Contact' }).click();
   await expect(page).toHaveURL(/\/contact$/);
-  await page.getByRole('link', { name: 'SG Cleaning, home' }).first().click();
+  await page.getByRole('link', { name: 'S.G Shine and Shield, home' }).first().click();
   await expect(page).toHaveURL(/\/$/);
 });
 
@@ -113,7 +114,7 @@ test.describe('quote builder', () => {
 
   test('with nothing ticked, Send asks for a deep clean in general', async ({ page }) => {
     await page.goto('/');
-    expect(await sendText(page)).toBe('Hello SG Cleaning, I’d like a quote for a deep clean.');
+    expect(await sendText(page)).toBe('Hello S.G Shine and Shield, I’d like a quote for a deep clean.');
   });
 
   test('ticking services and an area writes the message', async ({ page }) => {

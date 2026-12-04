@@ -56,9 +56,11 @@ h3 { font-weight: 400; font-size: var(--text-title); line-height: 1.25; }
 .topbar__links a:hover, .topbar__links a[aria-current="page"] { color: var(--color-accent-deep); }
 .topbar__links a[aria-current="page"] { text-decoration: underline; text-underline-offset: 0.4em; text-decoration-thickness: 2px; }
 .wordmark { display: inline-flex; align-items: center; gap: var(--space-xs); font: 500 1.25rem/1 var(--font-outlier); color: var(--color-ink); text-decoration: none; white-space: nowrap; }
-.wordmark__mark { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-accent-ink); }
+.wordmark__mark { flex: none; display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-accent-ink); }
 @media (max-width: 40rem) { .topbar__inner { gap: var(--space-md); } .topbar__links { gap: var(--space-md); } .topbar .btn--sm { padding: 0 var(--space-sm); } }
-@media (max-width: 25rem) { .topbar__links li:first-child { display: none; } }
+/* phones: the wordmark and Book a clean; Services and Contact move to the footer and the floating buttons */
+@media (max-width: 30rem) { .topbar__links { display: none; } .topbar .btn--sm { margin-left: auto; } }
+@media (max-width: 26rem) { .wordmark { font-size: 1.0625rem; white-space: normal; line-height: 1.15; max-width: 14ch; } }
 
 /* ---------- sections ---------- */
 .section { padding-block: var(--section-gap-s); }

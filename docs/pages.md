@@ -1,12 +1,12 @@
-# SG Cleaning: pages and content
+# S.G Shine and Shield: pages and content
 
 Three pages. Every fact comes from [brief.md](brief.md). The copy below is a draft for you to change: edit the wording freely, but don't add facts that aren't in the brief.
 
-**Nav (every page):** SG Cleaning (home) · Services · Contact · **Book a clean** (button, goes to the booking form)
+**Nav (every page):** S.G Shine and Shield (home) · Services · Contact · **Book a clean** (button, goes to the booking form)
 
 **Quick contact (every page):** round WhatsApp and Call buttons in the bottom-right corner. They hide while the home hero or the booking form's send button is on screen.
 
-**Footer (every page):** SG Cleaning · the three areas · phone · WhatsApp · email · hours
+**Footer (every page):** S.G Shine and Shield · the three areas · phone · WhatsApp · email · hours
 
 ---
 
@@ -17,10 +17,10 @@ Three pages. Every fact comes from [brief.md](brief.md). The copy below is a dra
 - **Headline:** Deep cleaning, booked on WhatsApp
 - **Line under it:** Homes and businesses across Noida, Greater Noida and Indirapuram.
 - **Ticks:** every service as a chip, under "For homes" and "For businesses". Ticking one adds it to the message.
-- **Message card:** a WhatsApp-style bubble that writes itself ("Hello SG Cleaning, I’d like a quote for: …"), an optional Area choice, and **Send on WhatsApp**.
+- **Message card:** a WhatsApp-style bubble that writes itself ("Hello S.G Shine and Shield, I’d like a quote for: …"), an optional Area choice, and **Send on WhatsApp**.
 - **Without JavaScript:** the ticks are hidden and Send asks for a deep clean in general.
 
-### Why SG Cleaning
+### Why S.G Shine and Shield
 One slim row of four, each a small icon and a short line: trained, verified staff · we bring everything · same-day and next-day slots · free re-clean.
 
 ### Eleven kinds of deep clean

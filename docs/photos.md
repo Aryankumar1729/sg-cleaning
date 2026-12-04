@@ -1,6 +1,6 @@
 # Photos and videos
 
-Until real ones are added, the site shows free-licence stand-in photos from Wikimedia Commons, credited in the footer. Photos and videos of SG Cleaning's own work are the single biggest improvement the site can get.
+Until real ones are added, the site shows free-licence stand-in photos from Wikimedia Commons, credited in the footer. Photos and videos of S.G Shine and Shield's own work are the single biggest improvement the site can get.
 
 Every stand-in and video slot is set in one file: `src/config/media.ts`.
 

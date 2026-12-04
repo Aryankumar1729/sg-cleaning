@@ -1,5 +1,5 @@
 // Stand-in photographs and video slots. Every stand-in is a free-licence photo from Wikimedia Commons,
-// credited in the footer. Swap them for SG Cleaning's own photos and videos (see docs/photos.md).
+// credited in the footer. Swap them for S.G Shine and Shield's own photos and videos (see docs/photos.md).
 
 export interface Credit {
   author: string;
@@ -15,7 +15,7 @@ export interface Picture {
   alt: string;
   /** CSS object-position, to keep the subject in frame when cropped. */
   position?: string;
-  /** Present while this is a stand-in; remove it when the photo is SG Cleaning's own. */
+  /** Present while this is a stand-in; remove it when the photo is S.G Shine and Shield's own. */
   credit?: Credit;
 }
 

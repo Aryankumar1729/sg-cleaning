@@ -16,12 +16,12 @@ const strengths = [
 const groupCards = groups.map((g) => ({ ...g, items: services.filter((s) => s.group === g.id) }));
 ---
 <Base
-  title="SG Cleaning · Deep cleaning in Noida, Greater Noida and Indirapuram"
+  title="S.G Shine and Shield · Deep cleaning in Noida, Greater Noida and Indirapuram"
   description={site.description}
   current="home"
 >
   <section class="hero hero--photo" aria-labelledby="hero-title">
-    <Photo slot="hero" class="hero__photo" want="A room SG Cleaning is deep cleaning, in daylight, with the work on the right and calm space on the left" sizes="100vw" eager />
+    <Photo slot="hero" class="hero__photo" want="A room S.G Shine and Shield is deep cleaning, in daylight, with the work on the right and calm space on the left" sizes="100vw" eager />
     <div class="container hero__inner">
       <QuoteBuilder onPhoto>
         <h1 id="hero-title">Deep cleaning, booked on WhatsApp</h1>
@@ -32,7 +32,7 @@ const groupCards = groups.map((g) => ({ ...g, items: services.filter((s) => s.gr
 
   <section class="strengths" aria-labelledby="strengths-title">
     <div class="container">
-      <h2 id="strengths-title" class="visually-hidden">Why SG Cleaning</h2>
+      <h2 id="strengths-title" class="visually-hidden">Why S.G Shine and Shield</h2>
       <ul class="strengths__list">
         {strengths.map((s) => (
           <li>
@@ -65,10 +65,10 @@ const groupCards = groups.map((g) => ({ ...g, items: services.filter((s) => s.gr
               </ul>
             </div>
             {i === 0 && (
-              <Photo slot="kitchen" class="card mosaic__photo" want="A kitchen hob, chimney and counter right after an SG Cleaning deep clean" sizes="(min-width: 60rem) 33vw, 100vw" />
+              <Photo slot="kitchen" class="card mosaic__photo" want="A kitchen hob, chimney and counter right after an S.G Shine and Shield deep clean" sizes="(min-width: 60rem) 33vw, 100vw" />
             )}
             {i === 2 && (
-              <Photo slot="sofa" class="card mosaic__photo" want="A sofa just shampooed by SG Cleaning, or the machine at work on it" sizes="(min-width: 60rem) 33vw, 100vw" />
+              <Photo slot="sofa" class="card mosaic__photo" want="A sofa just shampooed by S.G Shine and Shield, or the machine at work on it" sizes="(min-width: 60rem) 33vw, 100vw" />
             )}
           </>
         ))}
