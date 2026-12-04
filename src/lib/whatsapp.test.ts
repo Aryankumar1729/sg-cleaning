@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  buildQuoteMessage,
   buildWhatsAppMessage,
   buildWhatsAppUrl,
   formatDate,
@@ -85,5 +86,28 @@ describe('buildWhatsAppUrl', () => {
 
   it('refuses an empty number', () => {
     expect(() => buildWhatsAppUrl('n/a')).toThrow();
+  });
+});
+
+describe('buildQuoteMessage', () => {
+  it('lists every ticked service in one line', () => {
+    expect(buildQuoteMessage(['Kitchen deep clean', 'Sofa & upholstery'])).toBe(
+      'Hello SG Cleaning, I’d like a quote for: Kitchen deep clean, Sofa & upholstery.',
+    );
+  });
+
+  it('adds the area on its own line when one is chosen', () => {
+    expect(buildQuoteMessage(['Water tank cleaning'], 'Noida')).toBe(
+      'Hello SG Cleaning, I’d like a quote for: Water tank cleaning.\nArea: Noida',
+    );
+  });
+
+  it('asks in general when nothing is ticked, and ignores blanks', () => {
+    expect(buildQuoteMessage([' ', ''], '  ')).toBe('Hello SG Cleaning, I’d like a quote for a deep clean.');
+  });
+
+  it('survives the WhatsApp URL with its "&" intact', () => {
+    const message = buildQuoteMessage(['Sofa & upholstery'], 'Indirapuram');
+    expect(new URL(buildWhatsAppUrl('919876543210', message)).searchParams.get('text')).toBe(message);
   });
 });

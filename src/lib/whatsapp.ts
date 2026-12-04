@@ -56,6 +56,21 @@ export function buildWhatsAppMessage(b: Booking): string {
 }
 
 /** wa.me wants the number as digits only, with country code. */
+/**
+ * The quote request the home page builds as services are ticked.
+ * Nothing ticked asks for a quote in general; an area is added when one is chosen.
+ */
+export function buildQuoteMessage(serviceNames: string[], area?: string): string {
+  const names = serviceNames.map((n) => n.trim()).filter(Boolean);
+  const lines = [
+    names.length
+      ? `Hello SG Cleaning, I’d like a quote for: ${names.join(', ')}.`
+      : 'Hello SG Cleaning, I’d like a quote for a deep clean.',
+  ];
+  if (area?.trim()) lines.push(`Area: ${area.trim()}`);
+  return lines.join('\n');
+}
+
 export function buildWhatsAppUrl(number: string, message?: string): string {
   const digits = number.replace(/\D/g, '');
   if (!digits) throw new Error('WhatsApp number is empty');

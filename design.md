@@ -3,41 +3,47 @@
 The locked system. Every Hallmark run reads this first and pages share it. Change it on purpose; the file is the rule.
 
 ## System
-- Genre: editorial
-- Shape of the first page: Narrative Workflow (the four stages of a deep clean)
-- Theme: Editorial (catalog)
-- Axes: light / display-condensed / chromatic-green · posture: restrained
+- Genre: modern-minimal · theme: custom (fresh redesign, 4 Dec 2026)
+- Idea: tick what needs cleaning, and the WhatsApp message writes itself
+- Signature: the tick. A ticked chip adds a service to the live message; checklist items use the same tick
+- Axes: light / geometric-sans / chromatic-teal · posture: restrained
 
 ## Tokens
 `src/styles/tokens.css` is the source of truth. The roles:
 ```css
 :root {
-  --color-paper: oklch(97% 0.007 86);  --color-paper-2: oklch(94% 0.010 86);  --color-paper-3: oklch(91% 0.012 84);
-  --color-ink: oklch(16% 0.012 280);  --color-ink-2: oklch(29% 0.011 280);  --color-muted: oklch(48% 0.010 75);  --color-rule: oklch(85% 0.009 85);
-  --color-accent: oklch(49% 0.130 152);  --color-accent-ink: oklch(98% 0.005 88);  --color-focus: oklch(52% 0.135 152);
-  --font-display: "Bricolage Grotesque", ui-sans-serif, sans-serif;  --font-body: "Source Serif 4", ui-serif, Georgia, serif;
-  --radius-card: 0;  --radius-pill: 0;  --rule-hair: 1px;  --rule-heavy: 4px;  --shadow-card: none;
+  --color-paper: oklch(99.2% 0.006 175);  --color-paper-2: oklch(96.6% 0.024 175);  --color-paper-3: oklch(93.5% 0.036 175);
+  --color-ink: oklch(27% 0.04 222);  --color-ink-2: oklch(38% 0.035 220);  --color-muted: oklch(48% 0.03 215);
+  --color-accent: oklch(50% 0.105 182);  --color-accent-deep: oklch(42% 0.09 186);  --color-accent-soft: oklch(92% 0.055 178);
+  --color-accent-ink: oklch(99.5% 0.004 175);  --color-focus: oklch(50% 0.13 205);
+  --font-display: "Lexend", ui-sans-serif, system-ui, sans-serif;  --font-body: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --radius-card: 20px;  --radius-control: 12px;  --radius-pill: 999px;
 }
 ```
-The spacing scale, the type scale, the easings and the durations are the scaffold's and live in `tokens.css`. Page rules live in `src/styles/site.css`.
+The spacing and type scales, easings and durations live in `tokens.css`. Page rules live in `src/styles/site.css`.
 
 ## Type
-- Heads: Bricolage Grotesque 800 at `"wdth" 75, "opsz" 96`, sentence case, never serif, never italic.
-- Reading text and leads: Source Serif 4 400.
-- Labels, nav, buttons, captions: Bricolage Grotesque 500 at `"opsz" 12`, sentence case, untracked.
+- Headings: Lexend 300 (h1 and section heads) or 400 (card titles), sentence case, no final period. Never bold.
+- Body and labels: Figtree 400, with 500 for nav, buttons and labels. Sentence case, untracked.
+- Wordmark: Lexend 500 beside a teal circle with a tick.
 
 ## Controls
-- Primary: ink fill, paper text, square, 48px tall. One per page (inverted to paper on the ink band).
-- Secondary: 1px ink outline, same size.
-- Inputs: square, 52px, 1px muted border, ink on focus with the green focus ring.
+- Primary: teal fill, white text, 48px, 12px radius. One primary style everywhere.
+- Secondary: white with a hairline border, same size.
+- Chips: pills with a plus that turns into a tick; checked chips fill with mint.
+- Inputs: 48px, 12px radius, muted border (3:1), instant teal focus ring.
 
 ## Surfaces
-- A 4px ink rule opens a section; 1px hairlines part rows. No boxes, no shadows, no rounded corners.
-- Depth is a paper step (`--color-paper-2` well). One ink band per page at most two.
-- Green is a signal only: focus ring, link hover, text selection. Never a fill or a band.
+- White-mint ground; mint (`--color-paper-2`) for cards, tiles and the closing band.
+- Only the message card carries a shadow. No borders plus shadows, no gradients, no glows.
+- Teal marks actions, ticks and current states. It never paints a whole section.
+
+## Content rules
+- Short pages: a checklist stays closed behind "What’s included" until asked for.
+- Icons: inline Lucide line icons (`src/components/Icon.astro`), one size per context, coloured by their text.
 
 ## Motion
-- Character: still. State changes only (hover colour, tab underline); no reveals, nothing on scroll.
+- State changes only: hover colour, the plus-to-tick swap, the chevron turning. All under `prefers-reduced-motion` they go still.
 
 ## Exports
 `src/styles/tokens.css` in this project.

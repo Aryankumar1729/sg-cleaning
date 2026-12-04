@@ -56,41 +56,56 @@ for (const { path, h1 } of PAGES) {
   });
 }
 
-test('the hero shows its headline and booking action without scrolling', async ({ page }) => {
+test('the hero shows its headline, the ticks and Send without scrolling', async ({ page, isMobile }) => {
+  await page.setViewportSize(isMobile ? { width: 375, height: 812 } : { width: 1280, height: 800 });
   await page.goto('/');
-  const hero = page.locator('.ledge');
+  const hero = page.locator('.hero');
   await expect(hero.getByRole('heading', { level: 1 })).toBeInViewport();
-  await expect(hero.getByRole('link', { name: 'Book a clean' })).toBeInViewport();
+  await expect(hero.locator('label.chip').first()).toBeInViewport();
+  if (!isMobile) await expect(hero.getByRole('link', { name: 'Send on WhatsApp' })).toBeInViewport();
 });
 
 test('the nav reaches every page', async ({ page, isMobile }) => {
   await page.goto('/');
-  if (!isMobile) {
-    await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Services' }).click();
-    await expect(page).toHaveURL(/\/services$/);
-  } else {
-    await page.locator('footer').getByRole('link', { name: 'Services' }).click();
-    await expect(page).toHaveURL(/\/services$/);
-  }
-  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Contact' }).click();
+  const nav = page.getByRole('navigation', { name: 'Main' });
+  // On a phone the top bar keeps Contact and Book; Services is in the footer.
+  await (isMobile ? page.locator('footer') : nav).getByRole('link', { name: 'Services' }).click();
+  await expect(page).toHaveURL(/\/services$/);
+  await nav.getByRole('link', { name: 'Contact' }).click();
   await expect(page).toHaveURL(/\/contact$/);
   await page.getByRole('link', { name: 'SG Cleaning, home' }).first().click();
   await expect(page).toHaveURL(/\/$/);
 });
 
-test('the services switcher shows homes first and switches to businesses', async ({ page }) => {
-  await page.goto('/');
-  const homes = page.getByRole('tab', { name: 'For homes' });
-  const business = page.getByRole('tab', { name: 'For businesses' });
-  await expect(homes).toHaveAttribute('aria-selected', 'true');
-  await expect(page.locator('#panel-business')).toBeHidden();
-  await business.click();
-  await expect(business).toHaveAttribute('aria-selected', 'true');
-  await expect(page.locator('#panel-business')).toBeVisible();
-  await expect(page.locator('#panel-homes')).toBeHidden();
-  await business.press('ArrowLeft');
-  await expect(homes).toBeFocused();
-  await expect(homes).toHaveAttribute('aria-selected', 'true');
+test.describe('quote builder', () => {
+  const sendText = async (page: Page) => {
+    const href = await page.locator('.hero').getByRole('link', { name: 'Send on WhatsApp' }).getAttribute('href');
+    const url = new URL(href ?? '');
+    expect(url.origin + url.pathname).toMatch(/^https:\/\/wa\.me\/\d{11,15}$/);
+    expect(url.searchParams.size).toBe(1); // any "&" stays inside the text
+    return url.searchParams.get('text') ?? '';
+  };
+
+  test('with nothing ticked, Send asks for a deep clean in general', async ({ page }) => {
+    await page.goto('/');
+    expect(await sendText(page)).toBe('Hello SG Cleaning, I’d like a quote for a deep clean.');
+  });
+
+  test('ticking services and an area writes the message', async ({ page }) => {
+    await page.goto('/');
+    const hero = page.locator('.hero');
+    await hero.getByRole('checkbox', { name: 'Kitchen deep clean' }).check();
+    await hero.getByRole('checkbox', { name: 'Sofa & upholstery' }).check();
+    await hero.getByLabel(/Area/).selectOption('Noida');
+    const bubble = hero.locator('[data-bubble]');
+    await expect(bubble).toContainText('Kitchen deep clean, Sofa & upholstery');
+    await expect(bubble).toContainText('Area: Noida');
+    const text = await sendText(page);
+    expect(text).toContain('Kitchen deep clean, Sofa & upholstery.');
+    expect(text).toContain('Area: Noida');
+    await hero.getByRole('checkbox', { name: 'Kitchen deep clean' }).uncheck();
+    expect(await sendText(page)).not.toContain('Kitchen');
+  });
 });
 
 test.describe('booking form', () => {
@@ -167,18 +182,30 @@ test.describe('services page', () => {
       await expect(section.getByRole('heading', { level: 3 })).toHaveText(s.name);
       const quote = await section.getByRole('link', { name: 'Get a quote on WhatsApp' }).getAttribute('href');
       expect(new URL(quote ?? '').searchParams.get('text')).toContain(s.name);
+      await expect(section.getByRole('link', { name: `Book with the form: ${s.name}` })).toHaveAttribute('href', `/contact?service=${s.id}#book`);
     }
   });
 
-  test('the jump list reaches every service', async ({ page }) => {
+  test('"What’s included" opens to the checklist', async ({ page }) => {
     await page.goto('/services');
-    const index = page.getByRole('navigation', { name: 'Services on this page' });
-    for (const s of services) {
-      await expect(index.getByRole('link', { name: s.name, exact: true })).toHaveAttribute('href', `#${s.id}`);
-    }
-    await index.getByRole('link', { name: 'Water tank cleaning', exact: true }).click();
-    await expect(page).toHaveURL(/#water-tank$/);
-    await expect(page.locator('#water-tank-title')).toBeInViewport();
+    const card = page.locator('article#water-tank');
+    const list = card.getByRole('list', { name: /includes/ });
+    await expect(list).toBeHidden();
+    await card.getByText('What’s included').click();
+    await expect(list).toBeVisible();
+    await expect(list.getByRole('listitem').first()).toBeVisible();
+  });
+
+  test('a service link opens that card, and the filter shows one group', async ({ page }) => {
+    await page.goto('/services#water-tank');
+    await expect(page.locator('article#water-tank').getByRole('list', { name: /includes/ })).toBeVisible();
+    const filter = page.getByRole('navigation', { name: 'Service groups' });
+    await filter.getByRole('link', { name: 'For businesses' }).click();
+    await expect(page.locator('section.group#business')).toBeVisible();
+    await expect(page.locator('section.group#rooms')).toBeHidden();
+    await expect(filter.getByRole('link', { name: 'For businesses' })).toHaveAttribute('aria-current', 'true');
+    await filter.getByRole('link', { name: 'All' }).click();
+    await expect(page.locator('section.group#rooms')).toBeVisible();
   });
 
   test('video slots show a poster and say the video is coming', async ({ page }) => {
@@ -195,7 +222,7 @@ test.describe('services page', () => {
 
 test('the home page lists every service and has its video slot', async ({ page }) => {
   await page.goto('/');
-  const switcher = page.locator('[data-switch]');
-  await expect(switcher.locator('a[href^="/services#"]')).toHaveCount(services.length);
+  const links = await page.locator('main .group-card a[href^="/services#"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+  expect(links.sort()).toEqual(services.map((s) => `/services#${s.id}`).sort());
   await expect(page.locator('[data-video-slot="home-video"] figcaption')).toContainText('Video coming soon');
 });

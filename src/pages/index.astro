@@ -1,186 +1,115 @@
 ---
 import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
 import Photo from '../components/Photo.astro';
+import QuoteBuilder from '../components/QuoteBuilder.astro';
 import VideoSlot from '../components/VideoSlot.astro';
-import { site, services, whatsappHref, telHref } from '../config/site';
-import { buildWhatsAppMessage } from '../lib/whatsapp';
+import { site, services, groups, telHref } from '../config/site';
 
-// A sample of what the booking form sends: clearly a sample, never a real customer.
-const sampleMessage = buildWhatsAppMessage({
-  name: 'Example name',
-  phone: '98765 43210',
-  area: 'Noida',
-  service: 'Home deep clean',
-  notes: '2BHK, kitchen first',
-});
-const homes = services.filter((s) => s.audience === 'homes');
-const businesses = services.filter((s) => s.audience === 'businesses');
+const strengths = [
+  { icon: 'shield', title: 'Trained, verified staff', line: 'The same careful team, checked before they join.' },
+  { icon: 'wrench', title: 'We bring everything', line: 'Our own machines and products, nothing borrowed.' },
+  { icon: 'calendar', title: 'Same-day and next-day slots', line: 'For homes and for businesses.' },
+  { icon: 'redo', title: 'Free re-clean', line: 'Missed a spot? We come back for it.' },
+] as const;
+
+const groupCards = groups.map((g) => ({ ...g, items: services.filter((s) => s.group === g.id) }));
 ---
 <Base
   title="SG Cleaning · Deep cleaning in Noida, Greater Noida and Indirapuram"
   description={site.description}
   current="home"
 >
-  <section class="container ledge" aria-labelledby="hero-title">
-    <Photo
-      slot="hero"
-      class="ledge__field"
-      want="A room in a home SG Cleaning has just deep cleaned, in daylight, empty and bright"
-      sizes="(min-width: 90rem) 1312px, 100vw"
-      eager
-    />
-    <div class="grid ledge__text">
-      <h1 id="hero-title">Deep cleaning, booked on WhatsApp</h1>
-      <div class="ledge__side">
-        <p class="lead">Verified teams with their own kit, across Noida, Greater Noida and Indirapuram.</p>
-        <div class="actions">
-          <a class="btn btn--primary" href="/contact#book">Book a clean</a>
-          <a class="btn" href={whatsappHref}>WhatsApp us</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--l" aria-labelledby="how-title">
+  <section class="hero" aria-labelledby="hero-title">
     <div class="container">
-      <div class="opens head">
-        <h2 id="how-title">How a deep clean goes</h2>
-      </div>
-      <ol class="stages">
-        <li class="stage">
-          <div class="stage__text">
-            <h3>Message us</h3>
-            <p>The booking form writes the WhatsApp message for you. Press send, and we reply with a quote.</p>
-            <p><a class="textlink" href="/contact#book">Open the booking form</a></p>
-          </div>
-          <figure class="stage__object message" data-kind="product">
-            <div class="message__meta"><span>To SG Cleaning, on WhatsApp</span><span>Sample</span></div>
-            <pre>{sampleMessage}</pre>
-          </figure>
-        </li>
-
-        <li class="stage">
-          <div class="stage__text">
-            <h3>Pick a day</h3>
-            <p>Same-day and next-day slots available, for homes and for businesses.</p>
-          </div>
-          <dl class="stage__object days">
-            <div><dt>Today</dt><dd>Same-day slots</dd></div>
-            <div><dt>Tomorrow</dt><dd>Next-day slots</dd></div>
-          </dl>
-        </li>
-
-        <li class="stage">
-          <div class="stage__text">
-            <h3>We bring everything</h3>
-            <p>A trained, verified team arrives with its own machines and products.</p>
-          </div>
-          <Photo
-            slot="kit"
-            class="stage__object"
-            want="The SG Cleaning team unloading or using its own cleaning machines at a job"
-            sizes="(min-width: 60rem) 50vw, 100vw"
-          />
-        </li>
-
-        <li class="stage stage--wide">
-          <div class="stage__text">
-            <h3>Room by room</h3>
-            <p>Eleven services, each with its own checklist, so nothing depends on memory.</p>
-            <p><a class="textlink" href="/services">See every checklist</a></p>
-          </div>
-          <div class="stage__object" data-switch>
-            <div class="seg" role="tablist" aria-label="Services for">
-              <button type="button" role="tab" id="tab-homes" aria-controls="panel-homes" aria-selected="true">For homes</button>
-              <button type="button" role="tab" id="tab-business" aria-controls="panel-business" aria-selected="false" tabindex="-1">For businesses</button>
-            </div>
-            <div class="panel" role="tabpanel" id="panel-homes" aria-labelledby="tab-homes">
-              <ul class="rows rows--compact">
-                {homes.map((s) => (
-                  <li>
-                    <h4><a href={`/services#${s.id}`}>{s.name}</a></h4>
-                    <a class="textlink" href={`/contact?service=${s.id}#book`} aria-label={`Book this: ${s.name}`}>Book this</a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div class="panel" role="tabpanel" id="panel-business" aria-labelledby="tab-business">
-              <ul class="rows rows--compact">
-                {businesses.map((s) => (
-                  <li>
-                    <h4><a href={`/services#${s.id}`}>{s.name}</a></h4>
-                    <a class="textlink" href={`/contact?service=${s.id}#book`} aria-label={`Book this: ${s.name}`}>Book this</a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </li>
-      </ol>
+      <QuoteBuilder>
+        <h1 id="hero-title">Deep cleaning, booked on WhatsApp</h1>
+        <p class="lead">Homes and businesses across {site.areas.slice(0, -1).join(', ')} and {site.areas.at(-1)}.</p>
+      </QuoteBuilder>
     </div>
   </section>
 
-  <section class="section watch" aria-labelledby="watch-title">
-    <div class="container grid">
-      <div class="head">
-        <h2 id="watch-title">See a deep clean</h2>
-        <p class="lead">A whole home deep clean, start to finish.</p>
-        <p><a class="textlink" href="/services">See every service</a></p>
+  <section class="strengths" aria-labelledby="strengths-title">
+    <div class="container">
+      <h2 id="strengths-title" class="visually-hidden">Why SG Cleaning</h2>
+      <ul class="strengths__list">
+        {strengths.map((s) => (
+          <li>
+            <span class="strengths__icon"><Icon name={s.icon} size={20} /></span>
+            <div>
+              <h3>{s.title}</h3>
+              <p>{s.line}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="services-title">
+    <div class="container">
+      <div class="section__head">
+        <h2 id="services-title">Eleven kinds of deep clean</h2>
+        <a class="textlink" href="/services">See every checklist</a>
       </div>
-      <VideoSlot slot="home-video" />
+      <div class="mosaic">
+        {groupCards.map((g, i) => (
+          <>
+            <div class="card group-card">
+              <h3>{g.name}</h3>
+              <ul class="group-card__list">
+                {g.items.map((s) => (
+                  <li><a href={`/services#${s.id}`}>{s.name}</a></li>
+                ))}
+              </ul>
+            </div>
+            {i === 0 && (
+              <Photo slot="kitchen" class="card mosaic__photo" want="A kitchen hob, chimney and counter right after an SG Cleaning deep clean" sizes="(min-width: 60rem) 33vw, 100vw" />
+            )}
+            {i === 2 && (
+              <Photo slot="sofa" class="card mosaic__photo" want="A sofa just shampooed by SG Cleaning, or the machine at work on it" sizes="(min-width: 60rem) 33vw, 100vw" />
+            )}
+          </>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint watch" aria-labelledby="watch-title">
+    <div class="container watch__grid">
+      <div class="watch__head">
+        <h2 id="watch-title">See a deep clean</h2>
+        <p class="lead">A whole home, start to finish.</p>
+      </div>
+      <VideoSlot slot="home-video" sizes="(min-width: 60rem) 60vw, 100vw" />
     </div>
   </section>
 
   <section class="section" aria-labelledby="where-title">
     <div class="container where">
-      <div class="head">
+      <div class="where__head">
         <h2 id="where-title">Where we work</h2>
-        <p class="lead">Three areas of Delhi NCR, for now.</p>
+        <p class="hours"><Icon name="clock" size={18} /> {site.hours ?? 'Hours: ask on WhatsApp'}</p>
       </div>
       <ul class="areas">
-        {site.areas.map((a) => <li>{a}</li>)}
+        {site.areas.map((a) => <li><Icon name="pin" size={22} /> {a}</li>)}
       </ul>
-      <p class="hours"><small>Hours</small> <span>{site.hours ?? <span class="fill" data-fill="hours">Hours to be added</span>}</span></p>
+      <p class="caption">Three areas of Delhi NCR, for now.</p>
     </div>
   </section>
 
-  <section class="band" aria-labelledby="close-title">
-    <div class="container grid">
-      <h2 id="close-title">Missed a spot? We come back and re-clean it, free</h2>
-      <div class="band__side">
-        <p>Tell us what needs cleaning, and we’ll reply with a time and a quote.</p>
+  <section class="section section--flush" aria-labelledby="close-title">
+    <div class="container">
+      <div class="band">
+        <div>
+          <h2 id="close-title">Missed a spot? We come back and re-clean it, free</h2>
+          <p>Tell us what needs cleaning, and we’ll reply with a time and a quote.</p>
+        </div>
         <div class="actions">
           <a class="btn btn--primary" href="/contact#book">Book a clean</a>
-          <a class="btn" href={telHref}>Call us</a>
+          <a class="btn" href={telHref}><Icon name="phone" size={18} /> Call us</a>
         </div>
       </div>
     </div>
   </section>
-
-  <script>
-    // Tabs: arrow keys move between them; without script both panels show (the CSS hides the tab row).
-    document.querySelectorAll<HTMLElement>('[data-switch]').forEach((root) => {
-      const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
-      const select = (tab: HTMLButtonElement, focus = false) => {
-        tabs.forEach((t) => {
-          const on = t === tab;
-          t.setAttribute('aria-selected', String(on));
-          t.tabIndex = on ? 0 : -1;
-          const panel = document.getElementById(t.getAttribute('aria-controls') ?? '');
-          if (panel) panel.hidden = !on;
-        });
-        if (focus) tab.focus();
-      };
-      tabs.forEach((tab, i) => {
-        tab.addEventListener('click', () => select(tab));
-        tab.addEventListener('keydown', (e) => {
-          const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-          if (!step) return;
-          e.preventDefault();
-          select(tabs[(i + step + tabs.length) % tabs.length], true);
-        });
-      });
-      select(tabs.find((t) => t.getAttribute('aria-selected') === 'true') ?? tabs[0]);
-    });
-  </script>
 </Base>

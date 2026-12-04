@@ -1,0 +1,46 @@
+---
+// One service as a card: what it is, who it's for, its checklist behind "What's included", and a quote link.
+import Icon from './Icon.astro';
+import Photo from './Photo.astro';
+import VideoSlot from './VideoSlot.astro';
+import { site, type Service } from '../config/site';
+import { buildWhatsAppUrl } from '../lib/whatsapp';
+
+interface Props {
+  service: Service;
+}
+
+const { service: s } = Astro.props;
+const quote = buildWhatsAppUrl(site.whatsapp, `Hello SG Cleaning, I’d like a quote for: ${s.name}.`);
+const want: Record<string, string> = {
+  kitchen: 'A kitchen hob, chimney and counter right after an SG Cleaning deep clean',
+  sofa: 'A sofa just shampooed by SG Cleaning, or the machine at work on it',
+  hero: 'A room SG Cleaning has just deep cleaned',
+  kit: 'The SG Cleaning team with its machines',
+};
+---
+<article class="card service-card" id={s.id} aria-labelledby={`${s.id}-title`}>
+  {s.media && 'photo' in s.media && (
+    <Photo slot={s.media.photo} class="service-card__media" want={want[s.media.photo]} sizes="(min-width: 60rem) 30vw, 100vw" />
+  )}
+  {s.media && 'video' in s.media && (
+    <VideoSlot slot={s.media.video} class="service-card__media" sizes="(min-width: 60rem) 30vw, 100vw" />
+  )}
+  <div class="service-card__body">
+    <h3 id={`${s.id}-title`}>{s.name}</h3>
+    <p class="service-card__line">{s.line}</p>
+    <p class="service-card__for">{s.forWhom}</p>
+    <details class="included">
+      <summary>
+        What’s included <Icon name="chevron" size={16} class="included__chevron" />
+      </summary>
+      <ul class="ticks" aria-label={`What ${s.name.toLowerCase()} includes`}>
+        {s.included.map((item) => <li><Icon name="check" size={16} /> {item}</li>)}
+      </ul>
+    </details>
+    <div class="service-card__actions">
+      <a class="btn btn--block" href={quote}><Icon name="chat" size={18} /> Get a quote on WhatsApp</a>
+      <a class="textlink" href={`/contact?service=${s.id}#book`} aria-label={`Book with the form: ${s.name}`}>Book with the form</a>
+    </div>
+  </div>
+</article>

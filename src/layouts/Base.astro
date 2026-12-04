@@ -1,5 +1,6 @@
 ---
 import '../styles/site.css';
+import Icon from '../components/Icon.astro';
 import { site, telHref, whatsappHref } from '../config/site';
 import { standInCredits } from '../config/media';
 
@@ -10,7 +11,6 @@ interface Props {
 }
 
 const { title, description, current } = Astro.props;
-const hours = site.hours;
 ---
 <!doctype html>
 <html lang="en">
@@ -22,7 +22,7 @@ const hours = site.hours;
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500;12..96,75..100,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500&family=Lexend:wght@300;400;500&display=swap"
       rel="stylesheet"
     />
     <script is:inline>document.documentElement.classList.add('js');</script>
@@ -30,14 +30,17 @@ const hours = site.hours;
   <body>
     <a class="skip" href="#main">Skip to content</a>
 
-    <header class="slab">
-      <nav class="container slab__bar" aria-label="Main">
-        <a class="wordmark" href="/" aria-label="SG Cleaning, home">{site.name}</a>
-        <ul class="slab__links">
-          <li class="hide-sm"><a href="/services" aria-current={current === 'services' ? 'page' : undefined}>Services</a></li>
+    <header class="topbar">
+      <nav class="container topbar__inner" aria-label="Main">
+        <a class="wordmark" href="/" aria-label="SG Cleaning, home">
+          <span class="wordmark__mark"><Icon name="check" size={14} /></span>
+          {site.name}
+        </a>
+        <ul class="topbar__links">
+          <li><a href="/services" aria-current={current === 'services' ? 'page' : undefined}>Services</a></li>
           <li><a href="/contact" aria-current={current === 'contact' ? 'page' : undefined}>Contact</a></li>
         </ul>
-        <a class="btn" href="/contact#book">Book a clean</a>
+        <a class="btn btn--primary btn--sm" href="/contact#book">Book a clean</a>
       </nav>
     </header>
 
@@ -45,45 +48,49 @@ const hours = site.hours;
       <slot />
     </main>
 
-    <footer class="site-foot">
+    <footer class="foot">
       <div class="container">
-        <a class="mast" href="/" aria-label="SG Cleaning, home">{site.name}</a>
-        <div class="grid">
-          <div class="col">
-            <small>Book</small>
+        <div class="foot__grid">
+          <div class="foot__brand">
+            <a class="wordmark" href="/" aria-label="SG Cleaning, home">
+              <span class="wordmark__mark"><Icon name="check" size={14} /></span>
+              {site.name}
+            </a>
+            <p>Deep cleaning for homes and businesses in {site.areas.slice(0, -1).join(', ')} and {site.areas.at(-1)}.</p>
+          </div>
+          <div class="foot__col">
+            <h2 class="foot__head">Book</h2>
             <ul>
               <li><a href="/contact#book">Booking form</a></li>
               <li><a href={whatsappHref}>WhatsApp</a></li>
               <li><a href={telHref}>Call {site.phoneDisplay}</a></li>
             </ul>
           </div>
-          <div class="col">
-            <small>Pages</small>
+          <div class="foot__col">
+            <h2 class="foot__head">Pages</h2>
             <ul>
               <li><a href="/">Home</a></li>
               <li><a href="/services">Services</a></li>
               <li><a href="/contact">Contact</a></li>
             </ul>
           </div>
-          <div class="col">
-            <small>Areas</small>
-            <ul>{site.areas.map((a) => <li>{a}</li>)}</ul>
+          <div class="foot__col">
+            <h2 class="foot__head">Hours and email</h2>
+            <ul>
+              <li>{site.hours ?? 'Hours: ask on WhatsApp'}</li>
+              <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+            </ul>
           </div>
-          <div class="col">
-            <small>Hours and email</small>
-            <p>{hours ?? <span class="fill" data-fill="hours">Hours to be added</span>}</p>
-            <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
-          </div>
-          <p class="credits" data-credits>
-            Photographs (stand-ins):{' '}
-            {standInCredits.map((c, n) => (
-              <>
-                <a href={c.href}>{c.author}</a> ({c.license}, Wikimedia Commons){n < standInCredits.length - 1 ? ', ' : '.'}{' '}
-              </>
-            ))}
-            © {new Date().getFullYear()} {site.name}.
-          </p>
         </div>
+        <p class="credits" data-credits>
+          Photographs (stand-ins):{' '}
+          {standInCredits.map((c, n) => (
+            <>
+              <a href={c.href}>{c.author}</a> ({c.license}, Wikimedia Commons){n < standInCredits.length - 1 ? ', ' : '.'}{' '}
+            </>
+          ))}
+          © {new Date().getFullYear()} {site.name}.
+        </p>
       </div>
     </footer>
 
