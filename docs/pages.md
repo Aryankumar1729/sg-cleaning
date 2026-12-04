@@ -10,36 +10,28 @@ Three pages. Every fact comes from [brief.md](brief.md). The copy below is a dra
 
 ## 1. Home (`/`)
 
-### Hero
-- **Headline:** Deep cleaning, booked on WhatsApp (no final period on headlines)
-- **Line under it:** A trained, verified team arrives with its own equipment. Same-day and next-day slots available.
-- **Actions:** **Book a clean** (form) · Message on WhatsApp
-- **Picture:** one large photo slot (a finished room, or before/after). A stand-in until the real photo arrives.
-
-### Services
-The four services as rows, each with one line and a "Book this" link that opens the form with that service already selected:
-
-- **Home deep clean:** Every room, top to bottom, including the corners a weekly clean skips.
-- **Kitchen & bathroom:** Grease off the kitchen, scale off the taps, and tiles back to their colour.
-- **Sofa, carpet & mattress:** Fabric cleaned where it's used every day.
-- **Office & commercial:** Offices and shops cleaned around your working hours.
-
-Link: See what each service includes → `/services`
+### Hero: the quote builder
+- **Headline:** Deep cleaning, booked on WhatsApp
+- **Line under it:** Homes and businesses across Noida, Greater Noida and Indirapuram.
+- **Ticks:** every service as a chip, under "For homes" and "For businesses". Ticking one adds it to the message.
+- **Message card:** a WhatsApp-style bubble that writes itself ("Hello SG Cleaning, I’d like a quote for: …"), an optional Area choice, and **Send on WhatsApp**.
+- **Without JavaScript:** the ticks are hidden and Send asks for a deep clean in general.
 
 ### Why SG Cleaning
-The four strengths, set as short statements (not icons in circles):
+One slim row of four, each a small icon and a short line: trained, verified staff · we bring everything · same-day and next-day slots · free re-clean.
 
-- **Trained, verified staff.** The people in your home are trained for the job and checked before they join.
-- **We bring everything.** Our own equipment and products, so there's nothing to arrange.
-- **Same day or next day.** Same-day and next-day slots available.
-- **Missed a spot? We come back.** If something wasn't done right, we re-clean it free.
+### Eleven kinds of deep clean
+The four groups as cards listing their services (each links to its card on `/services`), with the kitchen and sofa photos as tiles. Link: See every checklist.
+
+### See a deep clean
+The home video slot (a poster until the video arrives).
 
 ### Where we work
-Noida · Greater Noida · Indirapuram. Only these three areas for now.
+Three area tiles (Noida, Greater Noida, Indirapuram) and the hours ("ask on WhatsApp" until set).
 
-### Closing booking band
-- **Line:** Tell us what needs cleaning, and we'll reply with a time and a quote.
-- **Actions:** Book a clean · Call · WhatsApp
+### Closing band
+- **Line:** Missed a spot? We come back and re-clean it, free
+- **Actions:** Book a clean · Call us
 
 ---
 
@@ -47,9 +39,9 @@ Noida · Greater Noida · Indirapuram. Only these three areas for now.
 
 **Headline:** Deep cleaning, room by room **Lead:** We quote after a quick message, with the exact scope spelled out. No prices.
 
-**Jump list** under the headline: the four groups, each with links to its services.
+**Group filter** under the headline: All · the four groups. With JavaScript it shows one group; without, it jumps to it.
 
-Then one chapter per group (heading and one line), and one section per service: who it's for · **Get a quote on WhatsApp** (pre-filled with the service name) · photo or video slot where listed · what's included
+Then one block per group (heading and one line) holding a card per service: photo or video slot where listed · name · one line · who it's for · **What’s included** (opens to the checklist) · **Get a quote on WhatsApp** (pre-filled with the service name). A link to `/services#<service>` opens that card's checklist.
 
 The lists below mirror `src/config/site.ts`, which is the source the site reads. Change them there.
 
@@ -240,7 +232,9 @@ Grease cleared from hoods, equipment and floors, outside service hours.
 
 ## 3. Contact (`/contact`)
 
-**Headline:** Book a clean
+**Headline:** Book a clean **Lead:** Same-day and next-day slots. We reply with a time and a quote.
+
+Two cards side by side: the booking form, and the other ways to reach us, each with an icon.
 
 ### Booking form
 | Field | Type | Required |
@@ -248,7 +242,7 @@ Grease cleared from hoods, equipment and floors, outside service hours.
 | Name | text | yes |
 | Phone | phone number | yes |
 | Area | choice: Noida / Greater Noida / Indirapuram / Other | yes |
-| Service | choice: the four services | yes |
+| Service | choice: every service, grouped for homes and businesses | yes |
 | Preferred date | date | no |
 | Notes | text, e.g. "2BHK, kitchen is the priority" | no |
 
@@ -270,7 +264,7 @@ Noida · Greater Noida · Indirapuram
 
 - **Services widened (4 Dec 2026):** eleven services in four groups. Confirmed offered: move-in and move-out (and after renovation), floor and marble polishing, windows, glass and balcony, water tanks, curtains, blinds and chairs, chimney and appliances, restaurants, clinics, schools, shops and contracts. Not offered, so never on the site: sanitisation or disinfection, mould, odour treatment.
 - **Unslop polish (4 Dec 2026):** no final period on headlines, captions or short lines; the scope note appears once, in the services lead; checklist row spacing stays at 24px, because tighter rows put two short services on one screen, over Hallmark’s 80-word budget.
-- **Home page:** the "Room by room" tabs list every service by name, linking to its section; a "See a deep clean" section holds the home video slot.
+- **Fresh redesign (4 Dec 2026):** the editorial look was too heavy and too long. Now light Lexend headings, a mint and teal palette, a quote builder as the hero, and service cards whose checklists open on demand. Pages are about half as long.
 - **"What's included" lists:** confirmed, and expanded with what other deep-cleaning sites typically include.
 - **Areas:** only Noida, Greater Noida and Indirapuram for now; more later.
 - **Timing line:** "Same-day and next-day slots available."

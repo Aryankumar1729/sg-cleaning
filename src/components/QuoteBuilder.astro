@@ -1,0 +1,78 @@
+---
+// The home page's signature: tick what needs cleaning and the WhatsApp message writes itself.
+// Without JavaScript the ticks are hidden and "Send on WhatsApp" is a plain link with a general request.
+import Icon from './Icon.astro';
+import { site, services } from '../config/site';
+import { buildQuoteMessage, buildWhatsAppUrl } from '../lib/whatsapp';
+
+const groups = [
+  { label: 'For homes', items: services.filter((s) => s.audience === 'homes') },
+  { label: 'For businesses', items: services.filter((s) => s.audience === 'businesses') },
+];
+const initial = buildQuoteMessage([]);
+---
+<div class="builder" data-builder data-whatsapp={site.whatsapp}>
+  <div class="builder__intro">
+    <slot />
+    <fieldset class="builder__pick">
+      <legend class="builder__legend">Tick what needs cleaning</legend>
+      {groups.map((g) => (
+        <div class="builder__group">
+          <p class="builder__group-label">{g.label}</p>
+          <div class="chips">
+            {g.items.map((s) => (
+              <label class="chip">
+                <input type="checkbox" name="svc" value={s.name} data-id={s.id} />
+                <span class="chip__box" aria-hidden="true">
+                  <Icon name="plus" size={14} class="chip__plus" />
+                  <Icon name="check" size={14} class="chip__tick" />
+                </span>
+                <span>{s.name}</span>
+              </label>
+            ))}
+          </div>
+        </div>
+      ))}
+    </fieldset>
+  </div>
+
+  <div class="builder__send">
+    <figure class="bubble">
+      <figcaption class="bubble__to"><Icon name="chat" size={16} /> Your message to {site.name}</figcaption>
+      <p class="bubble__text" data-bubble aria-live="polite">{initial}</p>
+    </figure>
+    <label class="builder__area">
+      <span>Area <span class="opt">(optional)</span></span>
+      <select name="area" data-area>
+        <option value="">Choose your area</option>
+        {site.areas.map((a) => <option value={a}>{a}</option>)}
+      </select>
+    </label>
+    <a class="btn btn--primary btn--block" href={buildWhatsAppUrl(site.whatsapp, initial)} data-send>
+      <Icon name="chat" size={18} /> Send on WhatsApp
+    </a>
+    <p class="builder__note">Opens WhatsApp with this message. Press send there and we reply with a time and a quote.</p>
+  </div>
+</div>
+
+<script>
+  import { buildQuoteMessage, buildWhatsAppUrl } from '../lib/whatsapp';
+
+  document.querySelectorAll<HTMLElement>('[data-builder]').forEach((root) => {
+    const number = root.dataset.whatsapp ?? '';
+    const boxes = Array.from(root.querySelectorAll<HTMLInputElement>('input[name="svc"]'));
+    const area = root.querySelector<HTMLSelectElement>('[data-area]');
+    const bubble = root.querySelector<HTMLElement>('[data-bubble]');
+    const send = root.querySelector<HTMLAnchorElement>('[data-send]');
+    const update = () => {
+      const message = buildQuoteMessage(
+        boxes.filter((b) => b.checked).map((b) => b.value),
+        area?.value,
+      );
+      if (bubble) bubble.textContent = message;
+      if (send) send.href = buildWhatsAppUrl(number, message);
+    };
+    root.addEventListener('change', update);
+    update();
+  });
+</script>

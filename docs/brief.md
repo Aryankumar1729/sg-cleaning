@@ -62,8 +62,8 @@ All of these live in one file, `src/config/site.ts`, so they only need changing 
 
 ## Tone and look
 
-- **Tone:** editorial: considered, calm and confident, like a well-made magazine. Plain sentences, no hype, no exclamation marks.
-- **Colour and type:** Hallmark picks them and says what it picked.
+- **Tone:** fresh and bright: light, friendly and exact. Plain sentences, short lines, no hype, no exclamation marks.
+- **Colour and type:** your choice of a fresh mint and teal, with light Lexend headings and Figtree text. See [design.md](../design.md).
 - **Never:** sparkle emoji, "✨ spotless", stock photos of smiling people in gloves, cartoon bubbles.
 
 ## Material
