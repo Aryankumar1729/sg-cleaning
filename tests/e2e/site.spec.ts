@@ -3,8 +3,8 @@ import { expect, test, type Page } from '@playwright/test';
 import { services } from '../../src/config/site';
 
 const PAGES = [
-  { path: '/', h1: 'Deep cleaning for homes and offices.' },
-  { path: '/services', h1: 'Deep cleaning, room by room.' },
+  { path: '/', h1: 'Deep cleaning, booked on WhatsApp' },
+  { path: '/services', h1: 'Deep cleaning, room by room' },
   { path: '/contact', h1: 'Book a clean' },
 ];
 

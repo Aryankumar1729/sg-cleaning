@@ -11,7 +11,7 @@ Three pages. Every fact comes from [brief.md](brief.md). The copy below is a dra
 ## 1. Home (`/`)
 
 ### Hero
-- **Headline:** Deep cleaning for homes and offices across Noida, Greater Noida and Indirapuram.
+- **Headline:** Deep cleaning, booked on WhatsApp (no final period on headlines)
 - **Line under it:** A trained, verified team arrives with its own equipment. Same-day and next-day slots available.
 - **Actions:** **Book a clean** (form) · Message on WhatsApp
 - **Picture:** one large photo slot (a finished room, or before/after). A stand-in until the real photo arrives.
@@ -45,17 +45,17 @@ Noida · Greater Noida · Indirapuram. Only these three areas for now.
 
 ## 2. Services (`/services`)
 
-**Headline:** Deep cleaning, room by room. **Lead:** Every space is different, so we quote after a quick message. No prices.
+**Headline:** Deep cleaning, room by room **Lead:** We quote after a quick message, with the exact scope spelled out. No prices.
 
 **Jump list** under the headline: the four groups, each with links to its services.
 
-Then one chapter per group (heading and one line), and one section per service: who it's for · **Get a quote on WhatsApp** (pre-filled with the service name) · photo or video slot where listed · what's included · "The exact scope is confirmed in your quote."
+Then one chapter per group (heading and one line), and one section per service: who it's for · **Get a quote on WhatsApp** (pre-filled with the service name) · photo or video slot where listed · what's included
 
 The lists below mirror `src/config/site.ts`, which is the source the site reads. Change them there.
 
 ### Whole home
 
-Every room in one visit.
+Every room in one visit
 
 #### Home deep clean (`#home`)
 
@@ -92,7 +92,7 @@ An empty flat cleaned inside every cupboard, before the keys change hands.
 
 ### Rooms and fabrics
 
-One room or one kind of furniture, done in depth.
+One room or one kind of furniture, done in depth
 
 #### Kitchen deep clean (`#kitchen`)
 
@@ -157,7 +157,7 @@ The fabrics you sleep on, walk on and draw every day.
 
 ### Floors, glass and tanks
 
-Work that needs its own machines.
+Work that needs its own machines
 
 #### Floor & marble polishing (`#floor`)
 
@@ -202,7 +202,7 @@ Glass, frames and railings, the parts of a home that face the weather.
 
 ### For businesses
 
-Offices, shops, clinics, schools and kitchens.
+Offices, shops, clinics, schools and kitchens
 
 #### Office & commercial (`#office`)
 
@@ -269,6 +269,7 @@ Noida · Greater Noida · Indirapuram
 ## Decisions (from your review)
 
 - **Services widened (4 Dec 2026):** eleven services in four groups. Confirmed offered: move-in and move-out (and after renovation), floor and marble polishing, windows, glass and balcony, water tanks, curtains, blinds and chairs, chimney and appliances, restaurants, clinics, schools, shops and contracts. Not offered, so never on the site: sanitisation or disinfection, mould, odour treatment.
+- **Unslop polish (4 Dec 2026):** no final period on headlines, captions or short lines; the scope note appears once, in the services lead; checklist row spacing stays at 24px, because tighter rows put two short services on one screen, over Hallmark’s 80-word budget.
 - **Home page:** the "Room by room" tabs list every service by name, linking to its section; a "See a deep clean" section holds the home video slot.
 - **"What's included" lists:** confirmed, and expanded with what other deep-cleaning sites typically include.
 - **Areas:** only Noida, Greater Noida and Indirapuram for now; more later.

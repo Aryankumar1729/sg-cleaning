@@ -40,10 +40,10 @@ export type ServiceId =
 export type ServiceGroup = 'whole-home' | 'rooms' | 'specialist' | 'business';
 
 export const groups: { id: ServiceGroup; name: string; line: string }[] = [
-  { id: 'whole-home', name: 'Whole home', line: 'Every room in one visit.' },
-  { id: 'rooms', name: 'Rooms and fabrics', line: 'One room or one kind of furniture, done in depth.' },
-  { id: 'specialist', name: 'Floors, glass and tanks', line: 'Work that needs its own machines.' },
-  { id: 'business', name: 'For businesses', line: 'Offices, shops, clinics, schools and kitchens.' },
+  { id: 'whole-home', name: 'Whole home', line: 'Every room in one visit' },
+  { id: 'rooms', name: 'Rooms and fabrics', line: 'One room or one kind of furniture, done in depth' },
+  { id: 'specialist', name: 'Floors, glass and tanks', line: 'Work that needs its own machines' },
+  { id: 'business', name: 'For businesses', line: 'Offices, shops, clinics, schools and kitchens' },
 ];
 
 export interface Service {
