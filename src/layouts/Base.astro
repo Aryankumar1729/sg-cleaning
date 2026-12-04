@@ -1,0 +1,92 @@
+---
+import '../styles/site.css';
+import { site, telHref, whatsappHref } from '../config/site';
+
+interface Props {
+  title: string;
+  description: string;
+  current?: 'home' | 'services' | 'contact';
+}
+
+const { title, description, current } = Astro.props;
+const hours = site.hours;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500;12..96,75..100,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="slab">
+      <nav class="container slab__bar" aria-label="Main">
+        <a class="wordmark" href="/" aria-label="SG Cleaning, home">{site.name}</a>
+        <ul class="slab__links">
+          <li class="hide-sm"><a href="/services" aria-current={current === 'services' ? 'page' : undefined}>Services</a></li>
+          <li><a href="/contact" aria-current={current === 'contact' ? 'page' : undefined}>Contact</a></li>
+        </ul>
+        <a class="btn" href="/contact#book">Book a clean</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-foot">
+      <div class="container">
+        <a class="mast" href="/" aria-label="SG Cleaning, home">{site.name}</a>
+        <div class="grid">
+          <div class="col">
+            <small>Book</small>
+            <ul>
+              <li><a href="/contact#book">Booking form</a></li>
+              <li><a href={whatsappHref}>WhatsApp</a></li>
+              <li><a href={telHref}>Call {site.phoneDisplay}</a></li>
+            </ul>
+          </div>
+          <div class="col">
+            <small>Pages</small>
+            <ul>
+              <li><a href="/">Home</a></li>
+              <li><a href="/services">Services</a></li>
+              <li><a href="/contact">Contact</a></li>
+            </ul>
+          </div>
+          <div class="col">
+            <small>Areas</small>
+            <ul>{site.areas.map((a) => <li>{a}</li>)}</ul>
+          </div>
+          <div class="col">
+            <small>Hours and email</small>
+            <p>{hours ?? <span class="fill" data-fill="hours">Hours to be added</span>}</p>
+            <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+          </div>
+          <p class="credits" data-credits>
+            Photographs (stand-ins):{' '}
+            <a href="https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Alte_Brennerei_L%C3%B6hning_--_2015_--_8602-6.jpg">Dietmar Rabich</a> (CC BY-SA 4.0, Wikimedia Commons),{' '}
+            <a href="https://commons.wikimedia.org/wiki/File:High-Pressure-Cleaning-with-Personal-Protective-Equipment-01.jpg">CEphoto, Uwe Aranas</a> (CC BY-SA 3.0, Wikimedia Commons),{' '}
+            <a href="https://commons.wikimedia.org/wiki/File:Marble_blocks_pattern_texture.jpg">Titus Tscharntke</a> (Public domain, Wikimedia Commons).{' '}
+            © {new Date().getFullYear()} {site.name}.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+      document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });
+    </script>
+  </body>
+</html>

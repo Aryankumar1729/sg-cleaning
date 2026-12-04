@@ -1,0 +1,31 @@
+[
+ {
+  "shape": "Narrative Workflow",
+  "theme": "editorial",
+  "axes": "light/display-condensed/chromatic-green",
+  "hero": "Ledge",
+  "nav": "slab",
+  "footer": "mast",
+  "imagery": "photographs, library 3 (stand-ins), natural · product sample: WhatsApp booking message",
+  "photos": [
+   "Dülmen_Alte_Brennerei_Löhning_2015_8602-6",
+   "High-Pressure-Cleaning-with-Personal-Protective-Equipment-01",
+   "Marble_blocks_pattern_texture"
+  ],
+  "entry": "none",
+  "fingerprint": "97cd13",
+  "sections": [
+   "Hero (Ledge)",
+   "Steps (4 stages)",
+   "Switcher (homes/businesses)",
+   "Grid (three areas)",
+   "Band (ink close)",
+   "Footer (mast)"
+  ],
+  "signature": "the WhatsApp booking message shown as it arrives",
+  "waived": [],
+  "prompt": "SG Cleaning deep cleaning service, Noida/Greater Noida/Indirapuram, book via WhatsApp",
+  "date": "2026-12-04",
+  "mode": "build"
+ }
+]

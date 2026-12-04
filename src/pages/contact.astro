@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import BookingForm from '../components/BookingForm.astro';
+import { site, telHref, whatsappHref } from '../config/site';
+---
+<Base
+  title="Book a clean · SG Cleaning"
+  description="Book a deep clean in Noida, Greater Noida or Indirapuram: fill in the form and send it on WhatsApp, or call us."
+  current="contact"
+>
+  <section class="page-head page-head--tight" id="book" aria-labelledby="book-title">
+    <div class="container grid">
+      <h1 id="book-title">Book a clean</h1>
+      <p class="lead">Same-day and next-day slots. We reply with a time and quote.</p>
+    </div>
+  </section>
+
+  <section class="book-section" aria-label="Booking form and other ways to reach us">
+    <div class="container">
+      <div class="grid book">
+      <div class="book__form">
+        <BookingForm />
+      </div>
+      <dl class="book__facts facts">
+        <div><dt>WhatsApp</dt><dd><a href={whatsappHref}>Chat with us</a></dd></div>
+        <div><dt>Call</dt><dd><a href={telHref}>{site.phoneDisplay}</a></dd></div>
+        <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+        <div><dt>Hours</dt><dd>{site.hours ?? <span class="fill" data-fill="hours">Hours to be added</span>}</dd></div>
+        <div><dt>Areas</dt><dd>{site.areas.join(', ')}</dd></div>
+      </dl>
+      </div>
+    </div>
+  </section>
+</Base>

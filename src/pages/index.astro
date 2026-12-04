@@ -1,0 +1,194 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, services, whatsappHref, telHref } from '../config/site';
+import { buildWhatsAppMessage } from '../lib/whatsapp';
+
+// A sample of what the booking form sends: clearly a sample, never a real customer.
+const sampleMessage = buildWhatsAppMessage({
+  name: 'Example name',
+  phone: '98765 43210',
+  area: 'Noida',
+  service: 'Home deep clean',
+  notes: '2BHK, kitchen first',
+});
+const homes = services.filter((s) => s.audience === 'homes');
+const businesses = services.filter((s) => s.audience === 'businesses');
+---
+<Base
+  title="SG Cleaning · Deep cleaning in Noida, Greater Noida and Indirapuram"
+  description={site.description}
+  current="home"
+>
+  <section class="container ledge" aria-labelledby="hero-title">
+    <figure
+      class="photo ledge__field"
+      data-slot="hero"
+      data-alt="A room in a home SG Cleaning has just deep cleaned, in daylight, empty and bright"
+    >
+      <img
+        src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/D%C3%BClmen%2C_Alte_Brennerei_L%C3%B6hning_--_2015_--_8602-6.jpg/1280px-D%C3%BClmen%2C_Alte_Brennerei_L%C3%B6hning_--_2015_--_8602-6.jpg"
+        srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/D%C3%BClmen%2C_Alte_Brennerei_L%C3%B6hning_--_2015_--_8602-6.jpg/960px-D%C3%BClmen%2C_Alte_Brennerei_L%C3%B6hning_--_2015_--_8602-6.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/D%C3%BClmen%2C_Alte_Brennerei_L%C3%B6hning_--_2015_--_8602-6.jpg/1280px-D%C3%BClmen%2C_Alte_Brennerei_L%C3%B6hning_--_2015_--_8602-6.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/D%C3%BClmen%2C_Alte_Brennerei_L%C3%B6hning_--_2015_--_8602-6.jpg/1920px-D%C3%BClmen%2C_Alte_Brennerei_L%C3%B6hning_--_2015_--_8602-6.jpg 1920w"
+        sizes="(min-width: 90rem) 1312px, 100vw"
+        width="3149"
+        height="4728"
+        alt="An empty white room with one arched window at its end"
+        style="object-position: 55% 78%"
+        fetchpriority="high"
+      />
+    </figure>
+    <div class="grid ledge__text">
+      <h1 id="hero-title">Deep cleaning for homes and offices.</h1>
+      <div class="ledge__side">
+        <p class="lead">Verified teams with their own kit, across Noida, Greater Noida and Indirapuram.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="/contact#book">Book a clean</a>
+          <a class="btn" href={whatsappHref}>WhatsApp us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--l" aria-labelledby="how-title">
+    <div class="container">
+      <div class="opens head">
+        <h2 id="how-title">How a deep clean goes</h2>
+      </div>
+      <ol class="stages">
+        <li class="stage">
+          <div class="stage__text">
+            <h3>Message us</h3>
+            <p>The booking form writes the WhatsApp message for you. Press send, and we reply with a quote.</p>
+            <p><a class="textlink" href="/contact#book">Open the booking form</a></p>
+          </div>
+          <figure class="stage__object message" data-kind="product">
+            <div class="message__meta"><span>To SG Cleaning, on WhatsApp</span><span>Sample</span></div>
+            <pre>{sampleMessage}</pre>
+          </figure>
+        </li>
+
+        <li class="stage">
+          <div class="stage__text">
+            <h3>Pick a day</h3>
+            <p>Same-day and next-day slots available, for homes and for businesses.</p>
+          </div>
+          <dl class="stage__object days">
+            <div><dt>Today</dt><dd>Same-day slots</dd></div>
+            <div><dt>Tomorrow</dt><dd>Next-day slots</dd></div>
+          </dl>
+        </li>
+
+        <li class="stage">
+          <div class="stage__text">
+            <h3>We bring everything</h3>
+            <p>A trained, verified team arrives with its own machines and products.</p>
+          </div>
+          <figure
+            class="stage__object photo"
+            data-slot="kit"
+            data-alt="The SG Cleaning team unloading or using its own cleaning machines at a job"
+          >
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/High-Pressure-Cleaning-with-Personal-Protective-Equipment-01.jpg/1280px-High-Pressure-Cleaning-with-Personal-Protective-Equipment-01.jpg"
+              srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/High-Pressure-Cleaning-with-Personal-Protective-Equipment-01.jpg/960px-High-Pressure-Cleaning-with-Personal-Protective-Equipment-01.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/High-Pressure-Cleaning-with-Personal-Protective-Equipment-01.jpg/1280px-High-Pressure-Cleaning-with-Personal-Protective-Equipment-01.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/High-Pressure-Cleaning-with-Personal-Protective-Equipment-01.jpg/1920px-High-Pressure-Cleaning-with-Personal-Protective-Equipment-01.jpg 1920w"
+              sizes="(min-width: 60rem) 50vw, 100vw"
+              width="3758"
+              height="2505"
+              alt="A worker in waterproofs cleaning with a pressure washer"
+              style="object-position: 40% 50%"
+              loading="lazy"
+            />
+          </figure>
+        </li>
+
+        <li class="stage stage--wide">
+          <div class="stage__text">
+            <h3>Room by room</h3>
+            <p>Every service follows a checklist, so nothing depends on memory.</p>
+            <p><a class="textlink" href="/services">See every checklist</a></p>
+          </div>
+          <div class="stage__object" data-switch>
+            <div class="seg" role="tablist" aria-label="Services for">
+              <button type="button" role="tab" id="tab-homes" aria-controls="panel-homes" aria-selected="true">For homes</button>
+              <button type="button" role="tab" id="tab-business" aria-controls="panel-business" aria-selected="false" tabindex="-1">For businesses</button>
+            </div>
+            <div class="panel" role="tabpanel" id="panel-homes" aria-labelledby="tab-homes">
+              <ul class="rows">
+                {homes.map((s) => (
+                  <li>
+                    <h4>{s.name}</h4>
+                    <p>{s.line}</p>
+                    <a class="textlink" href={`/contact?service=${s.id}#book`}>Book this</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div class="panel" role="tabpanel" id="panel-business" aria-labelledby="tab-business">
+              <ul class="rows">
+                {businesses.map((s) => (
+                  <li>
+                    <h4>{s.name}</h4>
+                    <p>{s.line}</p>
+                    <a class="textlink" href={`/contact?service=${s.id}#book`}>Book this</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="where-title">
+    <div class="container where">
+      <div class="head">
+        <h2 id="where-title">Where we work</h2>
+        <p class="lead">Three areas of Delhi NCR, for now.</p>
+      </div>
+      <ul class="areas">
+        {site.areas.map((a) => <li>{a}</li>)}
+      </ul>
+      <p class="hours"><small>Hours</small> <span>{site.hours ?? <span class="fill" data-fill="hours">Hours to be added</span>}</span></p>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="close-title">
+    <div class="container grid">
+      <h2 id="close-title">Missed a spot? We come back and re-clean it, free.</h2>
+      <div class="band__side">
+        <p>Tell us what needs cleaning, and we’ll reply with a time and a quote.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="/contact#book">Book a clean</a>
+          <a class="btn" href={telHref}>Call us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Tabs: arrow keys move between them; without script both panels show (the CSS hides the tab row).
+    document.querySelectorAll<HTMLElement>('[data-switch]').forEach((root) => {
+      const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+      const select = (tab: HTMLButtonElement, focus = false) => {
+        tabs.forEach((t) => {
+          const on = t === tab;
+          t.setAttribute('aria-selected', String(on));
+          t.tabIndex = on ? 0 : -1;
+          const panel = document.getElementById(t.getAttribute('aria-controls') ?? '');
+          if (panel) panel.hidden = !on;
+        });
+        if (focus) tab.focus();
+      };
+      tabs.forEach((tab, i) => {
+        tab.addEventListener('click', () => select(tab));
+        tab.addEventListener('keydown', (e) => {
+          const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+          if (!step) return;
+          e.preventDefault();
+          select(tabs[(i + step + tabs.length) % tabs.length], true);
+        });
+      });
+      select(tabs.find((t) => t.getAttribute('aria-selected') === 'true') ?? tabs[0]);
+    });
+  </script>
+</Base>

@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, services } from '../config/site';
+import { buildWhatsAppUrl } from '../lib/whatsapp';
+
+const quoteUrl = (name: string) =>
+  buildWhatsAppUrl(site.whatsapp, `Hello SG Cleaning, I’d like a quote for: ${name}.`);
+
+const variant = (i: number) => (i === 1 ? 'service--photo' : i === 3 ? 'service--well' : '');
+---
+<Base
+  title="Services · SG Cleaning"
+  description="Home deep cleaning, kitchen and bathroom, sofa, carpet and mattress, and office cleaning in Noida, Greater Noida and Indirapuram."
+  current="services"
+>
+  <section class="page-head">
+    <div class="container grid">
+      <h1>Four kinds of deep clean.</h1>
+      <p class="lead">Every space is different, so we quote after a quick message.</p>
+    </div>
+  </section>
+
+  {services.map((s, i) => (
+    <section class={`service ${variant(i)}`} id={s.id} aria-labelledby={`${s.id}-title`}>
+      <div class="container">
+        <div class="grid opens">
+          <div class="service__head">
+            <h2 id={`${s.id}-title`}>{s.name}</h2>
+            <p class="lead">{s.forWhom}</p>
+            <div class="actions">
+              <a class="btn" href={quoteUrl(s.name)}>Get a quote on WhatsApp</a>
+            </div>
+          </div>
+          <div class="service__body">
+            {i === 1 && (
+              <figure
+                class="photo"
+                data-slot="kitchen"
+                data-alt="A kitchen counter and hob after an SG Cleaning deep clean"
+              >
+                <img
+                  src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Marble_blocks_pattern_texture.jpg/1280px-Marble_blocks_pattern_texture.jpg"
+                  srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Marble_blocks_pattern_texture.jpg/960px-Marble_blocks_pattern_texture.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Marble_blocks_pattern_texture.jpg/1280px-Marble_blocks_pattern_texture.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Marble_blocks_pattern_texture.jpg/1920px-Marble_blocks_pattern_texture.jpg 1920w"
+                  sizes="(min-width: 60rem) 55vw, 100vw"
+                  width="3488"
+                  height="2616"
+                  alt="A polished pale marble surface"
+                  loading="lazy"
+                />
+              </figure>
+            )}
+            <ul class="checklist" aria-label={`What ${s.name.toLowerCase()} includes`}>
+              {s.included.map((item) => <li>{item}</li>)}
+            </ul>
+            <p class="scope-note">The exact scope is confirmed in your quote.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="band" aria-labelledby="close-title">
+    <div class="container grid">
+      <h2 id="close-title">Not sure which one you need?</h2>
+      <div class="band__side">
+        <p>Describe the space on WhatsApp and we’ll suggest the right clean.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="/contact#book">Book a clean</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

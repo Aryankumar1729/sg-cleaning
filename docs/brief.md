@@ -1,0 +1,84 @@
+# SG Cleaning: site brief
+
+The source of truth for every fact on the site. If something isn't written here, the site doesn't say it. Edit this file first, then the pages.
+
+## The business
+
+- **Name:** SG Cleaning
+- **What it does:** deep cleaning for homes and businesses.
+- **Where:** Delhi NCR, specifically:
+  - Noida
+  - Greater Noida
+  - Indirapuram
+
+  Only these three for now; more areas later.
+- **Language of the site:** English only.
+
+## Who it's for
+
+| Customer | What they care about |
+|---|---|
+| Households (flats and houses) | Trust (strangers in their home), a thorough job, convenient timing |
+| Small businesses (offices, shops) | Reliability, minimal disruption to work, a clean space ready on time |
+
+## Services
+
+1. **Home deep clean**: the whole flat or house.
+2. **Kitchen & bathroom**: degreasing, descaling, tiles and fittings.
+3. **Sofa, carpet & mattress**: upholstery and fabric cleaning.
+4. **Office & commercial**: offices, shops and commercial spaces.
+
+No prices on the site. Every quote happens after contact.
+
+## Why SG Cleaning (all confirmed true)
+
+- **Trained, verified staff.**
+- **Own equipment and products**: the team brings everything.
+- **Same-day and next-day slots available.**
+- **Free re-clean** if something was missed.
+
+## The one action: book a clean
+
+Every page leads to booking. The nav button says **Book a clean**. There are three ways to book:
+
+1. **Booking form**: name, phone, area, service, preferred date and notes. Submitting it opens WhatsApp with a message already written; the customer just presses send. No form service and no account needed.
+2. **WhatsApp link**: opens a chat directly.
+3. **Phone link**: tap to call.
+
+## Contact details (placeholders, to replace)
+
+All of these live in one file, `src/config/site.ts`, so they only need changing once.
+
+| Detail | Status |
+|---|---|
+| Phone number | TODO, placeholder for now |
+| WhatsApp number | TODO, placeholder for now |
+| Email | TODO, placeholder for now |
+| Hours | TODO, placeholder for now |
+
+## Tone and look
+
+- **Tone:** editorial: considered, calm and confident, like a well-made magazine. Plain sentences, no hype, no exclamation marks.
+- **Colour and type:** Hallmark picks them and says what it picked.
+- **Never:** sparkle emoji, "✨ spotless", stock photos of smiling people in gloves, cartoon bubbles.
+
+## Material
+
+| Real (on the site) | Stand-in (replace later) | Absent (never on the site) |
+|---|---|---|
+| Name, services, areas, the four strengths, the three ways to book | Photos: library stand-ins in marked slots until real ones go in `public/photos/` | Customer counts, years in business, star ratings, reviews or testimonials, client logos, prices, certifications not listed above |
+
+**Photos wanted, in order of value:**
+
+1. Before/after pairs from real jobs.
+2. The team at work.
+3. The equipment.
+4. Finished rooms.
+
+## Never claim
+
+- No numbers that weren't given: "500+ homes", "10 years", "4.9★".
+- No quotes or reviews until real ones with names are supplied.
+- No logos of clients, partners or "as seen in".
+- No "eco-friendly", "certified" or "insured" until confirmed.
+- No areas beyond the three listed.
