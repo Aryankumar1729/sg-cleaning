@@ -12,7 +12,7 @@
   --color-ink: oklch(27% 0.04 222); --color-ink-2: oklch(38% 0.035 220); --color-muted: oklch(48% 0.03 215);
   --color-rule: oklch(27% 0.04 222 / 0.12); --color-rule-2: oklch(27% 0.04 222 / 0.2);
   --color-accent: oklch(50% 0.105 182); --color-accent-ink: oklch(99.5% 0.004 175); --color-focus: oklch(50% 0.13 205);
-  --color-accent-deep: oklch(42% 0.09 186); --color-accent-soft: oklch(92% 0.055 178); --color-accent-hover: oklch(45% 0.1 184);
+  --color-accent-deep: oklch(42% 0.09 186); --color-scrim: oklch(22% 0.04 222); --color-on-photo: oklch(99.5% 0.004 175); --color-accent-soft: oklch(92% 0.055 178); --color-accent-hover: oklch(45% 0.1 184);
   --font-display: "Lexend", ui-sans-serif, system-ui, sans-serif; --font-body: "Figtree", ui-sans-serif, system-ui, sans-serif; --font-outlier: var(--font-display);
   --radius-card: 20px; --radius-control: 12px; --radius-pill: 999px; --rule-hair: 1px;
   --shadow-card: 0 1px 2px oklch(27% 0.04 222 / 0.05), 0 16px 40px -16px oklch(27% 0.04 222 / 0.22);

@@ -1,0 +1,24 @@
+---
+// Round Call and WhatsApp buttons that stay in the corner while people scroll.
+// They step aside while the hero's quote builder or the booking form's send button is on screen,
+// so they never cover the main action. Without JavaScript they always show.
+import Icon from './Icon.astro';
+import { site, telHref, whatsappHref } from '../config/site';
+---
+<div class="quick" role="group" aria-label="Quick contact" data-quick>
+  <a class="quick__btn quick__btn--wa" href={whatsappHref} aria-label="Chat on WhatsApp"><Icon name="chat" size={24} /></a>
+  <a class="quick__btn" href={telHref} aria-label={`Call ${site.name}`}><Icon name="phone" size={22} /></a>
+</div>
+
+<script>
+  const quick = document.querySelector<HTMLElement>('[data-quick]');
+  const targets = Array.from(document.querySelectorAll<HTMLElement>('.hero, form button[type="submit"]'));
+  if (quick && targets.length && 'IntersectionObserver' in window) {
+    const onScreen = new Set<Element>();
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? onScreen.add(e.target) : onScreen.delete(e.target)));
+      quick.toggleAttribute('data-away', onScreen.size > 0);
+    });
+    targets.forEach((t) => io.observe(t));
+  }
+</script>

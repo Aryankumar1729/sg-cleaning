@@ -4,13 +4,16 @@ Three pages. Every fact comes from [brief.md](brief.md). The copy below is a dra
 
 **Nav (every page):** SG Cleaning (home) · Services · Contact · **Book a clean** (button, goes to the booking form)
 
+**Quick contact (every page):** round WhatsApp and Call buttons in the bottom-right corner. They hide while the home hero or the booking form's send button is on screen.
+
 **Footer (every page):** SG Cleaning · the three areas · phone · WhatsApp · email · hours
 
 ---
 
 ## 1. Home (`/`)
 
-### Hero: the quote builder
+### Hero: the quote builder over a photo
+- **Photo:** full width behind the hero, under a dark teal scrim; white text on the left, the message card on the right.
 - **Headline:** Deep cleaning, booked on WhatsApp
 - **Line under it:** Homes and businesses across Noida, Greater Noida and Indirapuram.
 - **Ticks:** every service as a chip, under "For homes" and "For businesses". Ticking one adds it to the message.
