@@ -5,6 +5,7 @@ import { services } from '../../src/config/site';
 const PAGES = [
   { path: '/', h1: 'Deep cleaning and pest control, booked on WhatsApp' },
   { path: '/services', h1: 'Deep cleaning, room by room' },
+  { path: '/business', h1: 'Cleaning for offices, shops and kitchens' },
   { path: '/contact', h1: 'Book a clean' },
 ];
 
@@ -56,17 +57,21 @@ for (const { path, h1 } of PAGES) {
   });
 }
 
-test('the hero shows the logo, the headline and both actions without scrolling', async ({ page, isMobile }) => {
+test('the hero shows the headline, both actions and the service sheet without scrolling', async ({ page, isMobile }) => {
   await page.setViewportSize(isMobile ? { width: 375, height: 812 } : { width: 1280, height: 800 });
   await page.goto('/');
   const hero = page.locator('.hero');
-  await expect(hero.getByRole('img', { name: /logo/ })).toBeVisible();
   await expect(hero.getByRole('heading', { level: 1 })).toBeInViewport();
   if (!isMobile) {
     await expect(hero.getByRole('link', { name: 'Get a quote' })).toBeInViewport();
     await expect(hero.getByRole('link', { name: /^Call / })).toBeInViewport();
   }
-  await expect(hero.getByRole('link', { name: 'Pest control' })).toHaveAttribute('href', '/services#pest');
+  const sheet = hero.getByRole('complementary', { name: 'Home deep clean' });
+  if (!isMobile) await expect(sheet).toBeInViewport();
+  await expect(sheet.getByRole('listitem')).toHaveCount(6);
+  await expect(sheet.getByRole('link')).toHaveAttribute('href', '/services#home');
+  // two actions and the sheet's one link, nothing else
+  await expect(hero.getByRole('link')).toHaveCount(3);
 });
 
 test('"Get a quote" leads to the quote builder', async ({ page }) => {
@@ -90,6 +95,96 @@ test('the nav reaches every page', async ({ page, isMobile }) => {
   await expect(nav.getByRole('link', { name: 'Book a clean' })).toHaveAttribute('aria-current', 'page');
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: /S\.G Shine & Shield/ }).click();
   await expect(page).toHaveURL(/\/$/);
+});
+
+test('the top bar links Services, For businesses and the phone, and folds into a menu on phones', async ({ page, isMobile }) => {
+  await page.goto('/');
+  const nav = page.getByRole('navigation', { name: 'Main' });
+  const menu = nav.getByRole('button', { name: 'Menu' });
+  if (isMobile) {
+    await expect(nav.getByRole('link', { name: 'For businesses' })).toBeHidden();
+    await expect(menu).toHaveAttribute('aria-expanded', 'false');
+    await menu.click();
+    await expect(menu).toHaveAttribute('aria-expanded', 'true');
+    await expect(nav.getByRole('link', { name: '+91 95602 57792' })).toHaveAttribute('href', 'tel:+919560257792');
+    await page.keyboard.press('Escape');
+    await expect(menu).toHaveAttribute('aria-expanded', 'false');
+    await expect(menu).toBeFocused();
+    await menu.click();
+  } else {
+    await expect(menu).toBeHidden();
+    await expect(nav.getByRole('link', { name: /Call \+91 95602 57792/ })).toHaveAttribute('href', 'tel:+919560257792');
+  }
+  await expect(nav.getByRole('link', { name: 'Pest control' })).toHaveCount(0);
+  await nav.getByRole('link', { name: 'For businesses' }).click();
+  await expect(page).toHaveURL(/\/business$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Cleaning for offices, shops and kitchens');
+  await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'For businesses', includeHidden: true })).toHaveAttribute('aria-current', 'page');
+});
+
+test.describe('for businesses page', () => {
+  test('shows both business services with their checklists and quote links', async ({ page }) => {
+    await page.goto('/business');
+    for (const id of ['office', 'restaurant']) {
+      const row = page.locator(`article#${id}`);
+      await expect(row.getByRole('link', { name: 'Get a quote on WhatsApp' })).toHaveAttribute('href', /^https:\/\/wa\.me\/919560257792\?text=/);
+      await row.getByText('What’s included').click();
+      await expect(row.getByRole('list', { name: /includes/ })).toBeVisible();
+    }
+  });
+
+  test('"Get a business quote" leads to the form', async ({ page }) => {
+    await page.goto('/business');
+    await page.getByRole('link', { name: 'Get a business quote' }).click();
+    await expect(page).toHaveURL(/#business-quote$/);
+    await expect(page.getByLabel('Business name')).toBeInViewport();
+  });
+
+  test('an empty submit focuses the first missing field and opens nothing', async ({ page }) => {
+    await page.goto('/business');
+    const form = page.locator('#business-form');
+    await form.getByRole('button', { name: 'Send on WhatsApp' }).click();
+    await expect(page.getByLabel('Business name')).toBeFocused();
+    await expect(page.getByLabel('Business name')).toHaveAttribute('aria-invalid', 'true');
+    await expect(form).not.toHaveAttribute('data-last-url');
+  });
+
+  test('a complete request opens WhatsApp with the business details', async ({ page }) => {
+    await page.goto('/business');
+    await page.evaluate(() => { window.open = () => null; });
+    const form = page.locator('#business-form');
+    await form.getByLabel('Business name').fill('Brightline Studio');
+    await form.getByLabel('Your name').fill('Ravi Mehta');
+    await form.getByLabel('Phone', { exact: true }).fill('98765 43210');
+    await form.getByLabel('Area').selectOption('Indirapuram');
+    await form.getByLabel('Kind of space').selectOption('Office');
+    await form.getByLabel('How often').selectOption('Monthly');
+    await form.getByLabel(/Size in sq ft/).fill('1800');
+    await page.locator('#business-form').getByRole('button', { name: 'Send on WhatsApp' }).click();
+    const url = await page.locator('#business-form').getAttribute('data-last-url');
+    const text = new URL(url ?? '').searchParams.get('text') ?? '';
+    expect(text).toContain('Business: Brightline Studio');
+    expect(text).toContain('Space: Office');
+    expect(text).toContain('Size: about 1800 sq ft');
+    expect(text).toContain('How often: Monthly');
+  });
+});
+
+test('a group link on the services page filters, even when already on the page', async ({ page }) => {
+  await page.goto('/services#rooms');
+  await expect(page.locator('section.group#business')).toBeHidden();
+  await page.evaluate(() => { location.hash = 'business'; });
+  await expect(page.locator('section.group#business')).toBeVisible();
+  await expect(page.locator('section.group#rooms')).toBeHidden();
+  await expect(page.getByRole('navigation', { name: 'Service groups' }).getByRole('link', { name: 'For businesses' })).toHaveAttribute('aria-current', 'true');
+});
+
+test('the top bar gains its shadow once the page scrolls', async ({ page }) => {
+  await page.goto('/services');
+  const bar = page.locator('[data-topbar]');
+  await expect(bar).not.toHaveAttribute('data-scrolled');
+  await page.evaluate(() => window.scrollTo(0, 600));
+  await expect(bar).toHaveAttribute('data-scrolled', '');
 });
 
 test.describe('floating call and WhatsApp buttons', () => {
@@ -217,12 +312,20 @@ test.describe('services page', () => {
   test('has a section for every service, each with a WhatsApp quote link', async ({ page }) => {
     await page.goto('/services');
     for (const s of services) {
-      const section = page.locator(`article#${s.id}`);
-      await expect(section.getByRole('heading', { level: 3 })).toHaveText(s.name);
+      // Named by its own heading, or by its group's heading when it is alone in the group
+      const section = page.getByRole('article', { name: s.name, exact: true });
+      await expect(section).toHaveCount(1);
       const quote = await section.getByRole('link', { name: 'Get a quote on WhatsApp' }).getAttribute('href');
       expect(new URL(quote ?? '').searchParams.get('text')).toContain(s.name);
-      await expect(section.getByRole('link', { name: `Book with the form: ${s.name}` })).toHaveAttribute('href', `/contact?service=${s.id}#book`);
+      await expect(section.getByRole('link')).toHaveCount(1);
     }
+  });
+
+  test('a group with one service names it once', async ({ page }) => {
+    await page.goto('/services');
+    const group = page.locator('section.group#pest');
+    await expect(group.getByRole('heading', { name: 'Pest control' })).toHaveCount(1);
+    await expect(group.getByText('Cockroaches, ants, mosquitoes, bed bugs and rodents')).toHaveCount(1);
   });
 
   test('"What’s included" opens to the checklist', async ({ page }) => {
@@ -246,22 +349,43 @@ test.describe('services page', () => {
     await filter.getByRole('link', { name: 'All' }).click();
     await expect(page.locator('section.group#rooms')).toBeVisible();
   });
-
-  test('video slots show a poster and say the video is coming', async ({ page }) => {
-    await page.goto('/services');
-    const slot = page.locator('[data-video-slot="floor"]');
-    await slot.scrollIntoViewIfNeeded();
-    await expect(slot.locator('img')).toBeVisible();
-    await expect(slot.locator('figcaption')).toContainText('Video coming soon');
-    const box = await slot.boundingBox();
-    const width = await page.evaluate(() => window.innerWidth);
-    expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThanOrEqual(width);
-  });
 });
 
-test('the home page lists every service and has its video slot', async ({ page }) => {
+test('the home page links every service and hides the video section until a video is set', async ({ page }) => {
   await page.goto('/');
-  const links = await page.locator('main .group-card a[href^="/services#"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
-  expect(links.sort()).toEqual(services.map((s) => `/services#${s.id}`).sort());
-  await expect(page.locator('[data-video-slot="home-video"] figcaption')).toContainText('Video coming soon');
+  const links = await page.locator('main .menu__links a[href^="/services#"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+  expect([...new Set(links)].sort()).toEqual(services.map((s) => `/services#${s.id}`).sort());
+  await expect(page.locator('.menu__group').filter({ hasText: 'Pest control' }).getByRole('link', { name: 'Cockroaches' })).toBeVisible();
+  await expect(page.locator('[data-video-slot="home-video"]')).toHaveCount(0);
+  await expect(page.getByText('Video coming soon')).toHaveCount(0);
+});
+
+test.describe('home page sections', () => {
+  test('"How a booking works" shows four numbered steps in order', async ({ page }) => {
+    await page.goto('/');
+    const steps = page.getByRole('region', { name: 'How a booking works' }).getByRole('listitem');
+    await expect(steps).toHaveCount(4);
+    await expect(steps.first().getByRole('heading', { level: 3 })).toHaveText('Tell us what needs cleaning');
+    await expect(steps.last().getByRole('heading', { level: 3 })).toHaveText('Missed a spot? We come back');
+  });
+
+  test('every question opens to its answer, and the answers are marked up for search', async ({ page }) => {
+    await page.goto('/');
+    const faq = page.getByRole('region', { name: 'Questions, answered' });
+    const items = faq.locator('details');
+    await expect(items).toHaveCount(8);
+    const first = items.first();
+    await expect(first.locator('.faq__answer')).toBeHidden();
+    await first.locator('summary').click();
+    await expect(first.locator('.faq__answer')).toBeVisible();
+    await expect(first.locator('.faq__answer')).toContainText('Noida');
+    const schema = JSON.parse((await faq.locator('script[type="application/ld+json"]').textContent()) ?? '{}');
+    expect(schema['@type']).toBe('FAQPage');
+    expect(schema.mainEntity).toHaveLength(8);
+  });
+
+  test('shows no reviews section until there are real reviews', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.getByRole('heading', { name: 'What customers say' })).toHaveCount(0);
+  });
 });

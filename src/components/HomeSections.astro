@@ -3,7 +3,8 @@
 import Icon from './Icon.astro';
 import Photo from './Photo.astro';
 import VideoSlot from './VideoSlot.astro';
-import { site, services, groups, telHref } from '../config/site';
+import { site, services, groups, reviews, telHref } from '../config/site';
+import { videos } from '../config/media';
 
 interface Props {
   /** Show the round badge in a "Who we are" section. */
@@ -12,13 +13,46 @@ interface Props {
 const { badge = false } = Astro.props;
 
 const strengths = [
-  { icon: 'shield', title: 'Trained, verified staff', line: 'The same careful team, checked before they join.' },
-  { icon: 'wrench', title: 'We bring everything', line: 'Our own machines and products, nothing borrowed.' },
-  { icon: 'calendar', title: 'Same-day and next-day slots', line: 'For homes and for businesses.' },
-  { icon: 'redo', title: 'Free re-clean', line: 'Missed a spot? We come back for it.' },
+  { title: 'Trained, verified staff', line: 'The same careful team, checked before they join.' },
+  { title: 'We bring everything', line: 'Our own machines and products, nothing borrowed.' },
+  { title: 'Same-day and next-day slots', line: 'For homes and for businesses.' },
+  { title: 'Free re-clean', line: 'Missed a spot? We come back for it.' },
+];
+
+// A group with one service (pest control) lists what that service covers instead of repeating its name.
+const groupCards = groups.map((g) => {
+  const items = services.filter((s) => s.group === g.id);
+  if (items.length !== 1) return { ...g, links: items.map((s) => ({ href: `/services#${s.id}`, label: s.name })) };
+  const parts = g.line.split(/, | and /);
+  return { ...g, links: parts.map((p) => ({ href: `/services#${items[0].id}`, label: p.charAt(0).toUpperCase() + p.slice(1) })) };
+});
+
+const homeVideo = videos['home-video'];
+
+// How a booking goes, in order. Every line is a fact the site already states.
+const steps = [
+  { title: 'Tell us what needs cleaning', line: 'Tick it in the quote builder above, fill in the booking form, or just message us on WhatsApp.' },
+  { title: 'Get a time and a quote', line: 'We reply with a slot and a price, with the exact scope spelled out before anyone arrives.' },
+  { title: 'The team arrives with everything', line: 'Our own machines and products, nothing borrowed. Same-day and next-day slots.' },
+  { title: 'Missed a spot? We come back', line: 'Tell us what we missed and we re-clean it, free.' },
 ] as const;
 
-const groupCards = groups.map((g) => ({ ...g, items: services.filter((s) => s.group === g.id) }));
+const faqs: { q: string; a: string; link?: { href: string; label: string } }[] = [
+  { q: 'Which areas do you cover?', a: `${site.areas.slice(0, -1).join(', ')} and ${site.areas.at(-1)}, in Delhi NCR.` },
+  { q: 'How soon can you come?', a: `We keep same-day and next-day slots, ${site.hours ? site.hours.charAt(0).toLowerCase() + site.hours.slice(1) : 'every day'}.` },
+  { q: 'How do you price a clean?', a: 'Send us what needs cleaning on WhatsApp, or tick it in the quote builder. We reply with a time and a quote, with the exact scope spelled out.' },
+  { q: 'Do I need to provide anything?', a: 'No. We bring our own machines and cleaning products.' },
+  { q: 'What if you miss a spot?', a: 'Tell us and we come back and re-clean it, free.' },
+  { q: 'Do you clean windows from outside?', a: 'Only glass we can reach from inside the home or from a balcony. We don’t clean the outside of windows that would mean leaning out, ladders or ropes, because it isn’t safe for the team.', link: { href: '/services#windows', label: 'See the windows checklist' } },
+  { q: 'What does pest control cover?', a: 'Cockroaches, ants, mosquitoes, bed bugs and rodents, in homes, offices, shops and kitchens. Book it on its own or after a deep clean.', link: { href: '/services#pest', label: 'See the pest control checklist' } },
+  { q: 'Do you clean offices and restaurants?', a: 'Yes: offices, shops, clinics, schools and restaurant kitchens. One-off deep cleans, or weekly and monthly visits on contract.', link: { href: '/business', label: 'Cleaning for businesses' } },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
 ---
 <section class="strengths" aria-labelledby="strengths-title">
   <div class="container">
@@ -26,11 +60,8 @@ const groupCards = groups.map((g) => ({ ...g, items: services.filter((s) => s.gr
     <ul class="strengths__list">
       {strengths.map((s) => (
         <li>
-          <span class="strengths__icon"><Icon name={s.icon} size={20} /></span>
-          <div>
-            <h3>{s.title}</h3>
-            <p>{s.line}</p>
-          </div>
+          <h3>{s.title}</h3>
+          <p>{s.line}</p>
         </li>
       ))}
     </ul>
@@ -43,44 +74,55 @@ const groupCards = groups.map((g) => ({ ...g, items: services.filter((s) => s.gr
       <h2 id="services-title">Deep cleaning and pest control</h2>
       <a class="textlink" href="/services">See every checklist</a>
     </div>
-    <div class="mosaic">
-      {groupCards.map((g, i) => (
-        <>
-          <div class="card group-card">
-            <h3>{g.name}</h3>
-            <ul class="group-card__list">
-              {g.items.map((s) => (
-                <li><a href={`/services#${s.id}`}>{s.name}</a></li>
+    <div class="menu">
+      <ul class="menu__groups">
+        {groupCards.map((g) => (
+          <li class="menu__group">
+            <h3 class="menu__name">{g.name}</h3>
+            <ul class="menu__links">
+              {g.links.map((l) => (
+                <li><a href={l.href}>{l.label}</a></li>
               ))}
             </ul>
-          </div>
-          {i === 0 && (
-            <Photo slot="kitchen" class="card mosaic__photo" want={`A kitchen hob, chimney and counter right after a ${site.shortName} deep clean`} sizes="(min-width: 60rem) 33vw, 100vw" />
-          )}
-        </>
-      ))}
+          </li>
+        ))}
+      </ul>
+      <Photo slot="kitchen" class="menu__photo" want={`A kitchen hob, chimney and counter right after a ${site.shortName} deep clean`} sizes="(min-width: 60rem) 33vw, 100vw" />
     </div>
   </div>
 </section>
 
+<section class="section steps-section" aria-labelledby="steps-title">
+  <div class="container">
+    <div class="section__head">
+      <h2 id="steps-title">How a booking works</h2>
+      <a class="textlink" href="/contact#book">Book a clean</a>
+    </div>
+    <ol class="steps">
+      {steps.map((st, n) => (
+        <li class="step">
+          <span class="step__num" aria-hidden="true">{n + 1}</span>
+          <h3 class="step__title">{st.title}</h3>
+          <p class="step__line">{st.line}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
 {badge && (
-  <section class="section section--tint" aria-labelledby="who-title">
+  <section class="section who-section" aria-labelledby="who-title">
     <div class="container who">
-      <img class="who__badge" src="/brand/badge.jpg" width="900" height="900" loading="lazy" alt={`The ${site.shortName} badge: deep cleaning and pest control for homes, offices, sofas and carpets`} />
+      <img class="who__badge" src="/brand/badge.jpg" width="112" height="112" loading="lazy" alt={`The ${site.shortName} badge: deep cleaning and pest control for homes, offices, sofas and carpets`} />
       <div class="who__text">
-        <h2 id="who-title">{site.name}</h2>
-        <p class="lead">One team for deep cleaning and pest control, across {site.areas.slice(0, -1).join(', ')} and {site.areas.at(-1)}.</p>
-        <ul class="who__list">
-          <li><Icon name="house" size={20} /> Home cleaning</li>
-          <li><Icon name="building" size={20} /> Office cleaning</li>
-          <li><Icon name="sofa" size={20} /> Sofa and carpet cleaning</li>
-          <li><Icon name="bug" size={20} /> Pest control</li>
-        </ul>
+        <h2 id="who-title">One team for cleaning and pest control</h2>
+        <p>Homes, sofas, tanks, offices and pests, all booked with one message.</p>
       </div>
     </div>
   </section>
 )}
 
+{homeVideo.src && (
 <section class:list={['section', { 'section--tint': !badge }, 'watch']} aria-labelledby="watch-title">
   <div class="container watch__grid">
     <div class="watch__head">
@@ -90,6 +132,23 @@ const groupCards = groups.map((g) => ({ ...g, items: services.filter((s) => s.gr
     <VideoSlot slot="home-video" sizes="(min-width: 60rem) 60vw, 100vw" />
   </div>
 </section>
+)}
+
+{reviews.length > 0 && (
+  <section class="section reviews-section" aria-labelledby="reviews-title">
+    <div class="container">
+      <h2 id="reviews-title">What customers say</h2>
+      <ul class="reviews">
+        {reviews.map((r) => (
+          <li class="review">
+            <blockquote><p>{r.quote}</p></blockquote>
+            <p class="review__by">{r.name}, {r.place}{r.service && <span class="review__service">{r.service}</span>}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
 
 <section class="section" aria-labelledby="where-title">
   <div class="container where">
@@ -98,10 +157,31 @@ const groupCards = groups.map((g) => ({ ...g, items: services.filter((s) => s.gr
       <p class="hours"><Icon name="clock" size={18} /> {site.hours ?? 'Hours: ask on WhatsApp'}</p>
     </div>
     <ul class="areas">
-      {site.areas.map((a) => <li><Icon name="pin" size={22} /> {a}</li>)}
+      {site.areas.map((a) => <li><Icon name="pin" size={20} /> {a}</li>)}
     </ul>
     <p class="caption">Three areas of Delhi NCR, for now.</p>
   </div>
+</section>
+
+<section class="section faq-section" aria-labelledby="faq-title">
+  <div class="container faq">
+    <div class="faq__head">
+      <h2 id="faq-title">Questions, answered</h2>
+      <p class="lead">Anything else, ask on WhatsApp or call {site.phoneDisplay}.</p>
+    </div>
+    <div class="faq__list">
+      {faqs.map((f) => (
+        <details class="faq__item">
+          <summary>{f.q} <Icon name="chevron" size={18} class="included__chevron" /></summary>
+          <div class="faq__answer">
+            <p>{f.a}</p>
+            {f.link && <a class="textlink" href={f.link.href}>{f.link.label}</a>}
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 </section>
 
 <section class="section section--flush" aria-labelledby="close-title">
