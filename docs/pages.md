@@ -12,8 +12,8 @@ Three pages. Every fact comes from [brief.md](brief.md). The copy below is a dra
 
 ## 1. Home (`/`)
 
-### Hero: logo on a navy-to-blue gradient
-- **Logo:** large, on the right (on top on phones).
+### Hero: navy-to-blue gradient with the service sheet
+- **Service sheet:** on the right (under the actions on phones), a white card: "Home deep clean, what one visit covers" and the first six checklist items, with a link to the full checklist.
 - **Headline:** Deep cleaning and pest control, booked on WhatsApp
 - **Line under it:** Homes and businesses across Noida, Greater Noida and Indirapuram.
 - **Actions:** **Get a quote** (jumps to the quote builder) · Call +91 95602 57792
@@ -27,13 +27,13 @@ Three pages. Every fact comes from [brief.md](brief.md). The copy below is a dra
 One slim row of four, text only, split by hairlines: trained, verified staff · we bring everything · same-day and next-day slots · free re-clean.
 
 ### Eleven kinds of deep clean
-The groups as cards listing their services (each links to its card on `/services`), with the kitchen photo as a tile. The Pest control card lists what it treats (cockroaches, ants, mosquitoes, bed bugs, rodents) instead of repeating its name. Link: See every checklist.
+The groups as rows split by hairlines, each listing its services as links to their rows on `/services`, with the kitchen photo beside them. The Pest control card lists what it treats (cockroaches, ants, mosquitoes, bed bugs, rodents) instead of repeating its name. Link: See every checklist.
 
 ### See a deep clean
 Shown only once the home video is set in `src/config/media.ts`; left out until then.
 
 ### Where we work
-Three area tiles (Noida, Greater Noida, Indirapuram) and the hours ("ask on WhatsApp" until set).
+The three areas (Noida, Greater Noida, Indirapuram) in one row split by hairlines and the hours ("ask on WhatsApp" until set).
 
 ### Closing band
 - **Line:** Missed a spot? We come back and re-clean it, free
@@ -47,7 +47,7 @@ Three area tiles (Noida, Greater Noida, Indirapuram) and the hours ("ask on What
 
 **Group filter** under the headline: All · the four groups. With JavaScript it shows one group; without, it jumps to it.
 
-Then one block per group (heading and one line) holding a card per service: photo or video slot where listed · name · one line · who it's for · **What’s included** (opens to the checklist) · **Get a quote on WhatsApp** (pre-filled with the service name), the card's one action. Two-card groups share a row; the one-card Pest control group runs full width with its checklist beside it. A link to `/services#<service>` opens that card's checklist.
+Then one block per group (heading and one line) holding a row per service, split by hairlines: name, then one line and who it's for, then **Get a quote on WhatsApp** (pre-filled with the service name), with **What’s included** under the text opening to the checklist in two columns. No photos on the rows until there are real ones. A link to `/services#<service>` opens that card's checklist.
 
 The lists below mirror `src/config/site.ts`, which is the source the site reads. Change them there.
 

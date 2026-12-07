@@ -56,18 +56,21 @@ for (const { path, h1 } of PAGES) {
   });
 }
 
-test('the hero shows the logo, the headline and both actions without scrolling', async ({ page, isMobile }) => {
+test('the hero shows the headline, both actions and the service sheet without scrolling', async ({ page, isMobile }) => {
   await page.setViewportSize(isMobile ? { width: 375, height: 812 } : { width: 1280, height: 800 });
   await page.goto('/');
   const hero = page.locator('.hero');
-  await expect(hero.getByRole('img', { name: /logo/ })).toBeVisible();
   await expect(hero.getByRole('heading', { level: 1 })).toBeInViewport();
   if (!isMobile) {
     await expect(hero.getByRole('link', { name: 'Get a quote' })).toBeInViewport();
     await expect(hero.getByRole('link', { name: /^Call / })).toBeInViewport();
   }
-  // two actions, no tiles under them
-  await expect(hero.getByRole('link')).toHaveCount(2);
+  const sheet = hero.getByRole('complementary', { name: 'Home deep clean' });
+  if (!isMobile) await expect(sheet).toBeInViewport();
+  await expect(sheet.getByRole('listitem')).toHaveCount(6);
+  await expect(sheet.getByRole('link')).toHaveAttribute('href', '/services#home');
+  // two actions and the sheet's one link, nothing else
+  await expect(hero.getByRole('link')).toHaveCount(3);
 });
 
 test('"Get a quote" leads to the quote builder', async ({ page }) => {
@@ -247,24 +250,13 @@ test.describe('services page', () => {
     await filter.getByRole('link', { name: 'All' }).click();
     await expect(page.locator('section.group#rooms')).toBeVisible();
   });
-
-  test('video slots show a poster with no "coming soon" caption', async ({ page }) => {
-    await page.goto('/services');
-    const slot = page.locator('[data-video-slot="floor"]');
-    await slot.scrollIntoViewIfNeeded();
-    await expect(slot.locator('img')).toBeVisible();
-    await expect(slot.locator('figcaption')).toHaveCount(0);
-    const box = await slot.boundingBox();
-    const width = await page.evaluate(() => window.innerWidth);
-    expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThanOrEqual(width);
-  });
 });
 
 test('the home page links every service and hides the video section until a video is set', async ({ page }) => {
   await page.goto('/');
-  const links = await page.locator('main .group-card a[href^="/services#"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+  const links = await page.locator('main .menu__links a[href^="/services#"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
   expect([...new Set(links)].sort()).toEqual(services.map((s) => `/services#${s.id}`).sort());
-  await expect(page.locator('.group-card').filter({ hasText: 'Pest control' }).getByRole('link', { name: 'Cockroaches' })).toBeVisible();
+  await expect(page.locator('.menu__group').filter({ hasText: 'Pest control' }).getByRole('link', { name: 'Cockroaches' })).toBeVisible();
   await expect(page.locator('[data-video-slot="home-video"]')).toHaveCount(0);
   await expect(page.getByText('Video coming soon')).toHaveCount(0);
 });

@@ -29,7 +29,7 @@ import { site, services, groups } from '../config/site';
             <h2 id={`${g.id}-title`}>{g.name}</h2>
             <p>{g.line}</p>
           </div>
-          <div class="cards">
+          <div class="rows">
             {services.filter((s) => s.group === g.id).map((s) => <ServiceCard service={s} />)}
           </div>
         </div>
