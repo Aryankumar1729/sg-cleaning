@@ -1,8 +1,6 @@
 // Every business fact the site shows lives here, so it only changes in one place.
 // TODO: replace every value marked TODO with S.G Shine and Shield's real details before launch.
 
-import type { PhotoSlot, VideoSlot } from './media';
-
 export const site = {
   /** The full brand name, for titles, the footer and anywhere it is said once. */
   name: 'S.G Shine and Shield Cleaning Service',
@@ -47,7 +45,7 @@ export const groups: { id: ServiceGroup; name: string; line: string }[] = [
   { id: 'rooms', name: 'Rooms and fabrics', line: 'One room or one kind of furniture, done in depth' },
   { id: 'specialist', name: 'Floors, glass and tanks', line: 'Work that needs its own machines' },
   { id: 'pest', name: 'Pest control', line: 'Cockroaches, ants, mosquitoes, bed bugs and rodents' },
-  { id: 'business', name: 'For businesses', line: 'Offices, shops, clinics, schools and kitchens' },
+  { id: 'business', name: 'For businesses', line: 'A one-off deep clean, or weekly and monthly visits on contract' },
 ];
 
 export interface Service {
@@ -58,8 +56,6 @@ export interface Service {
   line: string;
   forWhom: string;
   included: string[];
-  /** A stand-in photo slot or a video slot from src/config/media.ts. */
-  media?: { photo: PhotoSlot } | { video: VideoSlot };
 }
 
 export const services: Service[] = [
@@ -81,7 +77,6 @@ export const services: Service[] = [
       'Balcony swept, scrubbed and railings wiped',
       'Kitchen and bathrooms included',
     ],
-    media: { video: 'home' },
   },
   {
     id: 'move',
@@ -119,7 +114,6 @@ export const services: Service[] = [
       'Exhaust fan, lights and switchboards cleaned',
       'Floor scrubbed and mopped',
     ],
-    media: { photo: 'kitchen' },
   },
   {
     id: 'bathroom',
@@ -155,7 +149,6 @@ export const services: Service[] = [
       'Spot treatment of stains',
       'Pet hair lifted from fabric',
     ],
-    media: { photo: 'sofa' },
   },
   {
     id: 'carpet',
@@ -187,7 +180,6 @@ export const services: Service[] = [
       'Grout cleaned and restored',
       'Stains lifted from stone where possible',
     ],
-    media: { video: 'floor' },
   },
 
   {
@@ -211,9 +203,9 @@ export const services: Service[] = [
     group: 'specialist',
     audience: 'homes',
     line: 'Glass, frames and railings, the parts of a home that face the weather.',
-    forWhom: 'After the dust and monsoon seasons, or for glass a weekly clean can’t reach.',
+    forWhom: 'From inside and from the balcony only. We don’t clean the outside of windows that would mean leaning out, ladders or ropes: it isn’t safe.',
     included: [
-      'Window glass cleaned inside, and outside where it can be reached safely',
+      'Window glass cleaned from inside, and outside only where it’s reachable from inside or a balcony',
       'Window frames and sliding tracks cleaned',
       'Mosquito mesh removed where possible and washed',
       'Grilles and balcony railings scrubbed',
@@ -243,11 +235,11 @@ export const services: Service[] = [
     group: 'business',
     audience: 'businesses',
     line: 'Offices, shops, clinics and schools cleaned around your working hours.',
-    forWhom: 'Offices, shops, showrooms, clinics and schools. Once, or weekly or monthly on contract.',
+    forWhom: 'Showrooms and coaching centres too, cleaned before you open or after you close.',
     included: [
       'Desks, workstations and chairs wiped',
       'Conference rooms and reception cleaned',
-      'Glass partitions, doors and windows cleaned',
+      'Glass partitions, doors and windows cleaned from inside',
       'Floors machine-scrubbed and mopped',
       'Office carpets and chairs shampooed',
       'Washrooms deep cleaned',
@@ -274,6 +266,23 @@ export const services: Service[] = [
     ],
   },
 ];
+
+/** A customer review, word for word, with the customer's permission. */
+export interface Review {
+  quote: string;
+  /** As the customer agreed to be named, e.g. "Asha V." */
+  name: string;
+  /** Where they are, e.g. "Sector 62, Noida" */
+  place: string;
+  /** Which service it was for, from the list above. */
+  service?: string;
+}
+
+/**
+ * Real reviews only. The home page's "What customers say" section stays hidden while this is empty.
+ * TODO: add reviews from WhatsApp or Google once customers agree to be quoted.
+ */
+export const reviews: Review[] = [];
 
 export const telHref = `tel:${site.phoneDial}`;
 export const whatsappHref = `https://wa.me/${site.whatsapp}`;

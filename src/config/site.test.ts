@@ -41,17 +41,17 @@ describe('site config', () => {
     for (const g of groups) expect(services.some((s) => s.group === g.id)).toBe(true);
   });
 
-  it('only points services at media slots that exist', () => {
+  it('has a photo for every service', () => {
     for (const s of services) {
-      if (!s.media) continue;
-      if ('photo' in s.media) expect(photos).toHaveProperty(s.media.photo);
-      else expect(videos).toHaveProperty(s.media.video);
+      expect(photos).toHaveProperty(s.id);
     }
   });
 
   it('credits every stand-in picture', () => {
-    const pictures = [...Object.values(photos), ...Object.values(videos).map((v) => v.poster)];
-    expect(standInCredits).toHaveLength(pictures.filter((p) => p.credit).length);
+    // every photo on the site is credited once; video posters only once their video is live
+    const shown = [...Object.values(photos), ...Object.values(videos).filter((v) => v.src).map((v) => v.poster)];
+    for (const p of shown) if (p.credit) expect(standInCredits.map((c) => c.href)).toContain(p.credit.href);
+    expect(new Set(standInCredits.map((c) => c.href)).size).toBe(standInCredits.length);
     for (const c of standInCredits) {
       expect(c.href).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
       expect(c.author.trim()).not.toBe('');

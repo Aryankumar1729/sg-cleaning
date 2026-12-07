@@ -1,12 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import {
+  buildBusinessMessage,
   buildQuoteMessage,
   buildWhatsAppMessage,
   buildWhatsAppUrl,
   formatDate,
   isValidPhone,
   validateBooking,
+  validateBusinessQuote,
   type Booking,
+  type BusinessQuote,
 } from './whatsapp';
 
 const complete: Booking = {
@@ -109,5 +112,46 @@ describe('buildQuoteMessage', () => {
   it('survives the WhatsApp URL with its "&" intact', () => {
     const message = buildQuoteMessage(['Sofa & upholstery'], 'Indirapuram');
     expect(new URL(buildWhatsAppUrl('919876543210', message)).searchParams.get('text')).toBe(message);
+  });
+});
+
+describe('business quotes', () => {
+  const office: BusinessQuote = {
+    business: 'Brightline Studio',
+    name: 'Ravi Mehta',
+    phone: '+91 98765 43210',
+    area: 'Greater Noida',
+    space: 'Office',
+    frequency: 'Weekly',
+    size: '2400',
+    notes: 'After 7pm please',
+  };
+
+  it('accepts a complete request', () => {
+    expect(validateBusinessQuote(office)).toEqual({});
+  });
+
+  it('names every missing required field', () => {
+    const errors = validateBusinessQuote({ business: '', name: '', phone: '123', area: '', space: '', frequency: '' });
+    expect(Object.keys(errors).sort()).toEqual(['area', 'business', 'frequency', 'name', 'phone', 'space']);
+    expect(errors.phone).toMatch(/incomplete/);
+  });
+
+  it('writes the message in a fixed order, with optional lines only when filled', () => {
+    expect(buildBusinessMessage(office)).toBe(
+      [
+        'Hello S.G Shine & Shield, I’d like a quote for business cleaning.',
+        '',
+        'Business: Brightline Studio',
+        'Name: Ravi Mehta',
+        'Phone: +91 98765 43210',
+        'Area: Greater Noida',
+        'Space: Office',
+        'Size: about 2400 sq ft',
+        'How often: Weekly',
+        'Notes: After 7pm please',
+      ].join('\n'),
+    );
+    expect(buildBusinessMessage({ ...office, size: ' ', notes: '' })).not.toMatch(/Size|Notes/);
   });
 });

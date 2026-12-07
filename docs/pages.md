@@ -1,10 +1,16 @@
 # S.G Shine and Shield: pages and content
 
-Three pages. Every fact comes from [brief.md](brief.md). The copy below is a draft for you to change: edit the wording freely, but don't add facts that aren't in the brief.
+Four pages. Every fact comes from [brief.md](brief.md). The copy below is a draft for you to change: edit the wording freely, but don't add facts that aren't in the brief.
 
-**Nav (every page):** logo and name (home) · Services · **Book a clean** (button, goes to the booking form on the contact page; no separate Contact link, since both went to the same page)
+**Nav (every page):**
+- Logo and name (home link).
+- Services and For businesses (`/business`). The current page is underlined.
+- The phone number on wide screens, and **Book a clean** (button, goes to the booking form on the contact page; no separate Contact link, since both went to the same page).
+- On phones and tablets the links and the phone number sit behind a menu button; Escape closes it.
 
-**Quick contact (every page):** round WhatsApp and Call buttons in the bottom-right corner. They hide while the home hero, the quote builder's Send button or the booking form's send button is on screen.
+**Footer (every page):** logo, full name and a short line about the business · Quick links (Home, Services, For businesses, Book a clean) · Our services (Home deep clean, Kitchen deep clean, Bathroom deep clean, Sofa & upholstery, Pest control, Office & commercial) · Contact us (areas, email, phone, hours, **Call now** and **WhatsApp**) · copyright and photo credits. Social media icons go here once the business has accounts to link.
+
+**Quick contact (every page):** round WhatsApp and Call buttons in the bottom-right corner. They hide while the home hero, the quote builder's Send button, a form's send button or the footer's Call now and WhatsApp buttons are on screen.
 
 **Footer (every page):** S.G Shine and Shield · the three areas · phone · WhatsApp · email · hours
 
@@ -12,8 +18,8 @@ Three pages. Every fact comes from [brief.md](brief.md). The copy below is a dra
 
 ## 1. Home (`/`)
 
-### Hero: logo on a navy-to-blue gradient
-- **Logo:** large, on the right (on top on phones).
+### Hero: flat navy with the service sheet
+- **Service sheet:** on the right (under the actions on phones), a white card: "Home deep clean, what one visit covers" and the first six checklist items, with a link to the full checklist.
 - **Headline:** Deep cleaning and pest control, booked on WhatsApp
 - **Line under it:** Homes and businesses across Noida, Greater Noida and Indirapuram.
 - **Actions:** **Get a quote** (jumps to the quote builder) · Call +91 95602 57792
@@ -27,13 +33,25 @@ Three pages. Every fact comes from [brief.md](brief.md). The copy below is a dra
 One slim row of four, text only, split by hairlines: trained, verified staff · we bring everything · same-day and next-day slots · free re-clean.
 
 ### Eleven kinds of deep clean
-The groups as cards listing their services (each links to its card on `/services`), with the kitchen photo as a tile. The Pest control card lists what it treats (cockroaches, ants, mosquitoes, bed bugs, rodents) instead of repeating its name. Link: See every checklist.
+The groups as rows split by hairlines, each listing its services as links to their rows on `/services`, with the kitchen photo beside them. The Pest control card lists what it treats (cockroaches, ants, mosquitoes, bed bugs, rodents) instead of repeating its name. Link: See every checklist.
+
+### How a booking works
+Four steps, each under a large number and a rule (no photos): tell us what needs cleaning · get a time and a quote · the team arrives with everything · missed a spot? we come back. Link: Book a clean.
 
 ### See a deep clean
 Shown only once the home video is set in `src/config/media.ts`; left out until then.
 
 ### Where we work
-Three area tiles (Noida, Greater Noida, Indirapuram) and the hours ("ask on WhatsApp" until set).
+The three areas (Noida, Greater Noida, Indirapuram) in one row split by hairlines and the hours ("ask on WhatsApp" until set).
+
+### One team for cleaning and pest control
+A slim tinted band: the round badge, small, beside one line (homes, sofas, tanks, offices and pests, all booked with one message).
+
+### What customers say
+Shown only once real reviews are added to `reviews` in `src/config/site.ts` (quote, name, area, optional service). Left out until then: no reviews are invented.
+
+### Questions, answered
+Eight questions as hairline rows that open in place (areas, how soon, pricing, what to provide, missed spots, windows from outside, what pest control covers, offices and restaurants), with FAQ schema for search engines. Answers use only facts already on the site.
 
 ### Closing band
 - **Line:** Missed a spot? We come back and re-clean it, free
@@ -47,7 +65,7 @@ Three area tiles (Noida, Greater Noida, Indirapuram) and the hours ("ask on What
 
 **Group filter** under the headline: All · the four groups. With JavaScript it shows one group; without, it jumps to it.
 
-Then one block per group (heading and one line) holding a card per service: photo or video slot where listed · name · one line · who it's for · **What’s included** (opens to the checklist) · **Get a quote on WhatsApp** (pre-filled with the service name), the card's one action. Two-card groups share a row; the one-card Pest control group runs full width with its checklist beside it. A link to `/services#<service>` opens that card's checklist.
+Then one block per group (heading and one line) holding a row per service, split by hairlines: its photo, name, then one line and who it's for, then **Get a quote on WhatsApp** (pre-filled with the service name), with **What’s included** under the text opening to the checklist in two columns. A link to `/services#<service>` opens that card's checklist.
 
 The lists below mirror `src/config/site.ts`, which is the source the site reads. Change them there.
 
@@ -61,7 +79,7 @@ Every room, top to bottom, including the corners a weekly clean skips.
 
 **For:** Before a festival or guests, or the clean the weekly help doesn’t cover. 1BHK to villas.
 
-**Media:** video slot `home`
+**Media:** photo slot `home`
 
 - Ceilings and walls dusted, cobwebs removed
 - Fans, lights and switchboards wiped
@@ -163,7 +181,7 @@ Dull stone and wood brought back to a shine with polishing machines.
 
 **For:** Marble or granite that has gone dull, scratched wooden floors, or stained grout.
 
-**Media:** video slot `floor`
+**Media:** photo slot `floor`
 
 - Marble floors ground, polished and buffed
 - Granite floors polished
@@ -191,7 +209,7 @@ Glass, frames and railings, the parts of a home that face the weather.
 
 **For:** After the dust and monsoon seasons, or for glass a weekly clean can’t reach.
 
-- Window glass cleaned inside, and outside where it can be reached safely
+- Window glass cleaned from inside, and outside only where it’s reachable from inside or a balcony
 - Window frames and sliding tracks cleaned
 - Mosquito mesh removed where possible and washed
 - Grilles and balcony railings scrubbed
@@ -210,7 +228,7 @@ Offices, shops, clinics and schools cleaned around your working hours.
 
 - Desks, workstations and chairs wiped
 - Conference rooms and reception cleaned
-- Glass partitions, doors and windows cleaned
+- Glass partitions, doors and windows cleaned from inside
 - Floors machine-scrubbed and mopped
 - Office carpets and chairs shampooed
 - Washrooms deep cleaned
@@ -232,7 +250,7 @@ Grease cleared from hoods, equipment and floors, outside service hours.
 - Dining area tables, chairs and floors cleaned
 - Washrooms deep cleaned
 
-**Closing band:** Not sure which one you need? Describe the space on WhatsApp and we'll suggest the right clean. Businesses can book weekly or monthly visits on contract.
+**Closing band:** Not sure which one you need? Describe the space on WhatsApp and we'll suggest the right clean.
 
 ---
 
@@ -269,9 +287,22 @@ Noida · Greater Noida · Indirapuram
 ## Decisions (from your review)
 
 - **Services widened (4 Dec 2026):** eleven services in four groups. Confirmed offered: move-in and move-out (and after renovation), floor and marble polishing, windows, glass and balcony, water tanks, curtains, blinds and chairs, chimney and appliances, restaurants, clinics, schools, shops and contracts. Not offered, so never on the site: sanitisation or disinfection, mould, odour treatment.
+- **Outside windows (7 Dec 2026):** glass is cleaned from inside and from balconies only. The site says plainly that the team doesn't clean outside windows that would mean leaning out, ladders or ropes, because of the risk.
 - **Unslop polish (4 Dec 2026):** no final period on headlines, captions or short lines; the scope note appears once, in the services lead; checklist row spacing stays at 24px, because tighter rows put two short services on one screen, over Hallmark’s 80-word budget.
-- **Brand (7 Dec 2026):** the name is S.G Shine and Shield Cleaning Service, phone and WhatsApp +91 95602 57792. The owner's logo and round badge are used; colours follow them (navy, royal blue, yellow). Pest control added as a service, with the checklist as drafted. Of three home layouts (photo, navy, badge) the owner chose navy, with a gradient.
+- **Brand (7 Dec 2026):** the name is S.G Shine and Shield Cleaning Service, phone and WhatsApp +91 95602 57792. The owner's logo and round badge are used; colours follow them (navy, royal blue, yellow). Pest control added as a service, with the checklist as drafted. Of three home layouts (photo, navy, badge) the owner chose navy, with a gradient. After the second design audit the owner approved a flat navy instead.
 - **Fresh redesign (4 Dec 2026):** the editorial look was too heavy and too long. Now light Lexend headings, a mint and teal palette, a quote builder as the hero, and service cards whose checklists open on demand. Pages are about half as long.
 - **"What's included" lists:** confirmed, and expanded with what other deep-cleaning sites typically include.
 - **Areas:** only Noida, Greater Noida and Indirapuram for now; more later.
 - **Timing line:** "Same-day and next-day slots available."
+
+## For businesses (`/business`)
+
+Built from what business clients ask before they will price a job (commercial quote forms ask for the business, the kind of space, its size and how often), using only facts already in the brief.
+
+- **Head:** "Cleaning for offices, shops and kitchens", the kinds of space, and one-off or weekly and monthly visits on contract. Actions: **Get a business quote** (jumps to the form) and Call.
+- **Terms row:** weekly or monthly on contract (or one-off); kitchens cleaned outside service hours; we bring everything; the hours and areas.
+- **What we clean:** the Office & commercial and Restaurant & commercial kitchen rows, with photos, checklists and WhatsApp quote links.
+- **How often:** one-off deep clean, weekly visits, monthly visits.
+- **Get a business quote:** business name, your name, phone, area, kind of space, how often, size in sq ft (optional), notes (optional). Send opens WhatsApp with it all written out. Beside it: WhatsApp, call, hours and areas.
+
+On `/services`, the "For businesses" group links here ("Contracts and business quotes"), and group links such as `/services#pest` now filter even when you are already on the page.

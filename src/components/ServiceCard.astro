@@ -1,45 +1,35 @@
 ---
-// One service as a card: what it is, who it's for, its checklist behind "What's included", and one quote link.
+// One service as a row: its photo, name, what it is and who it's for, one quote action,
+// and its checklist behind "What's included". Rows are split by hairlines, like a service menu.
 import Icon from './Icon.astro';
 import Photo from './Photo.astro';
-import VideoSlot from './VideoSlot.astro';
 import { site, type Service } from '../config/site';
 import { buildWhatsAppUrl } from '../lib/whatsapp';
 
 interface Props {
   service: Service;
+  /** The id of a heading that already names this service (a group with one service in it).
+   *  The row then leaves out its own name, so the name isn't said twice. */
+  namedBy?: string;
 }
 
-const { service: s } = Astro.props;
+const { service: s, namedBy } = Astro.props;
 const quote = buildWhatsAppUrl(site.whatsapp, `Hello S.G Shine & Shield, I’d like a quote for: ${s.name}.`);
-const want: Record<string, string> = {
-  kitchen: 'A kitchen hob, chimney and counter right after an S.G Shine and Shield deep clean',
-  sofa: 'A sofa just shampooed by S.G Shine and Shield, or the machine at work on it',
-  hero: 'A room S.G Shine and Shield has just deep cleaned',
-  kit: 'The S.G Shine and Shield team with its machines',
-};
 ---
-<article class="card service-card" id={s.id} aria-labelledby={`${s.id}-title`}>
-  {s.media && 'photo' in s.media && (
-    <Photo slot={s.media.photo} class="service-card__media" want={want[s.media.photo]} sizes="(min-width: 60rem) 30vw, 100vw" />
-  )}
-  {s.media && 'video' in s.media && (
-    <VideoSlot slot={s.media.video} class="service-card__media" sizes="(min-width: 60rem) 30vw, 100vw" />
-  )}
-  <div class="service-card__body">
-    <h3 id={`${s.id}-title`}>{s.name}</h3>
-    <p class="service-card__line">{s.line}</p>
-    <p class="service-card__for">{s.forWhom}</p>
-    <details class="included">
-      <summary>
-        What’s included <Icon name="chevron" size={16} class="included__chevron" />
-      </summary>
-      <ul class="ticks" aria-label={`What ${s.name.toLowerCase()} includes`}>
-        {s.included.map((item) => <li><Icon name="check" size={16} /> {item}</li>)}
-      </ul>
-    </details>
-    <div class="service-card__actions">
-      <a class="btn btn--block" href={quote}><Icon name="chat" size={18} /> Get a quote on WhatsApp</a>
-    </div>
+<article class:list={['svc', { 'svc--named': namedBy }]} id={namedBy ? undefined : s.id} aria-labelledby={namedBy ?? `${s.id}-title`}>
+  <Photo slot={s.id} class="svc__photo" want={`${site.shortName} at work: ${s.name.toLowerCase()}`} sizes="(min-width: 60rem) 240px, (min-width: 40rem) 30vw, 100vw" />
+  {!namedBy && <h3 id={`${s.id}-title`} class="svc__name">{s.name}</h3>}
+  <div class="svc__text">
+    <p class="svc__line">{s.line}</p>
+    <p class="svc__for">{s.forWhom}</p>
   </div>
+  <a class="btn svc__quote" href={quote}><Icon name="chat" size={16} /> Get a quote on WhatsApp</a>
+  <details class="included svc__included">
+    <summary>
+      What’s included <Icon name="chevron" size={16} class="included__chevron" />
+    </summary>
+    <ul class="ticks" aria-label={`What ${s.name.toLowerCase()} includes`}>
+      {s.included.map((item) => <li><Icon name="check" size={16} /> {item}</li>)}
+    </ul>
+  </details>
 </article>

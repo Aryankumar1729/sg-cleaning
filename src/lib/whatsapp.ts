@@ -76,3 +76,49 @@ export function buildWhatsAppUrl(number: string, message?: string): string {
   if (!digits) throw new Error('WhatsApp number is empty');
   return message ? `https://wa.me/${digits}?text=${encodeURIComponent(message)}` : `https://wa.me/${digits}`;
 }
+
+/** A business quote request from /business: who, where, what kind of space, how big and how often. */
+export interface BusinessQuote {
+  business: string;
+  name: string;
+  phone: string;
+  area: string;
+  space: string;
+  frequency: string;
+  size?: string;
+  notes?: string;
+}
+
+export type BusinessField = keyof BusinessQuote;
+export type BusinessErrors = Partial<Record<BusinessField, string>>;
+
+/** Field order matters: the form focuses the first invalid field in this order. */
+export const BUSINESS_FIELD_ORDER: BusinessField[] = ['business', 'name', 'phone', 'area', 'space', 'frequency', 'size', 'notes'];
+
+export function validateBusinessQuote(q: BusinessQuote): BusinessErrors {
+  const errors: BusinessErrors = {};
+  if (!q.business.trim()) errors.business = 'Add the business name so we know who the quote is for.';
+  if (!q.name.trim()) errors.name = 'Add your name so we know who to reply to.';
+  if (!q.phone.trim()) errors.phone = 'Add a phone number we can reach you on.';
+  else if (!isValidPhone(q.phone)) errors.phone = 'That number looks incomplete. Write it as 98765 43210.';
+  if (!q.area.trim()) errors.area = 'Choose the area the space is in.';
+  if (!q.space.trim()) errors.space = 'Choose the kind of space.';
+  if (!q.frequency.trim()) errors.frequency = 'Choose how often, or “Not sure yet”.';
+  return errors;
+}
+
+export function buildBusinessMessage(q: BusinessQuote): string {
+  const lines = [
+    'Hello S.G Shine & Shield, I’d like a quote for business cleaning.',
+    '',
+    `Business: ${q.business.trim()}`,
+    `Name: ${q.name.trim()}`,
+    `Phone: ${q.phone.trim()}`,
+    `Area: ${q.area.trim()}`,
+    `Space: ${q.space.trim()}`,
+  ];
+  if (q.size?.trim()) lines.push(`Size: about ${q.size.trim()} sq ft`);
+  lines.push(`How often: ${q.frequency.trim()}`);
+  if (q.notes?.trim()) lines.push(`Notes: ${q.notes.trim()}`);
+  return lines.join('\n');
+}
