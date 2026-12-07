@@ -1,6 +1,6 @@
 /* Hallmark · shape: Message Builder · genre: modern-minimal · theme: custom · redesign: full · job: book · idea: "Tick what needs cleaning, and the WhatsApp message writes itself" · vibe: "fresh, bright, light-handed, friendly, exact"
- * paper: oklch(99.2% 0.006 175) · accent: oklch(50% 0.105 182) (teal, the user's choice of a fresh mint/teal) · display: Lexend 300/400 · body: Figtree 400/500 · hero: the quote builder over a full-bleed photo under a teal-ink scrim, chips on the left and the live WhatsApp message on the right · nav: light top bar, wordmark, two links, one action, plus floating WhatsApp and Call buttons · footer: light mint footer, four columns · imagery: photographs (stand-ins) and video slots · signature: the tick, which adds a service to the message
- * axes: light/geometric-sans/chromatic-teal · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+ * paper: oklch(99.2% 0.006 175) · accent: oklch(50% 0.105 182) (navy and yellow, taken from the S.G Shine & Shield logo at the owner's request) · display: Lexend 300/400 · body: Figtree 400/500 · hero: the quote builder over a full-bleed photo under a teal-ink scrim, chips on the left and the live WhatsApp message on the right · nav: navy top bar with the logo, the name and "Cleaning Service", two links, one yellow action, plus floating WhatsApp and Call buttons · footer: navy footer with the logo, four columns · imagery: photographs (stand-ins) and video slots · signature: the tick, which adds a service to the message
+ * axes: light/geometric-sans/chromatic-navy · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V4 · weakest: S (stand-in photos), so the hero carries the business's own booking message instead of a picture */
 /* Hallmark · waive 59 · gaps 64 to 193px, the 64px one sits above the closing band · the user asked for shorter, less text-heavy pages */
 /* Hallmark · waive 77 · the closing band is one statement and two actions on a mint block · its mass is the colour block, and the user asked for less text */
@@ -41,6 +41,8 @@ h3 { font-weight: 400; font-size: var(--text-title); line-height: 1.25; }
 .btn[aria-disabled="true"], .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .btn--primary { background: var(--color-accent); border-color: transparent; color: var(--color-accent-ink); }
 .btn--primary:hover { background: var(--color-accent-hover); border-color: transparent; }
+.btn--yellow { background: var(--color-yellow); border-color: transparent; color: var(--color-on-yellow); }
+.btn--yellow:hover { background: var(--color-yellow-hover); border-color: transparent; }
 .btn--sm { min-height: 40px; padding: 0 var(--space-md); font-size: var(--text-sm); }
 .btn--block { width: 100%; }
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
@@ -49,18 +51,25 @@ h3 { font-weight: 400; font-size: var(--text-title); line-height: 1.25; }
 .skip:focus { top: var(--space-md); }
 
 /* ---------- top bar ---------- */
-.topbar { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-paper); border-bottom: 1px solid var(--color-rule); }
+.topbar { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-navy); color: var(--color-on-photo); }
 .topbar__inner { display: flex; align-items: center; gap: var(--space-xl); min-height: 72px; }
 .topbar__links { display: flex; gap: var(--space-lg); margin: 0 0 0 auto; padding: 0; list-style: none; }
-.topbar__links a { color: var(--color-ink-2); text-decoration: none; font-weight: 500; transition: color var(--dur-short) var(--ease-out); }
-.topbar__links a:hover, .topbar__links a[aria-current="page"] { color: var(--color-accent-deep); }
+.topbar__links a { color: color-mix(in oklab, var(--color-on-photo) 85%, transparent); text-decoration: none; font-weight: 500; transition: color var(--dur-short) var(--ease-out); }
+.topbar__links a:hover, .topbar__links a[aria-current="page"] { color: var(--color-yellow); }
 .topbar__links a[aria-current="page"] { text-decoration: underline; text-underline-offset: 0.4em; text-decoration-thickness: 2px; }
+/* brand: the logo (white and yellow, made for a navy ground) and the name beside it */
+.brand { display: inline-flex; align-items: center; gap: var(--space-sm); color: var(--color-on-photo); text-decoration: none; }
+.brand__logo { width: auto; height: 52px; flex: none; }
+.brand__text { display: grid; gap: var(--space-3xs); line-height: 1.1; }
+.brand__name { font: 500 1.125rem/1.1 var(--font-display); white-space: nowrap; }
+.brand__tag { font-size: var(--text-xs); color: var(--color-yellow); font-weight: 500; white-space: nowrap; }
+.topbar a:focus-visible, .foot a:focus-visible { outline-color: var(--color-yellow); }
+@media (max-width: 26rem) { .brand__name { font-size: 1rem; } .brand__logo { height: 44px; } }
 .wordmark { display: inline-flex; align-items: center; gap: var(--space-xs); font: 500 1.25rem/1 var(--font-outlier); color: var(--color-ink); text-decoration: none; white-space: nowrap; }
 .wordmark__mark { flex: none; display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-accent-ink); }
 @media (max-width: 40rem) { .topbar__inner { gap: var(--space-md); } .topbar__links { gap: var(--space-md); } .topbar .btn--sm { padding: 0 var(--space-sm); } }
 /* phones: the wordmark and Book a clean; Services and Contact move to the footer and the floating buttons */
 @media (max-width: 30rem) { .topbar__links { display: none; } .topbar .btn--sm { margin-left: auto; } }
-@media (max-width: 26rem) { .wordmark { font-size: 1.0625rem; white-space: normal; line-height: 1.15; max-width: 14ch; } }
 
 /* ---------- sections ---------- */
 .section { padding-block: var(--section-gap-s); }
@@ -103,20 +112,6 @@ html:not(.js) .builder__pick, html:not(.js) .builder__area { display: none; }
   .builder__send { position: static; }
 }
 
-/* the hero over a photograph: a teal-ink scrim on the left, where the text sits; the work in the photo shows on the right */
-.hero--photo { position: relative; isolation: isolate; padding-block: var(--space-2xl); background: var(--color-scrim); color: var(--color-on-photo); }
-.hero__photo { position: absolute; inset: 0; z-index: -2; }
-.hero__photo img { width: 100%; height: 100%; object-fit: cover; }
-.hero--photo::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, color-mix(in oklab, var(--color-scrim) 86%, transparent) 0%, color-mix(in oklab, var(--color-scrim) 78%, transparent) 50%, color-mix(in oklab, var(--color-scrim) 30%, transparent) 100%); }
-.builder--on-photo .builder__intro, .builder--on-photo h1, .builder--on-photo .builder__intro .lead, .builder--on-photo .builder__legend { color: var(--color-on-photo); }
-.builder--on-photo .builder__group-label { color: color-mix(in oklab, var(--color-on-photo) 82%, transparent); }
-.builder--on-photo .chip { background: color-mix(in oklab, var(--color-scrim) 55%, transparent); border-color: color-mix(in oklab, var(--color-on-photo) 55%, transparent); color: var(--color-on-photo); }
-.builder--on-photo .chip:hover { border-color: var(--color-on-photo); }
-.builder--on-photo .chip__box { background: color-mix(in oklab, var(--color-on-photo) 16%, transparent); color: var(--color-on-photo); }
-.builder--on-photo .chip:has(input:checked) { background: var(--color-accent-soft); border-color: var(--color-accent-soft); color: var(--color-accent-deep); }
-.builder--on-photo .chip:has(input:checked) .chip__box { background: var(--color-accent); color: var(--color-accent-ink); }
-.builder--on-photo .chip:has(input:focus-visible), .hero--photo .builder__intro :focus-visible { outline-color: var(--color-on-photo); }
-@media (max-width: 60rem) { .hero--photo::before { background: color-mix(in oklab, var(--color-scrim) 82%, transparent); } }
 
 /* ---------- strengths ---------- */
 .strengths { border-block: 1px solid var(--color-rule); background: var(--color-paper-2); padding-block: var(--space-xl); }
@@ -165,15 +160,17 @@ html:not(.js) .builder__pick, html:not(.js) .builder__area { display: none; }
 @media (max-width: 40rem) { .band { padding: var(--space-lg); } }
 
 /* ---------- footer ---------- */
-.foot { margin-top: var(--section-gap-s); padding-block: var(--space-2xl) calc(var(--space-xl) + 140px); background: var(--color-paper-2); border-top: 1px solid var(--color-rule); }
+.foot { margin-top: var(--section-gap-s); padding-block: var(--space-2xl) calc(var(--space-xl) + 140px); background: var(--color-navy); color: var(--color-on-photo); }
+.foot__logo img { width: 160px; height: auto; }
+.foot__name { font: 500 var(--text-lg)/1.3 var(--font-display); color: var(--color-on-photo) !important; }
 .foot__grid { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: var(--space-xl) var(--space-lg); }
 .foot__brand { display: grid; gap: var(--space-sm); align-content: start; }
-.foot__brand p { font-size: var(--text-sm); color: var(--color-muted); max-width: 45ch; }
-.foot__head { font: 500 var(--text-sm)/1.4 var(--font-body); color: var(--color-ink); margin-bottom: var(--space-sm); }
+.foot__brand p { font-size: var(--text-sm); color: color-mix(in oklab, var(--color-on-photo) 78%, transparent); max-width: 45ch; }
+.foot__head { font: 500 var(--text-sm)/1.4 var(--font-body); color: var(--color-yellow); margin-bottom: var(--space-sm); }
 .foot__col ul { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-xs); font-size: var(--text-sm); }
-.foot__col a { color: var(--color-ink-2); }
-.foot__col a:hover { color: var(--color-accent-deep); }
-.credits { margin-top: var(--space-xl); padding-top: var(--space-lg); border-top: 1px solid var(--color-rule); font-size: var(--text-xs); color: var(--color-muted); max-width: none; }
+.foot__col a { color: color-mix(in oklab, var(--color-on-photo) 88%, transparent); }
+.foot__col a:hover { color: var(--color-yellow); }
+.credits { margin-top: var(--space-xl); padding-top: var(--space-lg); border-top: 1px solid color-mix(in oklab, var(--color-on-photo) 18%, transparent); font-size: var(--text-xs); color: color-mix(in oklab, var(--color-on-photo) 72%, transparent); max-width: none; }
 .credits a { color: inherit; }
 @media (max-width: 60rem) { .foot__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .foot__brand { grid-column: 1 / -1; } }
 @media (max-width: 40rem) { .foot__grid { grid-template-columns: minmax(0, 1fr); } }
@@ -264,3 +261,54 @@ html:not(.js) .builder__pick, html:not(.js) .builder__area { display: none; }
 .quick__btn--wa { background: var(--color-accent); color: var(--color-accent-ink); }
 .quick__btn--wa:hover { background: var(--color-accent-hover); }
 .quick__btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+
+.btn--ghost { background: transparent; border-color: color-mix(in oklab, var(--color-on-photo) 55%, transparent); color: var(--color-on-photo); }
+.btn--ghost:hover { background: color-mix(in oklab, var(--color-on-photo) 10%, transparent); border-color: var(--color-on-photo); }
+
+/* ---------- layout option: navy hero with the logo ---------- */
+.hero-navy { position: relative; isolation: isolate; overflow: hidden; color: var(--color-on-photo); padding-block: var(--space-2xl) var(--space-3xl);
+  /* one blue family: deep navy where the text sits, opening to the logo's royal blue behind the logo, with a soft sky glow around it */
+  background:
+    radial-gradient(circle at 78% 42%, color-mix(in oklab, var(--color-sky) 45%, transparent) 0%, transparent 38%),
+    linear-gradient(120deg, var(--color-navy) 0%, var(--color-navy) 30%, var(--color-navy-2) 58%, var(--color-blue) 100%); }
+.hero-navy__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: center; }
+.hero-navy h1, .hero-navy .lead { color: var(--color-on-photo); }
+.hero-navy__text { display: grid; gap: var(--space-lg); }
+.hero-navy__logo { width: 100%; max-width: 480px; height: auto; justify-self: center; }
+.hero-navy :focus-visible { outline-color: var(--color-yellow); }
+.kinds { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-sm); margin: var(--space-md) 0 0; padding: 0; list-style: none; }
+.kinds a { display: grid; justify-items: start; gap: var(--space-sm); padding: var(--space-md); border-radius: var(--radius-control); background: color-mix(in oklab, var(--color-on-photo) 8%, transparent); border: 1px solid color-mix(in oklab, var(--color-on-photo) 16%, transparent); color: var(--color-on-photo); text-decoration: none; font-weight: 500; font-size: var(--text-sm); transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
+.kinds a:hover { background: color-mix(in oklab, var(--color-on-photo) 16%, transparent); }
+.kinds__icon { color: var(--color-yellow); display: inline-flex; }
+@media (max-width: 60rem) {
+  .hero-navy__grid { grid-template-columns: minmax(0, 1fr); }
+  .hero-navy__logo { order: -1; max-width: 280px; }
+  .kinds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- layout option: light hero with the round badge ---------- */
+.hero-badge { background: var(--color-paper-2); padding-block: var(--space-2xl); }
+.hero-badge__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: center; }
+.hero-badge__text { display: grid; gap: var(--space-lg); }
+.hero-badge__name { font: 500 var(--text-md)/1.3 var(--font-body); color: var(--color-accent); }
+.hero-badge__img { width: 100%; max-width: 440px; height: auto; justify-self: center; border-radius: var(--radius-pill); }
+@media (max-width: 60rem) { .hero-badge__grid { grid-template-columns: minmax(0, 1fr); } .hero-badge__img { max-width: 260px; order: -1; } }
+
+/* the quote builder in its own section (layout options navy and badge) */
+.quote .builder__intro h2 { font-size: var(--text-section); }
+
+/* ---------- who we are: the round badge ---------- */
+.who { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); align-items: center; }
+.who__badge { width: 100%; max-width: 380px; height: auto; justify-self: center; border-radius: var(--radius-pill); }
+.who__text { display: grid; gap: var(--space-lg); }
+.who__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm) var(--space-lg); margin: 0; padding: 0; list-style: none; }
+.who__list li { display: flex; align-items: center; gap: var(--space-sm); font-weight: 500; }
+.who__list .icon { color: var(--color-accent); }
+@media (max-width: 60rem) { .who { grid-template-columns: minmax(0, 1fr); } .who__badge { max-width: 260px; } }
+
+/* ---------- layout options page ---------- */
+.options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); margin: var(--space-xl) 0 0; padding: 0; list-style: none; }
+.options__item a { display: grid; gap: var(--space-xs); padding: var(--space-lg); color: var(--color-ink-2); text-decoration: none; height: 100%; }
+.options__item a:hover { background: var(--color-paper-2); }
+.options__name { font: 400 var(--text-title)/1.2 var(--font-display); color: var(--color-ink); }
+@media (max-width: 60rem) { .options { grid-template-columns: minmax(0, 1fr); } }

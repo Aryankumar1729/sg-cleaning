@@ -1,0 +1,120 @@
+---
+// Everything on the home page below the hero, shared by the layout options.
+import Icon from './Icon.astro';
+import Photo from './Photo.astro';
+import VideoSlot from './VideoSlot.astro';
+import { site, services, groups, telHref } from '../config/site';
+
+interface Props {
+  /** Show the round badge in a "Who we are" section. */
+  badge?: boolean;
+}
+const { badge = false } = Astro.props;
+
+const strengths = [
+  { icon: 'shield', title: 'Trained, verified staff', line: 'The same careful team, checked before they join.' },
+  { icon: 'wrench', title: 'We bring everything', line: 'Our own machines and products, nothing borrowed.' },
+  { icon: 'calendar', title: 'Same-day and next-day slots', line: 'For homes and for businesses.' },
+  { icon: 'redo', title: 'Free re-clean', line: 'Missed a spot? We come back for it.' },
+] as const;
+
+const groupCards = groups.map((g) => ({ ...g, items: services.filter((s) => s.group === g.id) }));
+---
+<section class="strengths" aria-labelledby="strengths-title">
+  <div class="container">
+    <h2 id="strengths-title" class="visually-hidden">Why {site.shortName}</h2>
+    <ul class="strengths__list">
+      {strengths.map((s) => (
+        <li>
+          <span class="strengths__icon"><Icon name={s.icon} size={20} /></span>
+          <div>
+            <h3>{s.title}</h3>
+            <p>{s.line}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="services-title">
+  <div class="container">
+    <div class="section__head">
+      <h2 id="services-title">Deep cleaning and pest control</h2>
+      <a class="textlink" href="/services">See every checklist</a>
+    </div>
+    <div class="mosaic">
+      {groupCards.map((g, i) => (
+        <>
+          <div class="card group-card">
+            <h3>{g.name}</h3>
+            <ul class="group-card__list">
+              {g.items.map((s) => (
+                <li><a href={`/services#${s.id}`}>{s.name}</a></li>
+              ))}
+            </ul>
+          </div>
+          {i === 0 && (
+            <Photo slot="kitchen" class="card mosaic__photo" want={`A kitchen hob, chimney and counter right after a ${site.shortName} deep clean`} sizes="(min-width: 60rem) 33vw, 100vw" />
+          )}
+        </>
+      ))}
+    </div>
+  </div>
+</section>
+
+{badge && (
+  <section class="section section--tint" aria-labelledby="who-title">
+    <div class="container who">
+      <img class="who__badge" src="/brand/badge.jpg" width="900" height="900" loading="lazy" alt={`The ${site.shortName} badge: deep cleaning and pest control for homes, offices, sofas and carpets`} />
+      <div class="who__text">
+        <h2 id="who-title">{site.name}</h2>
+        <p class="lead">One team for deep cleaning and pest control, across {site.areas.slice(0, -1).join(', ')} and {site.areas.at(-1)}.</p>
+        <ul class="who__list">
+          <li><Icon name="house" size={20} /> Home cleaning</li>
+          <li><Icon name="building" size={20} /> Office cleaning</li>
+          <li><Icon name="sofa" size={20} /> Sofa and carpet cleaning</li>
+          <li><Icon name="bug" size={20} /> Pest control</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+)}
+
+<section class:list={['section', { 'section--tint': !badge }, 'watch']} aria-labelledby="watch-title">
+  <div class="container watch__grid">
+    <div class="watch__head">
+      <h2 id="watch-title">See a deep clean</h2>
+      <p class="lead">A whole home, start to finish.</p>
+    </div>
+    <VideoSlot slot="home-video" sizes="(min-width: 60rem) 60vw, 100vw" />
+  </div>
+</section>
+
+<section class="section" aria-labelledby="where-title">
+  <div class="container where">
+    <div class="where__head">
+      <h2 id="where-title">Where we work</h2>
+      <p class="hours"><Icon name="clock" size={18} /> {site.hours ?? 'Hours: ask on WhatsApp'}</p>
+    </div>
+    <ul class="areas">
+      {site.areas.map((a) => <li><Icon name="pin" size={22} /> {a}</li>)}
+    </ul>
+    <p class="caption">Three areas of Delhi NCR, for now.</p>
+  </div>
+</section>
+
+<section class="section section--flush" aria-labelledby="close-title">
+  <div class="container">
+    <div class="band">
+      <div>
+        <h2 id="close-title">Missed a spot? We come back and re-clean it, free</h2>
+        <p>Tell us what needs cleaning, and we’ll reply with a time and a quote.</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn--primary" href="/contact#book">Book a clean</a>
+        <a class="btn" href={telHref}><Icon name="phone" size={18} /> Call us</a>
+      </div>
+    </div>
+  </div>
+</section>

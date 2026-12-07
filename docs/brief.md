@@ -4,7 +4,7 @@ The source of truth for every fact on the site. If something isn't written here,
 
 ## The business
 
-- **Name:** S.G Shine and Shield
+- **Name:** S.G Shine and Shield Cleaning Service (short: S.G Shine & Shield, as on the logo)
 - **What it does:** deep cleaning for homes and businesses.
 - **Where:** Delhi NCR, specifically:
   - Noida
@@ -23,11 +23,12 @@ The source of truth for every fact on the site. If something isn't written here,
 
 ## Services
 
-Eleven services in four groups (full checklists in `src/config/site.ts`):
+Twelve services in five groups (full checklists in `src/config/site.ts`):
 
 - **Whole home:** home deep clean (1BHK to villas); move-in and move-out, including after painting, renovation or construction.
 - **Rooms and fabrics:** kitchen (chimney filters, hob, oven, microwave and fridge inside); bathroom (descaling, tiles and grout); sofa and upholstery (fabric and leather, recliners, dining and office chairs); carpet, mattress and curtains (and blinds).
 - **Floors, glass and tanks:** floor and marble polishing (marble, granite, wood, grout); water tanks (overhead and underground); windows, glass and balcony (frames, tracks, mesh, railings, pressure washing).
+- **Pest control:** cockroaches, ants, mosquitoes, bed bugs and rodents (checklist is a draft: confirm with the owner).
 - **For businesses:** offices, shops, showrooms, clinics and schools, once or on weekly or monthly contract; restaurants and commercial kitchens.
 
 **Not offered (never on the site):** sanitisation or disinfection, mould removal, odour treatment.
@@ -63,7 +64,7 @@ All of these live in one file, `src/config/site.ts`, so they only need changing 
 ## Tone and look
 
 - **Tone:** fresh and bright: light, friendly and exact. Plain sentences, short lines, no hype, no exclamation marks.
-- **Colour and type:** your choice of a fresh mint and teal, with light Lexend headings and Figtree text. See [design.md](../design.md).
+- **Colour and type:** navy, royal blue and yellow from the owner's logo, with light Lexend headings and Figtree text. See [design.md](../design.md).
 - **Never:** sparkle emoji, "✨ spotless", stock photos of smiling people in gloves, cartoon bubbles.
 
 ## Material

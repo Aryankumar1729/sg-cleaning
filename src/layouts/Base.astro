@@ -9,9 +9,11 @@ interface Props {
   title: string;
   description: string;
   current?: 'home' | 'services' | 'contact';
+  /** Keep a page out of search results (the layout previews). */
+  noindex?: boolean;
 }
 
-const { title, description, current } = Astro.props;
+const { title, description, current, noindex = false } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
@@ -20,6 +22,9 @@ const { title, description, current } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -33,15 +38,15 @@ const { title, description, current } = Astro.props;
 
     <header class="topbar">
       <nav class="container topbar__inner" aria-label="Main">
-        <a class="wordmark" href="/" aria-label="S.G Shine and Shield, home">
-          <span class="wordmark__mark"><Icon name="check" size={14} /></span>
-          {site.name}
+        <a class="brand" href="/">
+          <img class="brand__logo" src="/brand/logo.png" width="597" height="490" alt="" />
+          <span class="brand__text"><span class="brand__name">{site.shortName}</span> <span class="brand__tag">Cleaning Service</span></span>
         </a>
         <ul class="topbar__links">
           <li><a href="/services" aria-current={current === 'services' ? 'page' : undefined}>Services</a></li>
           <li><a href="/contact" aria-current={current === 'contact' ? 'page' : undefined}>Contact</a></li>
         </ul>
-        <a class="btn btn--primary btn--sm" href="/contact#book">Book a clean</a>
+        <a class="btn btn--yellow btn--sm" href="/contact#book">Book a clean</a>
       </nav>
     </header>
 
@@ -55,11 +60,11 @@ const { title, description, current } = Astro.props;
       <div class="container">
         <div class="foot__grid">
           <div class="foot__brand">
-            <a class="wordmark" href="/" aria-label="S.G Shine and Shield, home">
-              <span class="wordmark__mark"><Icon name="check" size={14} /></span>
-              {site.name}
+            <a class="foot__logo" href="/">
+              <img src="/brand/logo.png" width="597" height="490" alt={`${site.shortName} logo, home`} loading="lazy" />
             </a>
-            <p>Deep cleaning for homes and businesses in {site.areas.slice(0, -1).join(', ')} and {site.areas.at(-1)}.</p>
+            <p class="foot__name">{site.name}</p>
+            <p>Deep cleaning and pest control for homes and businesses in {site.areas.slice(0, -1).join(', ')} and {site.areas.at(-1)}.</p>
           </div>
           <div class="foot__col">
             <h2 class="foot__head">Book</h2>

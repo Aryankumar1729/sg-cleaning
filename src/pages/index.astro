@@ -1,116 +1,51 @@
 ---
+// Home: the logo large on a navy-to-blue hero, the four kinds of work under the headline,
+// the quote builder in its own section, then the shared sections with the round badge.
 import Base from '../layouts/Base.astro';
+import HomeSections from '../components/HomeSections.astro';
 import Icon from '../components/Icon.astro';
-import Photo from '../components/Photo.astro';
 import QuoteBuilder from '../components/QuoteBuilder.astro';
-import VideoSlot from '../components/VideoSlot.astro';
-import { site, services, groups, telHref } from '../config/site';
+import { site, telHref } from '../config/site';
 
-const strengths = [
-  { icon: 'shield', title: 'Trained, verified staff', line: 'The same careful team, checked before they join.' },
-  { icon: 'wrench', title: 'We bring everything', line: 'Our own machines and products, nothing borrowed.' },
-  { icon: 'calendar', title: 'Same-day and next-day slots', line: 'For homes and for businesses.' },
-  { icon: 'redo', title: 'Free re-clean', line: 'Missed a spot? We come back for it.' },
+const kinds = [
+  { icon: 'house', label: 'Home cleaning', href: '/services#home' },
+  { icon: 'building', label: 'Office cleaning', href: '/services#office' },
+  { icon: 'sofa', label: 'Sofa and carpet', href: '/services#sofa' },
+  { icon: 'bug', label: 'Pest control', href: '/services#pest' },
 ] as const;
-
-const groupCards = groups.map((g) => ({ ...g, items: services.filter((s) => s.group === g.id) }));
 ---
 <Base
-  title="S.G Shine and Shield · Deep cleaning in Noida, Greater Noida and Indirapuram"
+  title={`${site.name} · Deep cleaning and pest control in Noida, Greater Noida and Indirapuram`}
   description={site.description}
   current="home"
 >
-  <section class="hero hero--photo" aria-labelledby="hero-title">
-    <Photo slot="hero" class="hero__photo" want="A room S.G Shine and Shield is deep cleaning, in daylight, with the work on the right and calm space on the left" sizes="100vw" eager />
-    <div class="container hero__inner">
-      <QuoteBuilder onPhoto>
-        <h1 id="hero-title">Deep cleaning, booked on WhatsApp</h1>
+  <section class="hero hero-navy" aria-labelledby="hero-title">
+    <div class="container hero-navy__grid">
+      <div class="hero-navy__text">
+        <h1 id="hero-title">Deep cleaning and pest control, booked on WhatsApp</h1>
         <p class="lead">Homes and businesses across {site.areas.slice(0, -1).join(', ')} and {site.areas.at(-1)}.</p>
+        <div class="actions">
+          <a class="btn btn--yellow" href="#quote"><Icon name="chat" size={18} /> Get a quote</a>
+          <a class="btn btn--ghost" href={telHref}><Icon name="phone" size={18} /> Call {site.phoneDisplay}</a>
+        </div>
+        <ul class="kinds" aria-label="What we do">
+          {kinds.map((k) => (
+            <li><a href={k.href}><span class="kinds__icon"><Icon name={k.icon} size={22} /></span>{k.label}</a></li>
+          ))}
+        </ul>
+      </div>
+      <img class="hero-navy__logo" src="/brand/logo.png" width="597" height="490" alt={`${site.shortName} logo`} fetchpriority="high" />
+    </div>
+  </section>
+
+  <section class="section quote" id="quote" aria-labelledby="quote-title">
+    <div class="container">
+      <QuoteBuilder>
+        <h2 id="quote-title">Get a quote in one message</h2>
+        <p class="lead">Tick what needs cleaning and send it. We reply with a time and a price.</p>
       </QuoteBuilder>
     </div>
   </section>
 
-  <section class="strengths" aria-labelledby="strengths-title">
-    <div class="container">
-      <h2 id="strengths-title" class="visually-hidden">Why S.G Shine and Shield</h2>
-      <ul class="strengths__list">
-        {strengths.map((s) => (
-          <li>
-            <span class="strengths__icon"><Icon name={s.icon} size={20} /></span>
-            <div>
-              <h3>{s.title}</h3>
-              <p>{s.line}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="services-title">
-    <div class="container">
-      <div class="section__head">
-        <h2 id="services-title">Eleven kinds of deep clean</h2>
-        <a class="textlink" href="/services">See every checklist</a>
-      </div>
-      <div class="mosaic">
-        {groupCards.map((g, i) => (
-          <>
-            <div class="card group-card">
-              <h3>{g.name}</h3>
-              <ul class="group-card__list">
-                {g.items.map((s) => (
-                  <li><a href={`/services#${s.id}`}>{s.name}</a></li>
-                ))}
-              </ul>
-            </div>
-            {i === 0 && (
-              <Photo slot="kitchen" class="card mosaic__photo" want="A kitchen hob, chimney and counter right after an S.G Shine and Shield deep clean" sizes="(min-width: 60rem) 33vw, 100vw" />
-            )}
-            {i === 2 && (
-              <Photo slot="sofa" class="card mosaic__photo" want="A sofa just shampooed by S.G Shine and Shield, or the machine at work on it" sizes="(min-width: 60rem) 33vw, 100vw" />
-            )}
-          </>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--tint watch" aria-labelledby="watch-title">
-    <div class="container watch__grid">
-      <div class="watch__head">
-        <h2 id="watch-title">See a deep clean</h2>
-        <p class="lead">A whole home, start to finish.</p>
-      </div>
-      <VideoSlot slot="home-video" sizes="(min-width: 60rem) 60vw, 100vw" />
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="where-title">
-    <div class="container where">
-      <div class="where__head">
-        <h2 id="where-title">Where we work</h2>
-        <p class="hours"><Icon name="clock" size={18} /> {site.hours ?? 'Hours: ask on WhatsApp'}</p>
-      </div>
-      <ul class="areas">
-        {site.areas.map((a) => <li><Icon name="pin" size={22} /> {a}</li>)}
-      </ul>
-      <p class="caption">Three areas of Delhi NCR, for now.</p>
-    </div>
-  </section>
-
-  <section class="section section--flush" aria-labelledby="close-title">
-    <div class="container">
-      <div class="band">
-        <div>
-          <h2 id="close-title">Missed a spot? We come back and re-clean it, free</h2>
-          <p>Tell us what needs cleaning, and we’ll reply with a time and a quote.</p>
-        </div>
-        <div class="actions">
-          <a class="btn btn--primary" href="/contact#book">Book a clean</a>
-          <a class="btn" href={telHref}><Icon name="phone" size={18} /> Call us</a>
-        </div>
-      </div>
-    </div>
-  </section>
+  <HomeSections badge />
 </Base>

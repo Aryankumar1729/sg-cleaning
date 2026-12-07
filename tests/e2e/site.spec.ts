@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { services } from '../../src/config/site';
 
 const PAGES = [
-  { path: '/', h1: 'Deep cleaning, booked on WhatsApp' },
+  { path: '/', h1: 'Deep cleaning and pest control, booked on WhatsApp' },
   { path: '/services', h1: 'Deep cleaning, room by room' },
   { path: '/contact', h1: 'Book a clean' },
 ];
@@ -56,14 +56,24 @@ for (const { path, h1 } of PAGES) {
   });
 }
 
-test('the hero shows its headline, the ticks and Send without scrolling', async ({ page, isMobile }) => {
+test('the hero shows the logo, the headline and both actions without scrolling', async ({ page, isMobile }) => {
   await page.setViewportSize(isMobile ? { width: 375, height: 812 } : { width: 1280, height: 800 });
   await page.goto('/');
   const hero = page.locator('.hero');
-  await expect(hero.locator('.hero__photo img')).toBeVisible();
+  await expect(hero.getByRole('img', { name: /logo/ })).toBeVisible();
   await expect(hero.getByRole('heading', { level: 1 })).toBeInViewport();
-  await expect(hero.locator('label.chip').first()).toBeInViewport();
-  if (!isMobile) await expect(hero.getByRole('link', { name: 'Send on WhatsApp' })).toBeInViewport();
+  if (!isMobile) {
+    await expect(hero.getByRole('link', { name: 'Get a quote' })).toBeInViewport();
+    await expect(hero.getByRole('link', { name: /^Call / })).toBeInViewport();
+  }
+  await expect(hero.getByRole('link', { name: 'Pest control' })).toHaveAttribute('href', '/services#pest');
+});
+
+test('"Get a quote" leads to the quote builder', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('.hero').getByRole('link', { name: 'Get a quote' }).click();
+  await expect(page).toHaveURL(/#quote$/);
+  await expect(page.locator('#quote').getByRole('heading', { level: 2 })).toBeInViewport();
 });
 
 test('the nav reaches every page', async ({ page, isMobile }) => {
@@ -75,7 +85,7 @@ test('the nav reaches every page', async ({ page, isMobile }) => {
   await expect(page).toHaveURL(/\/services$/);
   await (isMobile ? page.locator('footer') : nav).getByRole('link', { name: 'Contact' }).click();
   await expect(page).toHaveURL(/\/contact$/);
-  await page.getByRole('link', { name: 'S.G Shine and Shield, home' }).first().click();
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: /S\.G Shine & Shield/ }).click();
   await expect(page).toHaveURL(/\/$/);
 });
 
@@ -105,7 +115,7 @@ test.describe('floating call and WhatsApp buttons', () => {
 
 test.describe('quote builder', () => {
   const sendText = async (page: Page) => {
-    const href = await page.locator('.hero').getByRole('link', { name: 'Send on WhatsApp' }).getAttribute('href');
+    const href = await page.locator('#quote').getByRole('link', { name: 'Send on WhatsApp' }).getAttribute('href');
     const url = new URL(href ?? '');
     expect(url.origin + url.pathname).toMatch(/^https:\/\/wa\.me\/\d{11,15}$/);
     expect(url.searchParams.size).toBe(1); // any "&" stays inside the text
@@ -114,12 +124,12 @@ test.describe('quote builder', () => {
 
   test('with nothing ticked, Send asks for a deep clean in general', async ({ page }) => {
     await page.goto('/');
-    expect(await sendText(page)).toBe('Hello S.G Shine and Shield, I’d like a quote for a deep clean.');
+    expect(await sendText(page)).toBe('Hello S.G Shine & Shield, I’d like a quote for a deep clean.');
   });
 
   test('ticking services and an area writes the message', async ({ page }) => {
     await page.goto('/');
-    const hero = page.locator('.hero');
+    const hero = page.locator('#quote');
     await hero.getByRole('checkbox', { name: 'Kitchen deep clean' }).check();
     await hero.getByRole('checkbox', { name: 'Sofa & upholstery' }).check();
     await hero.getByLabel(/Area/).selectOption('Noida');
@@ -169,7 +179,7 @@ test.describe('booking form', () => {
     await page.getByLabel('Name').fill('Asha Verma');
     await page.getByLabel('Phone').fill('98765 43210');
     await page.getByLabel('Area').selectOption('Indirapuram');
-    await page.getByLabel('Service').selectOption('Sofa & upholstery');
+    await page.getByLabel('Service', { exact: true }).selectOption('Sofa & upholstery');
     await page.getByLabel('Notes (optional)').fill('3 seater & 2 rugs');
     await page.getByRole('button', { name: 'Send on WhatsApp' }).click();
 
@@ -187,9 +197,9 @@ test.describe('booking form', () => {
 
   test('"Book this" preselects the service', async ({ page }) => {
     await page.goto('/contact?service=office#book');
-    await expect(page.getByLabel('Service')).toHaveValue('Office & commercial');
+    await expect(page.getByLabel('Service', { exact: true })).toHaveValue('Office & commercial');
     await page.goto('/contact?service=water-tank#book');
-    await expect(page.getByLabel('Service')).toHaveValue('Water tank cleaning');
+    await expect(page.getByLabel('Service', { exact: true })).toHaveValue('Water tank cleaning');
   });
 
   test('offers every service, grouped for homes and businesses', async ({ page }) => {

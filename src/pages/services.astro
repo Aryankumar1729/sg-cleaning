@@ -1,10 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import ServiceCard from '../components/ServiceCard.astro';
-import { services, groups } from '../config/site';
+import { site, services, groups } from '../config/site';
 ---
 <Base
-  title="Services · S.G Shine and Shield"
+  title={`Services · ${site.name}`}
   description="Home, move-in and kitchen deep cleaning, bathrooms, sofas, carpets and mattresses, floor and marble polishing, windows, water tanks, offices and restaurant kitchens in Noida, Greater Noida and Indirapuram."
   current="services"
 >
