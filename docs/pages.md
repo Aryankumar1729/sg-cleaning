@@ -18,7 +18,7 @@ Four pages. Every fact comes from [brief.md](brief.md). The copy below is a draf
 
 ## 1. Home (`/`)
 
-### Hero: navy-to-blue gradient with the service sheet
+### Hero: flat navy with the service sheet
 - **Service sheet:** on the right (under the actions on phones), a white card: "Home deep clean, what one visit covers" and the first six checklist items, with a link to the full checklist.
 - **Headline:** Deep cleaning and pest control, booked on WhatsApp
 - **Line under it:** Homes and businesses across Noida, Greater Noida and Indirapuram.
@@ -36,13 +36,16 @@ One slim row of four, text only, split by hairlines: trained, verified staff · 
 The groups as rows split by hairlines, each listing its services as links to their rows on `/services`, with the kitchen photo beside them. The Pest control card lists what it treats (cockroaches, ants, mosquitoes, bed bugs, rodents) instead of repeating its name. Link: See every checklist.
 
 ### How a booking works
-Four numbered steps, each over a stand-in photo: tell us what needs cleaning · get a time and a quote · the team arrives with everything · missed a spot? we come back. Link: Book a clean.
+Four steps, each under a large number and a rule (no photos): tell us what needs cleaning · get a time and a quote · the team arrives with everything · missed a spot? we come back. Link: Book a clean.
 
 ### See a deep clean
 Shown only once the home video is set in `src/config/media.ts`; left out until then.
 
 ### Where we work
 The three areas (Noida, Greater Noida, Indirapuram) in one row split by hairlines and the hours ("ask on WhatsApp" until set).
+
+### One team for cleaning and pest control
+A slim tinted band: the round badge, small, beside one line (homes, sofas, tanks, offices and pests, all booked with one message).
 
 ### What customers say
 Shown only once real reviews are added to `reviews` in `src/config/site.ts` (quote, name, area, optional service). Left out until then: no reviews are invented.
@@ -247,7 +250,7 @@ Grease cleared from hoods, equipment and floors, outside service hours.
 - Dining area tables, chairs and floors cleaned
 - Washrooms deep cleaned
 
-**Closing band:** Not sure which one you need? Describe the space on WhatsApp and we'll suggest the right clean. Businesses can book weekly or monthly visits on contract.
+**Closing band:** Not sure which one you need? Describe the space on WhatsApp and we'll suggest the right clean.
 
 ---
 
@@ -285,7 +288,7 @@ Noida · Greater Noida · Indirapuram
 
 - **Services widened (4 Dec 2026):** eleven services in four groups. Confirmed offered: move-in and move-out (and after renovation), floor and marble polishing, windows, glass and balcony, water tanks, curtains, blinds and chairs, chimney and appliances, restaurants, clinics, schools, shops and contracts. Not offered, so never on the site: sanitisation or disinfection, mould, odour treatment.
 - **Unslop polish (4 Dec 2026):** no final period on headlines, captions or short lines; the scope note appears once, in the services lead; checklist row spacing stays at 24px, because tighter rows put two short services on one screen, over Hallmark’s 80-word budget.
-- **Brand (7 Dec 2026):** the name is S.G Shine and Shield Cleaning Service, phone and WhatsApp +91 95602 57792. The owner's logo and round badge are used; colours follow them (navy, royal blue, yellow). Pest control added as a service, with the checklist as drafted. Of three home layouts (photo, navy, badge) the owner chose navy, with a gradient.
+- **Brand (7 Dec 2026):** the name is S.G Shine and Shield Cleaning Service, phone and WhatsApp +91 95602 57792. The owner's logo and round badge are used; colours follow them (navy, royal blue, yellow). Pest control added as a service, with the checklist as drafted. Of three home layouts (photo, navy, badge) the owner chose navy, with a gradient. After the second design audit the owner approved a flat navy instead.
 - **Fresh redesign (4 Dec 2026):** the editorial look was too heavy and too long. Now light Lexend headings, a mint and teal palette, a quote builder as the hero, and service cards whose checklists open on demand. Pages are about half as long.
 - **"What's included" lists:** confirmed, and expanded with what other deep-cleaning sites typically include.
 - **Areas:** only Noida, Greater Noida and Indirapuram for now; more later.

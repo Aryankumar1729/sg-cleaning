@@ -312,12 +312,20 @@ test.describe('services page', () => {
   test('has a section for every service, each with a WhatsApp quote link', async ({ page }) => {
     await page.goto('/services');
     for (const s of services) {
-      const section = page.locator(`article#${s.id}`);
-      await expect(section.getByRole('heading', { level: 3 })).toHaveText(s.name);
+      // Named by its own heading, or by its group's heading when it is alone in the group
+      const section = page.getByRole('article', { name: s.name, exact: true });
+      await expect(section).toHaveCount(1);
       const quote = await section.getByRole('link', { name: 'Get a quote on WhatsApp' }).getAttribute('href');
       expect(new URL(quote ?? '').searchParams.get('text')).toContain(s.name);
       await expect(section.getByRole('link')).toHaveCount(1);
     }
+  });
+
+  test('a group with one service names it once', async ({ page }) => {
+    await page.goto('/services');
+    const group = page.locator('section.group#pest');
+    await expect(group.getByRole('heading', { name: 'Pest control' })).toHaveCount(1);
+    await expect(group.getByText('Cockroaches, ants, mosquitoes, bed bugs and rodents')).toHaveCount(1);
   });
 
   test('"What’s included" opens to the checklist', async ({ page }) => {

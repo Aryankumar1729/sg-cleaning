@@ -1,5 +1,5 @@
 /* Hallmark · shape: Message Builder · genre: modern-minimal · theme: custom · redesign: full · job: book · idea: "Tick what needs cleaning, and the WhatsApp message writes itself" · vibe: "fresh, bright, light-handed, friendly, exact"
- * paper: oklch(99.2% 0.006 175) · accent: oklch(50% 0.105 182) (navy and yellow, taken from the S.G Shine & Shield logo at the owner's request) · display: Satoshi 700 · body: Satoshi 400/500 (Fontshare) · hero: navy-to-blue gradient, headline and two actions on the left, the service sheet (the home deep clean checklist) on the right · nav: navy top bar flush with the hero, logo and name, two links, the phone number, one yellow action, a menu button on phones, plus floating WhatsApp and Call buttons · footer: navy, four columns (brand, quick links, six services, contact with Call now and WhatsApp), a hairline, then copyright and photo credits · imagery: photographs (stand-ins) and video slots · signature: the tick, on the service sheet, the checklists and the quote chips
+ * paper: oklch(99.2% 0.006 175) · accent: oklch(50% 0.105 182) (navy and yellow, taken from the S.G Shine & Shield logo at the owner's request) · display: Satoshi 700 · body: Satoshi 400/500 (Fontshare) · hero: flat navy, headline and two actions on the left, the service sheet (the home deep clean checklist) on the right · nav: navy top bar flush with the hero, logo and name, two links, the phone number, one yellow action, a menu button on phones, plus floating WhatsApp and Call buttons · footer: navy, four columns (brand, quick links, six services, contact with Call now and WhatsApp), a hairline, then copyright and a folded photo-credits line · imagery: photographs (stand-ins) and video slots · signature: the tick, on the service sheet, the checklists and the quote chips
  * axes: light/geometric-sans/chromatic-navy · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V4 · weakest: S (stand-in photos), so the hero carries the business's own booking message instead of a picture */
 /* Hallmark · waive 78 · section heads 39px under a 59px h1 · deliberate: the hero headline is the one display size, sections stay quiet so the service sheet leads */
@@ -224,9 +224,14 @@ html:not(.js) .builder__pick, html:not(.js) .builder__area { display: none; }
 .foot__contact .foot__actions a.btn--yellow { color: var(--color-on-yellow); }
 .foot__contact .foot__actions a.btn--ghost { color: var(--color-on-photo); }
 .foot__contact .foot__actions a:hover { color: inherit; }
-.foot__base { display: grid; gap: var(--space-sm); margin-top: var(--space-2xl); padding-top: var(--space-lg); border-top: 1px solid color-mix(in oklab, var(--color-on-photo) 16%, transparent); }
+.foot__base { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm) var(--space-xl); margin-top: var(--space-2xl); padding-top: var(--space-lg); border-top: 1px solid color-mix(in oklab, var(--color-on-photo) 16%, transparent); }
 .foot__base > p:first-child { font-size: var(--text-sm); color: color-mix(in oklab, var(--color-on-photo) 78%, transparent); }
-.credits { font-size: var(--text-xs); color: color-mix(in oklab, var(--color-on-photo) 62%, transparent); max-width: none; }
+.credits { font-size: var(--text-sm); color: color-mix(in oklab, var(--color-on-photo) 78%, transparent); }
+.credits summary { cursor: pointer; }
+.credits summary:focus-visible { outline: 2px solid var(--color-yellow); outline-offset: 2px; }
+.credits[open] { flex-basis: 100%; }
+.credits__list { margin: var(--space-sm) 0 0; padding: 0; list-style: none; columns: 3 14rem; column-gap: var(--space-xl); font-size: var(--text-xs); }
+.credits__list li { break-inside: avoid; padding-block: var(--space-3xs); }
 .credits a { color: inherit; }
 @media (max-width: 64rem) { .foot__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 40rem) { .foot { padding-bottom: calc(var(--space-xl) + var(--space-3xl)); } .foot__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); } .foot__head { margin-bottom: var(--space-md); } }
@@ -330,10 +335,8 @@ html:not(.js) .builder__pick, html:not(.js) .builder__area { display: none; }
 
 /* ---------- layout option: navy hero with the logo ---------- */
 .hero-navy { position: relative; isolation: isolate; overflow: hidden; color: var(--color-on-photo); padding-block: var(--space-2xl) var(--space-3xl);
-  /* one blue family: deep navy where the text sits, opening to the logo's royal blue behind the logo, with a soft sky glow around it */
-  background:
-    radial-gradient(circle at 78% 42%, color-mix(in oklab, var(--color-sky) 22%, transparent) 0%, transparent 34%),
-    linear-gradient(120deg, var(--color-navy) 0%, var(--color-navy) 30%, var(--color-navy-2) 58%, var(--color-blue) 100%); }
+  /* one flat navy, the logo's own colour: the white service sheet is the bright thing, so the ground stays still */
+  background: var(--color-navy); }
 .hero-navy__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: center; }
 .hero-navy h1, .hero-navy .lead { color: var(--color-on-photo); }
 .hero-navy__text { display: grid; gap: var(--space-lg); }
@@ -361,11 +364,9 @@ html:not(.js) .builder__pick, html:not(.js) .builder__area { display: none; }
 @media (max-width: 60rem) { .hero-badge__grid { grid-template-columns: minmax(0, 1fr); } .hero-badge__img { max-width: 260px; order: -1; } }
 
 /* ---------- home: how a booking works (a real sequence, so numbered) ---------- */
-.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-lg); margin: 0; padding: 0; list-style: none; }
-.step { display: grid; gap: var(--space-sm); align-content: start; }
-.step__media { position: relative; margin-bottom: var(--space-md); }
-.step__photo { aspect-ratio: 4 / 3; border-radius: var(--radius-card); }
-.step__num { position: absolute; left: var(--space-md); bottom: calc(var(--space-lg) * -1 + var(--space-xs)); z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--radius-pill); background: var(--color-navy); color: var(--color-yellow); font: 700 var(--text-lg)/1 var(--font-display); box-shadow: 0 0 0 4px var(--color-paper); font-variant-numeric: tabular-nums; }
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-xl); margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.step { display: grid; gap: var(--space-sm); align-content: start; padding-top: var(--space-md); border-top: 2px solid var(--color-ink); }
+.step__num { font: 700 var(--text-display)/1 var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-royal); font-variant-numeric: tabular-nums; margin-bottom: var(--space-sm); }
 .step__title { font-size: var(--text-title); }
 .step__line { color: var(--color-ink-2); }
 @media (max-width: 60rem) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-xl); } }
@@ -410,10 +411,12 @@ html:not(.js) .builder__pick, html:not(.js) .builder__area { display: none; }
 .quote .builder__intro h2 { font-size: var(--text-section); }
 
 /* ---------- who we are: the round badge ---------- */
-.who { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); align-items: center; }
-.who__badge { width: 100%; max-width: 380px; height: auto; justify-self: center; border-radius: var(--radius-pill); }
-.who__text { display: grid; gap: var(--space-lg); }
-@media (max-width: 60rem) { .who { grid-template-columns: minmax(0, 1fr); } .who__badge { max-width: 260px; } }
+.who-section { padding-block: var(--space-2xl); background: var(--color-paper-2); }
+.who { display: flex; align-items: center; gap: var(--space-xl); }
+.who__badge { flex: none; width: 112px; height: 112px; border-radius: var(--radius-pill); }
+.who__text { display: grid; gap: var(--space-xs); }
+.who__text h2 { font-size: var(--text-xl); }
+@media (max-width: 40rem) { .who { align-items: flex-start; gap: var(--space-md); } .who__badge { width: 72px; height: 72px; } }
 
 /* ---------- layout options page ---------- */
 .options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); margin: var(--space-xl) 0 0; padding: 0; list-style: none; }

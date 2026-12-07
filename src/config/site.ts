@@ -45,7 +45,7 @@ export const groups: { id: ServiceGroup; name: string; line: string }[] = [
   { id: 'rooms', name: 'Rooms and fabrics', line: 'One room or one kind of furniture, done in depth' },
   { id: 'specialist', name: 'Floors, glass and tanks', line: 'Work that needs its own machines' },
   { id: 'pest', name: 'Pest control', line: 'Cockroaches, ants, mosquitoes, bed bugs and rodents' },
-  { id: 'business', name: 'For businesses', line: 'Offices, shops, clinics, schools and kitchens' },
+  { id: 'business', name: 'For businesses', line: 'A one-off deep clean, or weekly and monthly visits on contract' },
 ];
 
 export interface Service {
@@ -235,7 +235,7 @@ export const services: Service[] = [
     group: 'business',
     audience: 'businesses',
     line: 'Offices, shops, clinics and schools cleaned around your working hours.',
-    forWhom: 'Offices, shops, showrooms, clinics and schools. Once, or weekly or monthly on contract.',
+    forWhom: 'Showrooms and coaching centres too, cleaned before you open or after you close.',
     included: [
       'Desks, workstations and chairs wiped',
       'Conference rooms and reception cleaned',

@@ -31,10 +31,10 @@ const homeVideo = videos['home-video'];
 
 // How a booking goes, in order. Every line is a fact the site already states.
 const steps = [
-  { photo: 'home', title: 'Tell us what needs cleaning', line: 'Tick it in the quote builder above, fill in the booking form, or just message us on WhatsApp.' },
-  { photo: 'sofa', title: 'Get a time and a quote', line: 'We reply with a slot and a price, with the exact scope spelled out before anyone arrives.' },
-  { photo: 'floor', title: 'The team arrives with everything', line: 'Our own machines and products, nothing borrowed. Same-day and next-day slots.' },
-  { photo: 'bathroom', title: 'Missed a spot? We come back', line: 'Tell us what we missed and we re-clean it, free.' },
+  { title: 'Tell us what needs cleaning', line: 'Tick it in the quote builder above, fill in the booking form, or just message us on WhatsApp.' },
+  { title: 'Get a time and a quote', line: 'We reply with a slot and a price, with the exact scope spelled out before anyone arrives.' },
+  { title: 'The team arrives with everything', line: 'Our own machines and products, nothing borrowed. Same-day and next-day slots.' },
+  { title: 'Missed a spot? We come back', line: 'Tell us what we missed and we re-clean it, free.' },
 ] as const;
 
 const faqs: { q: string; a: string; link?: { href: string; label: string } }[] = [
@@ -100,10 +100,7 @@ const faqSchema = {
     <ol class="steps">
       {steps.map((st, n) => (
         <li class="step">
-          <div class="step__media">
-            <Photo slot={st.photo} class="step__photo" want={st.title} sizes="(min-width: 60rem) 25vw, (min-width: 40rem) 50vw, 100vw" />
-            <span class="step__num" aria-hidden="true">{n + 1}</span>
-          </div>
+          <span class="step__num" aria-hidden="true">{n + 1}</span>
           <h3 class="step__title">{st.title}</h3>
           <p class="step__line">{st.line}</p>
         </li>
@@ -115,10 +112,10 @@ const faqSchema = {
 {badge && (
   <section class="section who-section" aria-labelledby="who-title">
     <div class="container who">
-      <img class="who__badge" src="/brand/badge.jpg" width="900" height="900" loading="lazy" alt={`The ${site.shortName} badge: deep cleaning and pest control for homes, offices, sofas and carpets`} />
+      <img class="who__badge" src="/brand/badge.jpg" width="112" height="112" loading="lazy" alt={`The ${site.shortName} badge: deep cleaning and pest control for homes, offices, sofas and carpets`} />
       <div class="who__text">
-        <h2 id="who-title">{site.name}</h2>
-        <p class="lead">One team for deep cleaning and pest control, across {site.areas.slice(0, -1).join(', ')} and {site.areas.at(-1)}.</p>
+        <h2 id="who-title">One team for cleaning and pest control</h2>
+        <p>Homes, sofas, tanks, offices and pests, all booked with one message.</p>
       </div>
     </div>
   </section>

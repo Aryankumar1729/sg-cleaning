@@ -22,20 +22,25 @@ import { site, services, groups } from '../config/site';
   </section>
 
   <div id="all" class="groups">
-    {groups.map((g) => (
+    {groups.map((g) => {
+      const members = services.filter((s) => s.group === g.id);
+      // A group with one service: the group heading names it, so the row and the group line don't repeat it.
+      const solo = members.length === 1;
+      return (
       <section class="group" id={g.id} data-group={g.id} aria-labelledby={`${g.id}-title`}>
         <div class="container">
           <div class="group__head">
             <h2 id={`${g.id}-title`}>{g.name}</h2>
-            <p>{g.line}</p>
+            {!solo && <p>{g.line}</p>}
             {g.id === 'business' && <a class="textlink group__more" href="/business">Contracts and business quotes</a>}
           </div>
           <div class="rows">
-            {services.filter((s) => s.group === g.id).map((s) => <ServiceCard service={s} />)}
+            {members.map((s) => <ServiceCard service={s} namedBy={solo ? `${g.id}-title` : undefined} />)}
           </div>
         </div>
       </section>
-    ))}
+      );
+    })}
   </div>
 
   <section class="section section--flush" aria-labelledby="close-title">
@@ -43,7 +48,7 @@ import { site, services, groups } from '../config/site';
       <div class="band">
         <div>
           <h2 id="close-title">Not sure which one you need?</h2>
-          <p>Describe the space on WhatsApp and we’ll suggest the right clean. Businesses can book weekly or monthly visits on contract.</p>
+          <p>Describe the space on WhatsApp and we’ll suggest the right clean.</p>
         </div>
         <div class="actions">
           <a class="btn btn--primary" href="/contact#book">Book a clean</a>

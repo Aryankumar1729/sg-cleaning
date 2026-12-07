@@ -106,14 +106,16 @@ const footServices = ['home', 'kitchen', 'bathroom', 'sofa', 'pest', 'office']
         </div>
         <div class="foot__base">
           <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
-          <p class="credits" data-credits>
-            Photographs (stand-ins):{' '}
-            {standInCredits.map((c, n) => (
-              <>
-                <a href={c.href}>{c.author}</a> ({c.license}, Wikimedia Commons){n < standInCredits.length - 1 ? ', ' : '.'}{' '}
-              </>
-            ))}
-          </p>
+          {standInCredits.length > 0 && (
+            <details class="credits" data-credits>
+              <summary>Photos: free-licence stand-ins from Wikimedia Commons</summary>
+              <ul class="credits__list">
+                {standInCredits.map((c) => (
+                  <li><a href={c.href}>{c.author}</a>, {c.license}</li>
+                ))}
+              </ul>
+            </details>
+          )}
         </div>
       </div>
     </footer>

@@ -8,14 +8,17 @@ import { buildWhatsAppUrl } from '../lib/whatsapp';
 
 interface Props {
   service: Service;
+  /** The id of a heading that already names this service (a group with one service in it).
+   *  The row then leaves out its own name, so the name isn't said twice. */
+  namedBy?: string;
 }
 
-const { service: s } = Astro.props;
+const { service: s, namedBy } = Astro.props;
 const quote = buildWhatsAppUrl(site.whatsapp, `Hello S.G Shine & Shield, I’d like a quote for: ${s.name}.`);
 ---
-<article class="svc" id={s.id} aria-labelledby={`${s.id}-title`}>
+<article class:list={['svc', { 'svc--named': namedBy }]} id={namedBy ? undefined : s.id} aria-labelledby={namedBy ?? `${s.id}-title`}>
   <Photo slot={s.id} class="svc__photo" want={`${site.shortName} at work: ${s.name.toLowerCase()}`} sizes="(min-width: 60rem) 240px, (min-width: 40rem) 30vw, 100vw" />
-  <h3 id={`${s.id}-title`} class="svc__name">{s.name}</h3>
+  {!namedBy && <h3 id={`${s.id}-title`} class="svc__name">{s.name}</h3>}
   <div class="svc__text">
     <p class="svc__line">{s.line}</p>
     <p class="svc__for">{s.forWhom}</p>
