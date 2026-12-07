@@ -28,6 +28,7 @@ import { site, services, groups } from '../config/site';
           <div class="group__head">
             <h2 id={`${g.id}-title`}>{g.name}</h2>
             <p>{g.line}</p>
+            {g.id === 'business' && <a class="textlink group__more" href="/business">Contracts and business quotes</a>}
           </div>
           <div class="rows">
             {services.filter((s) => s.group === g.id).map((s) => <ServiceCard service={s} />)}
@@ -69,9 +70,21 @@ import { site, services, groups } from '../config/site';
       show(link.dataset.group ?? 'all');
       history.replaceState(null, '', link.dataset.group === 'all' ? location.pathname : `#${link.dataset.group}`);
     });
-    // /services#floor-type group links filter; /services#kitchen (one service) opens that card's checklist.
-    const target = location.hash.slice(1);
-    if (target && sections.some((s) => s.dataset.group === target)) show(target);
-    else if (target) document.getElementById(target)?.querySelector('details')?.setAttribute('open', '');
+    // /services#pest (a group) filters to it; /services#kitchen (one service) opens that card's checklist.
+    // Runs on load and again whenever the hash changes, so links to another group work from this page too.
+    const follow = () => {
+      const target = location.hash.slice(1);
+      if (target && sections.some((s) => s.dataset.group === target)) {
+        show(target);
+        nav?.scrollIntoView({ block: 'start' });
+      } else if (target) {
+        show('all');
+        const card = document.getElementById(target);
+        card?.querySelector('details')?.setAttribute('open', '');
+        card?.scrollIntoView({ block: 'start' });
+      }
+    };
+    follow();
+    window.addEventListener('hashchange', follow);
   </script>
 </Base>

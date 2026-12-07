@@ -8,7 +8,7 @@ import { standInCredits } from '../config/media';
 interface Props {
   title: string;
   description: string;
-  current?: 'home' | 'services' | 'contact';
+  current?: 'home' | 'services' | 'business' | 'contact';
   /** Keep a page out of search results (the layout previews). */
   noindex?: boolean;
 }
@@ -44,8 +44,7 @@ const { title, description, current, noindex = false } = Astro.props;
         </a>
         <ul class="topbar__links" id="topbar-menu">
           <li><a href="/services" aria-current={current === 'services' ? 'page' : undefined}>Services</a></li>
-          <li><a href="/services#pest">Pest control</a></li>
-          <li><a href="/services#business">For businesses</a></li>
+          <li><a href="/business" aria-current={current === 'business' ? 'page' : undefined}>For businesses</a></li>
           <li class="topbar__phone-item"><a class="topbar__phone" href={telHref}><Icon name="phone" size={16} /> {site.phoneDisplay}</a></li>
         </ul>
         <div class="topbar__end">
@@ -88,6 +87,7 @@ const { title, description, current, noindex = false } = Astro.props;
             <ul>
               <li><a href="/">Home</a></li>
               <li><a href="/services">Services</a></li>
+              <li><a href="/business">For businesses</a></li>
             </ul>
           </div>
           <div class="foot__col">

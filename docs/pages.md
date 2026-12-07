@@ -1,10 +1,10 @@
 # S.G Shine and Shield: pages and content
 
-Three pages. Every fact comes from [brief.md](brief.md). The copy below is a draft for you to change: edit the wording freely, but don't add facts that aren't in the brief.
+Four pages. Every fact comes from [brief.md](brief.md). The copy below is a draft for you to change: edit the wording freely, but don't add facts that aren't in the brief.
 
 **Nav (every page):**
 - Logo and name (home link).
-- Services, Pest control (`/services#pest`) and For businesses (`/services#business`). The group links open the services page filtered to that group.
+- Services and For businesses (`/business`). The current page is underlined.
 - The phone number on wide screens, and **Book a clean** (button, goes to the booking form on the contact page; no separate Contact link, since both went to the same page).
 - On phones and tablets the links and the phone number sit behind a menu button; Escape closes it.
 
@@ -279,3 +279,15 @@ Noida · Greater Noida · Indirapuram
 - **"What's included" lists:** confirmed, and expanded with what other deep-cleaning sites typically include.
 - **Areas:** only Noida, Greater Noida and Indirapuram for now; more later.
 - **Timing line:** "Same-day and next-day slots available."
+
+## For businesses (`/business`)
+
+Built from what business clients ask before they will price a job (commercial quote forms ask for the business, the kind of space, its size and how often), using only facts already in the brief.
+
+- **Head:** "Cleaning for offices, shops and kitchens", the kinds of space, and one-off or weekly and monthly visits on contract. Actions: **Get a business quote** (jumps to the form) and Call.
+- **Terms row:** weekly or monthly on contract (or one-off); kitchens cleaned outside service hours; we bring everything; the hours and areas.
+- **What we clean:** the Office & commercial and Restaurant & commercial kitchen rows, with photos, checklists and WhatsApp quote links.
+- **How often:** one-off deep clean, weekly visits, monthly visits.
+- **Get a business quote:** business name, your name, phone, area, kind of space, how often, size in sq ft (optional), notes (optional). Send opens WhatsApp with it all written out. Beside it: WhatsApp, call, hours and areas.
+
+On `/services`, the "For businesses" group links here ("Contracts and business quotes"), and group links such as `/services#pest` now filter even when you are already on the page.

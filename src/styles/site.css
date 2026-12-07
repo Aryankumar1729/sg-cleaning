@@ -1,5 +1,5 @@
 /* Hallmark · shape: Message Builder · genre: modern-minimal · theme: custom · redesign: full · job: book · idea: "Tick what needs cleaning, and the WhatsApp message writes itself" · vibe: "fresh, bright, light-handed, friendly, exact"
- * paper: oklch(99.2% 0.006 175) · accent: oklch(50% 0.105 182) (navy and yellow, taken from the S.G Shine & Shield logo at the owner's request) · display: Archivo 600 at 106 to 112% width · body: Archivo 400/500 · hero: navy-to-blue gradient, headline and two actions on the left, the service sheet (the home deep clean checklist) on the right · nav: navy top bar flush with the hero, logo and name, three links, the phone number, one yellow action, a menu button on phones, plus floating WhatsApp and Call buttons · footer: navy footer with the logo, four columns · imagery: photographs (stand-ins) and video slots · signature: the tick, on the service sheet, the checklists and the quote chips
+ * paper: oklch(99.2% 0.006 175) · accent: oklch(50% 0.105 182) (navy and yellow, taken from the S.G Shine & Shield logo at the owner's request) · display: Archivo 600 at 106 to 112% width · body: Archivo 400/500 · hero: navy-to-blue gradient, headline and two actions on the left, the service sheet (the home deep clean checklist) on the right · nav: navy top bar flush with the hero, logo and name, two links, the phone number, one yellow action, a menu button on phones, plus floating WhatsApp and Call buttons · footer: navy footer with the logo, four columns · imagery: photographs (stand-ins) and video slots · signature: the tick, on the service sheet, the checklists and the quote chips
  * axes: light/geometric-sans/chromatic-navy · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V4 · weakest: S (stand-in photos), so the hero carries the business's own booking message instead of a picture */
 /* Hallmark · waive 78 · section heads 39px under a 59px h1 · deliberate: the hero headline is the one display size, sections stay quiet so the service sheet leads */
@@ -236,6 +236,7 @@ html:not(.js) .builder__pick, html:not(.js) .builder__area { display: none; }
 .group__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-xs) var(--space-md); margin-bottom: var(--space-lg); }
 .group__head h2 { font-size: var(--text-section); }
 .group__head p { color: var(--color-muted); }
+.group__more { margin-left: auto; font-size: var(--text-sm); }
 /* services as rows split by hairlines: photo | name over what and for whom | the quote; the checklist under the text */
 .rows { border-bottom: 1px solid var(--color-rule-2); }
 .svc { display: grid; grid-template-columns: 240px minmax(0, 1fr) auto; grid-template-areas: "photo name quote" "photo text quote" "photo incl incl"; gap: var(--space-xs) var(--space-xl); align-items: start; padding-block: var(--space-lg); border-top: 1px solid var(--color-rule-2); scroll-margin-top: calc(76px + var(--space-lg)); }
@@ -347,6 +348,19 @@ html:not(.js) .builder__pick, html:not(.js) .builder__area { display: none; }
 .hero-badge__name { font: 500 var(--text-md)/1.3 var(--font-body); color: var(--color-accent); }
 .hero-badge__img { width: 100%; max-width: 440px; height: auto; justify-self: center; border-radius: var(--radius-pill); }
 @media (max-width: 60rem) { .hero-badge__grid { grid-template-columns: minmax(0, 1fr); } .hero-badge__img { max-width: 260px; order: -1; } }
+
+/* ---------- for businesses ---------- */
+.biz-head .actions { margin-top: var(--space-lg); }
+.biz-terms { border-top: 1px solid var(--color-rule); }
+.rhythm { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-xl); align-items: start; }
+.rhythm__list { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--color-rule-2); }
+.rhythm__list li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--space-xs) var(--space-xl); padding-block: var(--space-lg); border-top: 1px solid var(--color-rule-2); }
+.rhythm__list h3 { font-size: var(--text-title); font-stretch: var(--stretch-head); }
+.rhythm__list p { color: var(--color-ink-2); }
+.biz-quote__title { font-size: var(--text-2xl); }
+.biz-quote__lead { margin: var(--space-xs) 0 var(--space-lg); color: var(--color-ink-2); }
+@media (max-width: 60rem) { .rhythm { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); } }
+@media (max-width: 40rem) { .rhythm__list li { grid-template-columns: minmax(0, 1fr); } }
 
 /* the quote builder in its own section (layout options navy and badge) */
 .quote .builder__intro h2 { font-size: var(--text-section); }

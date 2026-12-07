@@ -1,0 +1,117 @@
+---
+// The business quote form on /business: the answers a cleaning firm needs before it can price
+// a commercial job (the space, its size, how often), sent as one WhatsApp message.
+import { site, whatsappHref } from '../config/site';
+
+const spaces = ['Office', 'Shop or showroom', 'Clinic', 'School or coaching centre', 'Restaurant, café or cloud kitchen', 'Canteen or hotel kitchen', 'Other'];
+const frequencies = ['One-off deep clean', 'Weekly', 'Monthly', 'Not sure yet'];
+---
+<form
+  class="form"
+  id="business-form"
+  action={whatsappHref}
+  method="get"
+  target="_blank"
+  novalidate
+  data-whatsapp={site.whatsapp}
+>
+  <div class="field field--full">
+    <label for="bq-business">Business name</label>
+    <input id="bq-business" name="business" type="text" autocomplete="organization" required aria-describedby="bq-business-help" />
+    <p class="field__help" id="bq-business-help" aria-live="polite"></p>
+  </div>
+  <div class="field">
+    <label for="bq-name">Your name</label>
+    <input id="bq-name" name="name" type="text" autocomplete="name" required aria-describedby="bq-name-help" />
+    <p class="field__help" id="bq-name-help" aria-live="polite"></p>
+  </div>
+  <div class="field">
+    <label for="bq-phone">Phone</label>
+    <input id="bq-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="bq-phone-help" />
+    <p class="field__help" id="bq-phone-help" aria-live="polite"></p>
+  </div>
+  <div class="field">
+    <label for="bq-area">Area</label>
+    <select id="bq-area" name="area" required aria-describedby="bq-area-help">
+      <option value="">Choose the area</option>
+      {site.areas.map((a) => <option value={a}>{a}</option>)}
+    </select>
+    <p class="field__help" id="bq-area-help" aria-live="polite"></p>
+  </div>
+  <div class="field">
+    <label for="bq-space">Kind of space</label>
+    <select id="bq-space" name="space" required aria-describedby="bq-space-help">
+      <option value="">Choose one</option>
+      {spaces.map((s) => <option value={s}>{s}</option>)}
+    </select>
+    <p class="field__help" id="bq-space-help" aria-live="polite"></p>
+  </div>
+  <div class="field">
+    <label for="bq-frequency">How often</label>
+    <select id="bq-frequency" name="frequency" required aria-describedby="bq-frequency-help">
+      <option value="">Choose one</option>
+      {frequencies.map((f) => <option value={f}>{f}</option>)}
+    </select>
+    <p class="field__help" id="bq-frequency-help" aria-live="polite"></p>
+  </div>
+  <div class="field">
+    <label for="bq-size">Size in sq ft <span class="opt">(optional)</span></label>
+    <input id="bq-size" name="size" type="text" inputmode="numeric" placeholder="About 2,000" />
+  </div>
+  <div class="field field--full">
+    <label for="bq-notes">Notes <span class="opt">(optional)</span></label>
+    <textarea id="bq-notes" name="notes" rows="3" placeholder="Two washrooms and a pantry; after 7pm works best"></textarea>
+  </div>
+  <div class="form__foot">
+    <div class="actions">
+      <button class="btn btn--primary" type="submit">Send on WhatsApp</button>
+    </div>
+    <p class="form__note" aria-live="polite">
+      This opens WhatsApp with your details filled in. Press send there and we’ll reply with a time and a quote.
+    </p>
+  </div>
+</form>
+
+<script>
+  import { BUSINESS_FIELD_ORDER, buildBusinessMessage, buildWhatsAppUrl, validateBusinessQuote, type BusinessQuote } from '../lib/whatsapp';
+
+  const form = document.getElementById('business-form') as HTMLFormElement | null;
+  if (form) {
+    const number = form.dataset.whatsapp ?? '';
+    const control = (name: string) => form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | null;
+    const value = (name: string) => control(name)?.value ?? '';
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const quote: BusinessQuote = {
+        business: value('business'),
+        name: value('name'),
+        phone: value('phone'),
+        area: value('area'),
+        space: value('space'),
+        frequency: value('frequency'),
+        size: value('size'),
+        notes: value('notes'),
+      };
+      const errors = validateBusinessQuote(quote);
+      let first: HTMLElement | null = null;
+      for (const field of BUSINESS_FIELD_ORDER) {
+        const el = control(field);
+        const help = document.getElementById(`bq-${field}-help`);
+        const message = errors[field];
+        if (!el) continue;
+        if (message) el.setAttribute('aria-invalid', 'true');
+        else el.removeAttribute('aria-invalid');
+        if (help) help.textContent = message ?? '';
+        if (message && !first) first = el;
+      }
+      if (first) {
+        first.focus();
+        return;
+      }
+      const url = buildWhatsAppUrl(number, buildBusinessMessage(quote));
+      form.dataset.lastUrl = url;
+      window.open(url, '_blank', 'noopener');
+    });
+  }
+</script>

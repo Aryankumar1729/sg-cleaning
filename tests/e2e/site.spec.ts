@@ -5,6 +5,7 @@ import { services } from '../../src/config/site';
 const PAGES = [
   { path: '/', h1: 'Deep cleaning and pest control, booked on WhatsApp' },
   { path: '/services', h1: 'Deep cleaning, room by room' },
+  { path: '/business', h1: 'Cleaning for offices, shops and kitchens' },
   { path: '/contact', h1: 'Book a clean' },
 ];
 
@@ -96,12 +97,12 @@ test('the nav reaches every page', async ({ page, isMobile }) => {
   await expect(page).toHaveURL(/\/$/);
 });
 
-test('the top bar links the service groups and the phone, and folds into a menu on phones', async ({ page, isMobile }) => {
+test('the top bar links Services, For businesses and the phone, and folds into a menu on phones', async ({ page, isMobile }) => {
   await page.goto('/');
   const nav = page.getByRole('navigation', { name: 'Main' });
   const menu = nav.getByRole('button', { name: 'Menu' });
   if (isMobile) {
-    await expect(nav.getByRole('link', { name: 'Pest control' })).toBeHidden();
+    await expect(nav.getByRole('link', { name: 'For businesses' })).toBeHidden();
     await expect(menu).toHaveAttribute('aria-expanded', 'false');
     await menu.click();
     await expect(menu).toHaveAttribute('aria-expanded', 'true');
@@ -114,10 +115,68 @@ test('the top bar links the service groups and the phone, and folds into a menu 
     await expect(menu).toBeHidden();
     await expect(nav.getByRole('link', { name: /Call \+91 95602 57792/ })).toHaveAttribute('href', 'tel:+919560257792');
   }
-  await nav.getByRole('link', { name: 'Pest control' }).click();
-  await expect(page).toHaveURL(/\/services#pest$/);
-  await expect(page.locator('section.group#pest')).toBeVisible();
+  await expect(nav.getByRole('link', { name: 'Pest control' })).toHaveCount(0);
+  await nav.getByRole('link', { name: 'For businesses' }).click();
+  await expect(page).toHaveURL(/\/business$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Cleaning for offices, shops and kitchens');
+  await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'For businesses', includeHidden: true })).toHaveAttribute('aria-current', 'page');
+});
+
+test.describe('for businesses page', () => {
+  test('shows both business services with their checklists and quote links', async ({ page }) => {
+    await page.goto('/business');
+    for (const id of ['office', 'restaurant']) {
+      const row = page.locator(`article#${id}`);
+      await expect(row.getByRole('link', { name: 'Get a quote on WhatsApp' })).toHaveAttribute('href', /^https:\/\/wa\.me\/919560257792\?text=/);
+      await row.getByText('What’s included').click();
+      await expect(row.getByRole('list', { name: /includes/ })).toBeVisible();
+    }
+  });
+
+  test('"Get a business quote" leads to the form', async ({ page }) => {
+    await page.goto('/business');
+    await page.getByRole('link', { name: 'Get a business quote' }).click();
+    await expect(page).toHaveURL(/#business-quote$/);
+    await expect(page.getByLabel('Business name')).toBeInViewport();
+  });
+
+  test('an empty submit focuses the first missing field and opens nothing', async ({ page }) => {
+    await page.goto('/business');
+    const form = page.locator('#business-form');
+    await form.getByRole('button', { name: 'Send on WhatsApp' }).click();
+    await expect(page.getByLabel('Business name')).toBeFocused();
+    await expect(page.getByLabel('Business name')).toHaveAttribute('aria-invalid', 'true');
+    await expect(form).not.toHaveAttribute('data-last-url');
+  });
+
+  test('a complete request opens WhatsApp with the business details', async ({ page }) => {
+    await page.goto('/business');
+    await page.evaluate(() => { window.open = () => null; });
+    const form = page.locator('#business-form');
+    await form.getByLabel('Business name').fill('Brightline Studio');
+    await form.getByLabel('Your name').fill('Ravi Mehta');
+    await form.getByLabel('Phone', { exact: true }).fill('98765 43210');
+    await form.getByLabel('Area').selectOption('Indirapuram');
+    await form.getByLabel('Kind of space').selectOption('Office');
+    await form.getByLabel('How often').selectOption('Monthly');
+    await form.getByLabel(/Size in sq ft/).fill('1800');
+    await page.locator('#business-form').getByRole('button', { name: 'Send on WhatsApp' }).click();
+    const url = await page.locator('#business-form').getAttribute('data-last-url');
+    const text = new URL(url ?? '').searchParams.get('text') ?? '';
+    expect(text).toContain('Business: Brightline Studio');
+    expect(text).toContain('Space: Office');
+    expect(text).toContain('Size: about 1800 sq ft');
+    expect(text).toContain('How often: Monthly');
+  });
+});
+
+test('a group link on the services page filters, even when already on the page', async ({ page }) => {
+  await page.goto('/services#rooms');
+  await expect(page.locator('section.group#business')).toBeHidden();
+  await page.evaluate(() => { location.hash = 'business'; });
+  await expect(page.locator('section.group#business')).toBeVisible();
   await expect(page.locator('section.group#rooms')).toBeHidden();
+  await expect(page.getByRole('navigation', { name: 'Service groups' }).getByRole('link', { name: 'For businesses' })).toHaveAttribute('aria-current', 'true');
 });
 
 test('the top bar gains its shadow once the page scrolls', async ({ page }) => {

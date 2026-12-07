@@ -1,0 +1,98 @@
+---
+// For businesses: offices, shops and kitchens. The two business services with their checklists,
+// how often visits can run, and a quote form that asks what a commercial quote needs.
+import Base from '../layouts/Base.astro';
+import BusinessForm from '../components/BusinessForm.astro';
+import Icon from '../components/Icon.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import { site, services, telHref, whatsappHref } from '../config/site';
+
+const business = services.filter((s) => s.audience === 'businesses');
+
+const terms = [
+  { title: 'Weekly or monthly, on contract', line: 'Or a one-off deep clean when you need it.' },
+  { title: 'Kitchens cleaned outside service hours', line: 'Grease off hoods, ranges and floors, not during the rush.' },
+  { title: 'We bring everything', line: 'Our own machines and products, nothing borrowed.' },
+  { title: site.hours ?? 'Hours: ask on WhatsApp', line: `Across ${site.areas.slice(0, -1).join(', ')} and ${site.areas.at(-1)}.` },
+];
+
+const rhythms = [
+  { name: 'One-off deep clean', line: 'Before an opening, an inspection or a new lease, or after renovation work.' },
+  { name: 'Weekly visits', line: 'The same checklist every week, on contract.' },
+  { name: 'Monthly visits', line: 'A deep clean once a month, on contract, on top of your daily upkeep.' },
+];
+---
+<Base
+  title={`For businesses · ${site.name}`}
+  description="Office, shop, clinic and restaurant kitchen cleaning in Noida, Greater Noida and Indirapuram: one-off deep cleans, or weekly and monthly visits on contract."
+  current="business"
+>
+  <section class="page-head biz-head" aria-labelledby="biz-title">
+    <div class="container">
+      <h1 id="biz-title">Cleaning for offices, shops and kitchens</h1>
+      <p class="lead">Offices, showrooms, clinics, schools, restaurants and cloud kitchens. One-off deep cleans, or weekly and monthly visits on contract.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="#business-quote"><Icon name="chat" size={18} /> Get a business quote</a>
+        <a class="btn" href={telHref}><Icon name="phone" size={18} /> Call {site.phoneDisplay}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="strengths biz-terms" aria-labelledby="terms-title">
+    <div class="container">
+      <h2 id="terms-title" class="visually-hidden">How we work with businesses</h2>
+      <ul class="strengths__list">
+        {terms.map((t) => (
+          <li>
+            <h3>{t.title}</h3>
+            <p>{t.line}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="biz-services-title">
+    <div class="container">
+      <div class="group__head">
+        <h2 id="biz-services-title">What we clean</h2>
+        <p>Open a checklist to see every item</p>
+      </div>
+      <div class="rows">
+        {business.map((s) => <ServiceCard service={s} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--flush" aria-labelledby="rhythm-title">
+    <div class="container rhythm">
+      <h2 id="rhythm-title">How often</h2>
+      <ul class="rhythm__list">
+        {rhythms.map((r) => (
+          <li>
+            <h3>{r.name}</h3>
+            <p>{r.line}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section biz-quote" id="business-quote" aria-labelledby="quote-title">
+    <div class="container book">
+      <div class="card book__form">
+        <h2 id="quote-title" class="biz-quote__title">Get a business quote</h2>
+        <p class="biz-quote__lead">Tell us about the space. The more we know, the closer the first quote.</p>
+        <BusinessForm />
+      </div>
+      <aside class="card book__facts" aria-label="Other ways to reach us">
+        <ul class="facts">
+          <li><Icon name="chat" /><div><span class="facts__label">WhatsApp</span><a href={whatsappHref}>Chat with us</a></div></li>
+          <li><Icon name="phone" /><div><span class="facts__label">Call</span><a href={telHref}>{site.phoneDisplay}</a></div></li>
+          <li><Icon name="clock" /><div><span class="facts__label">Hours</span><span>{site.hours ?? 'Ask on WhatsApp'}</span></div></li>
+          <li><Icon name="pin" /><div><span class="facts__label">Areas</span><span>{site.areas.join(', ')}</span></div></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+</Base>
