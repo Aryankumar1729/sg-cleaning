@@ -2,7 +2,7 @@
 
 Three pages. Every fact comes from [brief.md](brief.md). The copy below is a draft for you to change: edit the wording freely, but don't add facts that aren't in the brief.
 
-**Nav (every page):** S.G Shine and Shield (home) · Services · Contact · **Book a clean** (button, goes to the booking form)
+**Nav (every page):** logo and name (home) · Services · **Book a clean** (button, goes to the booking form on the contact page; no separate Contact link, since both went to the same page)
 
 **Quick contact (every page):** round WhatsApp and Call buttons in the bottom-right corner. They hide while the home hero, the quote builder's Send button or the booking form's send button is on screen.
 
@@ -260,7 +260,7 @@ Two cards side by side: the booking form, and the other ways to reach us, each w
 - **WhatsApp:** chat directly (number TODO).
 - **Call:** (number TODO).
 - **Email:** (TODO).
-- **Hours:** (TODO).
+- **Hours:** Every day, 9am to 7pm (typical for Delhi NCR cleaning services; change to the real hours).
 
 ### Areas
 Noida · Greater Noida · Indirapuram
@@ -271,7 +271,7 @@ Noida · Greater Noida · Indirapuram
 
 - **Services widened (4 Dec 2026):** eleven services in four groups. Confirmed offered: move-in and move-out (and after renovation), floor and marble polishing, windows, glass and balcony, water tanks, curtains, blinds and chairs, chimney and appliances, restaurants, clinics, schools, shops and contracts. Not offered, so never on the site: sanitisation or disinfection, mould, odour treatment.
 - **Unslop polish (4 Dec 2026):** no final period on headlines, captions or short lines; the scope note appears once, in the services lead; checklist row spacing stays at 24px, because tighter rows put two short services on one screen, over Hallmark’s 80-word budget.
-- **Brand (7 Dec 2026):** the name is S.G Shine and Shield Cleaning Service, phone and WhatsApp +91 95602 57792. The owner's logo and round badge are used; colours follow them (navy, royal blue, yellow). Pest control added as a service. Of three home layouts (photo, navy, badge) the owner chose navy, with a gradient.
+- **Brand (7 Dec 2026):** the name is S.G Shine and Shield Cleaning Service, phone and WhatsApp +91 95602 57792. The owner's logo and round badge are used; colours follow them (navy, royal blue, yellow). Pest control added as a service, with the checklist as drafted. Of three home layouts (photo, navy, badge) the owner chose navy, with a gradient.
 - **Fresh redesign (4 Dec 2026):** the editorial look was too heavy and too long. Now light Lexend headings, a mint and teal palette, a quote builder as the hero, and service cards whose checklists open on demand. Pages are about half as long.
 - **"What's included" lists:** confirmed, and expanded with what other deep-cleaning sites typically include.
 - **Areas:** only Noida, Greater Noida and Indirapuram for now; more later.

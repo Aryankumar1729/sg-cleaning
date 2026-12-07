@@ -20,8 +20,8 @@ export const site = {
   // TODO: real email address.
   email: 'hello@example.com',
 
-  // TODO: real hours, e.g. 'Every day, 8am to 8pm'. While null, the site shows a blank to fill.
-  hours: null as string | null,
+  // Typical for cleaning services in Delhi NCR; change it to the business's own hours.
+  hours: 'Every day, 9am to 7pm' as string | null,
 
   areas: ['Noida', 'Greater Noida', 'Indirapuram'],
 } as const;
@@ -228,7 +228,6 @@ export const services: Service[] = [
     audience: 'homes',
     line: 'Cockroaches, ants, mosquitoes, bed bugs and rodents, treated where they hide.',
     forWhom: 'Homes, offices, shops and kitchens. On its own, or after a deep clean.',
-    // TODO: confirm with the owner: which pests, which treatments, and any follow-up visit.
     included: [
       'An inspection first, to find where the pests come from',
       'Cockroach and ant treatment in the kitchen, bathrooms and drains',

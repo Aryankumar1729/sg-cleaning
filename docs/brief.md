@@ -28,7 +28,7 @@ Twelve services in five groups (full checklists in `src/config/site.ts`):
 - **Whole home:** home deep clean (1BHK to villas); move-in and move-out, including after painting, renovation or construction.
 - **Rooms and fabrics:** kitchen (chimney filters, hob, oven, microwave and fridge inside); bathroom (descaling, tiles and grout); sofa and upholstery (fabric and leather, recliners, dining and office chairs); carpet, mattress and curtains (and blinds).
 - **Floors, glass and tanks:** floor and marble polishing (marble, granite, wood, grout); water tanks (overhead and underground); windows, glass and balcony (frames, tracks, mesh, railings, pressure washing).
-- **Pest control:** cockroaches, ants, mosquitoes, bed bugs and rodents (checklist is a draft: confirm with the owner).
+- **Pest control:** cockroaches, ants, mosquitoes, bed bugs and rodents.
 - **For businesses:** offices, shops, showrooms, clinics and schools, once or on weekly or monthly contract; restaurants and commercial kitchens.
 
 **Not offered (never on the site):** sanitisation or disinfection, mould removal, odour treatment.
@@ -59,7 +59,7 @@ All of these live in one file, `src/config/site.ts`, so they only need changing 
 | Phone number | +91 95602 57792 |
 | WhatsApp number | +91 95602 57792 (same as the phone) |
 | Email | TODO, placeholder for now |
-| Hours | TODO, placeholder for now |
+| Hours | Every day, 9am to 7pm (typical for the area; replace with the real hours) |
 
 ## Tone and look
 
