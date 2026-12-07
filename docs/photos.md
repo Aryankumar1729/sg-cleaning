@@ -18,7 +18,7 @@ Every service has one photo slot, named by its id in `src/config/site.ts`. It sh
 | `carpet` | Carpet, mattress & curtains | A carpet or mattress being extracted or vacuumed |
 | `floor` | Floor & marble polishing | A marble floor mid-polish, dull next to shiny |
 | `water-tank` | Water tank cleaning | A tank opened up and scrubbed, on a rooftop |
-| `windows` | Windows, glass & balcony | A squeegee on glass, or a cleaned balcony |
+| `windows` | Windows, glass & balcony | Glass being cleaned from inside, or a cleaned balcony (never a window cleaned from outside) |
 | `pest` | Pest control | A technician in kit treating a kitchen or drain |
 | `office` | Office & commercial | An office after a clean, or the crew at work in one |
 | `restaurant` | Restaurant & commercial kitchen | A hood or steel counter being degreased |

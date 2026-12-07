@@ -108,12 +108,12 @@ export const photos: Record<PhotoSlot, Picture> = {
     credit: { author: 'BohunkaNika', href: 'https://commons.wikimedia.org/wiki/File:Water_Tanks_on_the_Roof.jpg', license: 'CC BY-SA 4.0' },
   },
   'windows': {
-    src: commons('e/e7/Window_Cleaner_22.jpg/1280px-Window_Cleaner_22.jpg'),
-    width: 2902,
-    height: 2032,
-    alt: 'A cleaner wiping down a large glass window on a white building',
-    position: '50% 45%',
-    credit: { author: 'Gillfoto', href: 'https://commons.wikimedia.org/wiki/File:Window_Cleaner_22.jpg', license: 'CC BY-SA 4.0' },
+    src: commons('1/10/Middle-aged_woman_cleaning_a_window_with_a_cloth_and_spray_cleaner.jpg/1280px-Middle-aged_woman_cleaning_a_window_with_a_cloth_and_spray_cleaner.jpg'),
+    width: 6048,
+    height: 4032,
+    alt: 'A cleaner in gloves wiping a window from inside the room with a cloth and spray',
+    position: '60% 40%',
+    credit: { author: 'Shixart1985', href: 'https://commons.wikimedia.org/wiki/File:Middle-aged_woman_cleaning_a_window_with_a_cloth_and_spray_cleaner.jpg', license: 'CC BY 2.0' },
   },
   'pest': {
     src: commons('c/c2/A_day_in_the_life-_Pest_Management_Journeyman.jpeg/1280px-A_day_in_the_life-_Pest_Management_Journeyman.jpeg'),

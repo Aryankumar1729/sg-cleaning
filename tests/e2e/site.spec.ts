@@ -373,7 +373,7 @@ test.describe('home page sections', () => {
     await page.goto('/');
     const faq = page.getByRole('region', { name: 'Questions, answered' });
     const items = faq.locator('details');
-    await expect(items).toHaveCount(7);
+    await expect(items).toHaveCount(8);
     const first = items.first();
     await expect(first.locator('.faq__answer')).toBeHidden();
     await first.locator('summary').click();
@@ -381,7 +381,7 @@ test.describe('home page sections', () => {
     await expect(first.locator('.faq__answer')).toContainText('Noida');
     const schema = JSON.parse((await faq.locator('script[type="application/ld+json"]').textContent()) ?? '{}');
     expect(schema['@type']).toBe('FAQPage');
-    expect(schema.mainEntity).toHaveLength(7);
+    expect(schema.mainEntity).toHaveLength(8);
   });
 
   test('shows no reviews section until there are real reviews', async ({ page }) => {

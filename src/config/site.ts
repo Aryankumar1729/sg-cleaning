@@ -203,9 +203,9 @@ export const services: Service[] = [
     group: 'specialist',
     audience: 'homes',
     line: 'Glass, frames and railings, the parts of a home that face the weather.',
-    forWhom: 'After the dust and monsoon seasons, or for glass a weekly clean can’t reach.',
+    forWhom: 'From inside and from the balcony only. We don’t clean the outside of windows that would mean leaning out, ladders or ropes: it isn’t safe.',
     included: [
-      'Window glass cleaned inside, and outside where it can be reached safely',
+      'Window glass cleaned from inside, and outside only where it’s reachable from inside or a balcony',
       'Window frames and sliding tracks cleaned',
       'Mosquito mesh removed where possible and washed',
       'Grilles and balcony railings scrubbed',
@@ -239,7 +239,7 @@ export const services: Service[] = [
     included: [
       'Desks, workstations and chairs wiped',
       'Conference rooms and reception cleaned',
-      'Glass partitions, doors and windows cleaned',
+      'Glass partitions, doors and windows cleaned from inside',
       'Floors machine-scrubbed and mopped',
       'Office carpets and chairs shampooed',
       'Washrooms deep cleaned',

@@ -51,7 +51,7 @@ A slim tinted band: the round badge, small, beside one line (homes, sofas, tanks
 Shown only once real reviews are added to `reviews` in `src/config/site.ts` (quote, name, area, optional service). Left out until then: no reviews are invented.
 
 ### Questions, answered
-Seven questions as hairline rows that open in place (areas, how soon, pricing, what to provide, missed spots, what pest control covers, offices and restaurants), with FAQ schema for search engines. Answers use only facts already on the site.
+Eight questions as hairline rows that open in place (areas, how soon, pricing, what to provide, missed spots, windows from outside, what pest control covers, offices and restaurants), with FAQ schema for search engines. Answers use only facts already on the site.
 
 ### Closing band
 - **Line:** Missed a spot? We come back and re-clean it, free
@@ -209,7 +209,7 @@ Glass, frames and railings, the parts of a home that face the weather.
 
 **For:** After the dust and monsoon seasons, or for glass a weekly clean can’t reach.
 
-- Window glass cleaned inside, and outside where it can be reached safely
+- Window glass cleaned from inside, and outside only where it’s reachable from inside or a balcony
 - Window frames and sliding tracks cleaned
 - Mosquito mesh removed where possible and washed
 - Grilles and balcony railings scrubbed
@@ -228,7 +228,7 @@ Offices, shops, clinics and schools cleaned around your working hours.
 
 - Desks, workstations and chairs wiped
 - Conference rooms and reception cleaned
-- Glass partitions, doors and windows cleaned
+- Glass partitions, doors and windows cleaned from inside
 - Floors machine-scrubbed and mopped
 - Office carpets and chairs shampooed
 - Washrooms deep cleaned
@@ -287,6 +287,7 @@ Noida · Greater Noida · Indirapuram
 ## Decisions (from your review)
 
 - **Services widened (4 Dec 2026):** eleven services in four groups. Confirmed offered: move-in and move-out (and after renovation), floor and marble polishing, windows, glass and balcony, water tanks, curtains, blinds and chairs, chimney and appliances, restaurants, clinics, schools, shops and contracts. Not offered, so never on the site: sanitisation or disinfection, mould, odour treatment.
+- **Outside windows (7 Dec 2026):** glass is cleaned from inside and from balconies only. The site says plainly that the team doesn't clean outside windows that would mean leaning out, ladders or ropes, because of the risk.
 - **Unslop polish (4 Dec 2026):** no final period on headlines, captions or short lines; the scope note appears once, in the services lead; checklist row spacing stays at 24px, because tighter rows put two short services on one screen, over Hallmark’s 80-word budget.
 - **Brand (7 Dec 2026):** the name is S.G Shine and Shield Cleaning Service, phone and WhatsApp +91 95602 57792. The owner's logo and round badge are used; colours follow them (navy, royal blue, yellow). Pest control added as a service, with the checklist as drafted. Of three home layouts (photo, navy, badge) the owner chose navy, with a gradient. After the second design audit the owner approved a flat navy instead.
 - **Fresh redesign (4 Dec 2026):** the editorial look was too heavy and too long. Now light Lexend headings, a mint and teal palette, a quote builder as the hero, and service cards whose checklists open on demand. Pages are about half as long.
