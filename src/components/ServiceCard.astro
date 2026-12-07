@@ -1,5 +1,5 @@
 ---
-// One service as a card: what it is, who it's for, its checklist behind "What's included", and a quote link.
+// One service as a card: what it is, who it's for, its checklist behind "What's included", and one quote link.
 import Icon from './Icon.astro';
 import Photo from './Photo.astro';
 import VideoSlot from './VideoSlot.astro';
@@ -40,7 +40,6 @@ const want: Record<string, string> = {
     </details>
     <div class="service-card__actions">
       <a class="btn btn--block" href={quote}><Icon name="chat" size={18} /> Get a quote on WhatsApp</a>
-      <a class="textlink" href={`/contact?service=${s.id}#book`} aria-label={`Book with the form: ${s.name}`}>Book with the form</a>
     </div>
   </div>
 </article>

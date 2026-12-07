@@ -115,12 +115,12 @@ html:not(.js) .builder__pick, html:not(.js) .builder__area { display: none; }
 
 /* ---------- strengths ---------- */
 .strengths { border-block: 1px solid var(--color-rule); background: var(--color-paper-2); padding-block: var(--space-xl); }
-.strengths__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-lg); margin: 0; padding: 0; list-style: none; }
-.strengths__list li { display: flex; gap: var(--space-sm); align-items: flex-start; }
-.strengths__icon { display: inline-flex; flex: none; padding-top: var(--space-3xs); color: var(--color-accent-deep); }
+.strengths__list { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: var(--space-lg); margin: 0; padding: 0; list-style: none; }
+.strengths__list li { padding-left: var(--space-md); border-left: 1px solid var(--color-rule-2); max-width: 30ch; }
+.strengths__list li:first-child { padding-left: 0; border-left: 0; }
 .strengths h3 { font: 500 var(--text-md)/1.35 var(--font-body); color: var(--color-ink); }
 .strengths p { font-size: var(--text-sm); color: var(--color-muted); margin-top: var(--space-2xs); }
-@media (max-width: 60rem) { .strengths__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 60rem) { .strengths__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } .strengths__list li { padding-left: 0; border-left: 0; } }
 @media (max-width: 40rem) { .strengths__list { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- home: service mosaic ---------- */
@@ -193,6 +193,15 @@ html:not(.js) .builder__pick, html:not(.js) .builder__area { display: none; }
 .group__head p { color: var(--color-muted); }
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); align-items: start; }
 @media (min-width: 75.01rem) { .cards:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* two cards share the row; a lone card runs the full width with its checklist beside it */
+@media (min-width: 40.01rem) {
+  .cards:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cards:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
+  .cards > .service-card:only-child .service-card__body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-2xl); align-items: start; }
+  .cards > .service-card:only-child .service-card__body > :not(.included, .service-card__actions) { grid-column: 1; }
+  .cards > .service-card:only-child .included { grid-column: 2; grid-row: 1 / span 3; }
+  .cards > .service-card:only-child .service-card__actions { grid-column: 1; justify-items: start; }
+}
 @media (max-width: 75rem) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 40rem) { .cards { grid-template-columns: minmax(0, 1fr); } }
 
@@ -269,21 +278,16 @@ html:not(.js) .builder__pick, html:not(.js) .builder__area { display: none; }
 .hero-navy { position: relative; isolation: isolate; overflow: hidden; color: var(--color-on-photo); padding-block: var(--space-2xl) var(--space-3xl);
   /* one blue family: deep navy where the text sits, opening to the logo's royal blue behind the logo, with a soft sky glow around it */
   background:
-    radial-gradient(circle at 78% 42%, color-mix(in oklab, var(--color-sky) 45%, transparent) 0%, transparent 38%),
+    radial-gradient(circle at 78% 42%, color-mix(in oklab, var(--color-sky) 22%, transparent) 0%, transparent 34%),
     linear-gradient(120deg, var(--color-navy) 0%, var(--color-navy) 30%, var(--color-navy-2) 58%, var(--color-blue) 100%); }
 .hero-navy__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: center; }
 .hero-navy h1, .hero-navy .lead { color: var(--color-on-photo); }
 .hero-navy__text { display: grid; gap: var(--space-lg); }
 .hero-navy__logo { width: 100%; max-width: 480px; height: auto; justify-self: center; }
 .hero-navy :focus-visible { outline-color: var(--color-yellow); }
-.kinds { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-sm); margin: var(--space-md) 0 0; padding: 0; list-style: none; }
-.kinds a { display: grid; justify-items: start; gap: var(--space-sm); padding: var(--space-md); border-radius: var(--radius-control); background: color-mix(in oklab, var(--color-on-photo) 8%, transparent); border: 1px solid color-mix(in oklab, var(--color-on-photo) 16%, transparent); color: var(--color-on-photo); text-decoration: none; font-weight: 500; font-size: var(--text-sm); transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
-.kinds a:hover { background: color-mix(in oklab, var(--color-on-photo) 16%, transparent); }
-.kinds__icon { color: var(--color-yellow); display: inline-flex; }
 @media (max-width: 60rem) {
   .hero-navy__grid { grid-template-columns: minmax(0, 1fr); }
   .hero-navy__logo { order: -1; max-width: 280px; }
-  .kinds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* ---------- layout option: light hero with the round badge ---------- */
@@ -301,9 +305,6 @@ html:not(.js) .builder__pick, html:not(.js) .builder__area { display: none; }
 .who { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); align-items: center; }
 .who__badge { width: 100%; max-width: 380px; height: auto; justify-self: center; border-radius: var(--radius-pill); }
 .who__text { display: grid; gap: var(--space-lg); }
-.who__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm) var(--space-lg); margin: 0; padding: 0; list-style: none; }
-.who__list li { display: flex; align-items: center; gap: var(--space-sm); font-weight: 500; }
-.who__list .icon { color: var(--color-accent); }
 @media (max-width: 60rem) { .who { grid-template-columns: minmax(0, 1fr); } .who__badge { max-width: 260px; } }
 
 /* ---------- layout options page ---------- */

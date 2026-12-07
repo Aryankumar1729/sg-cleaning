@@ -17,21 +17,20 @@ Three pages. Every fact comes from [brief.md](brief.md). The copy below is a dra
 - **Headline:** Deep cleaning and pest control, booked on WhatsApp
 - **Line under it:** Homes and businesses across Noida, Greater Noida and Indirapuram.
 - **Actions:** **Get a quote** (jumps to the quote builder) · Call +91 95602 57792
-- **Four tiles:** Home cleaning · Office cleaning · Sofa and carpet · Pest control, each linking to its service.
 
 ### Get a quote in one message (the quote builder)
-- **Ticks:** every service as a chip, under "For homes" and "For businesses". Ticking one adds it to the message.
+- **Ticks:** every service as a chip, under "Cleaning for homes", "Pest control" and "For businesses". Ticking one adds it to the message.
 - **Message card:** a WhatsApp-style bubble that writes itself ("Hello S.G Shine & Shield, I’d like a quote for: …"), an optional Area choice, and **Send on WhatsApp**.
 - **Without JavaScript:** the ticks are hidden and Send asks for a deep clean in general.
 
 ### Why S.G Shine and Shield
-One slim row of four, each a small icon and a short line: trained, verified staff · we bring everything · same-day and next-day slots · free re-clean.
+One slim row of four, text only, split by hairlines: trained, verified staff · we bring everything · same-day and next-day slots · free re-clean.
 
 ### Eleven kinds of deep clean
-The four groups as cards listing their services (each links to its card on `/services`), with the kitchen and sofa photos as tiles. Link: See every checklist.
+The groups as cards listing their services (each links to its card on `/services`), with the kitchen photo as a tile. The Pest control card lists what it treats (cockroaches, ants, mosquitoes, bed bugs, rodents) instead of repeating its name. Link: See every checklist.
 
 ### See a deep clean
-The home video slot (a poster until the video arrives).
+Shown only once the home video is set in `src/config/media.ts`; left out until then.
 
 ### Where we work
 Three area tiles (Noida, Greater Noida, Indirapuram) and the hours ("ask on WhatsApp" until set).
@@ -48,7 +47,7 @@ Three area tiles (Noida, Greater Noida, Indirapuram) and the hours ("ask on What
 
 **Group filter** under the headline: All · the four groups. With JavaScript it shows one group; without, it jumps to it.
 
-Then one block per group (heading and one line) holding a card per service: photo or video slot where listed · name · one line · who it's for · **What’s included** (opens to the checklist) · **Get a quote on WhatsApp** (pre-filled with the service name). A link to `/services#<service>` opens that card's checklist.
+Then one block per group (heading and one line) holding a card per service: photo or video slot where listed · name · one line · who it's for · **What’s included** (opens to the checklist) · **Get a quote on WhatsApp** (pre-filled with the service name), the card's one action. Two-card groups share a row; the one-card Pest control group runs full width with its checklist beside it. A link to `/services#<service>` opens that card's checklist.
 
 The lists below mirror `src/config/site.ts`, which is the source the site reads. Change them there.
 

@@ -6,7 +6,8 @@ import { site, services } from '../config/site';
 import { buildQuoteMessage, buildWhatsAppUrl } from '../lib/whatsapp';
 
 const groups = [
-  { label: 'For homes', items: services.filter((s) => s.audience === 'homes') },
+  { label: 'Cleaning for homes', items: services.filter((s) => s.audience === 'homes' && s.group !== 'pest') },
+  { label: 'Pest control', items: services.filter((s) => s.group === 'pest') },
   { label: 'For businesses', items: services.filter((s) => s.audience === 'businesses') },
 ];
 const initial = buildQuoteMessage([]);

@@ -19,7 +19,7 @@ Every stand-in and video slot is set in one file: `src/config/media.ts`.
 
 ## Video slots
 
-Each slot shows a stand-in poster and "Video coming soon" until its video is set.
+Until its video is set, a service card's slot shows a stand-in poster with no caption, and the home page leaves out its "See a deep clean" section.
 
 | Slot | Where it shows | What to film |
 |---|---|---|

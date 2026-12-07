@@ -41,7 +41,7 @@ The spacing and type scales, easings and durations live in `tokens.css`. Page ru
 - Teal marks actions, ticks and current states. It never paints a whole section.
 
 ## Hero and quick contact
-- Home hero: one blue gradient, deep navy behind the text opening to royal blue behind the logo, with a soft sky glow around the logo. White text, a yellow "Get a quote", and four see-through tiles for the kinds of work. The quote builder sits in its own section below.
+- Home hero: one blue gradient, deep navy behind the text opening to royal blue behind the logo, with a faint sky glow around the logo. White text, a yellow "Get a quote" and a ghost "Call", nothing stacked under them. The quote builder sits in its own section below.
 - The round badge (`public/brand/badge.jpg`) appears once, in "Who we are", and as the browser icon.
 - Quick contact: round WhatsApp (navy) and Call (white) buttons, 56px, fixed bottom right with a soft neutral shadow. They step aside while the hero or the booking form's send button is on screen.
 

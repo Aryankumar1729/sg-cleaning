@@ -1,5 +1,5 @@
 ---
-// Home: the logo large on a navy-to-blue hero, the four kinds of work under the headline,
+// Home: the logo large on a navy-to-blue hero with the headline and two actions,
 // the quote builder in its own section, then the shared sections with the round badge.
 import Base from '../layouts/Base.astro';
 import HomeSections from '../components/HomeSections.astro';
@@ -7,12 +7,6 @@ import Icon from '../components/Icon.astro';
 import QuoteBuilder from '../components/QuoteBuilder.astro';
 import { site, telHref } from '../config/site';
 
-const kinds = [
-  { icon: 'house', label: 'Home cleaning', href: '/services#home' },
-  { icon: 'building', label: 'Office cleaning', href: '/services#office' },
-  { icon: 'sofa', label: 'Sofa and carpet', href: '/services#sofa' },
-  { icon: 'bug', label: 'Pest control', href: '/services#pest' },
-] as const;
 ---
 <Base
   title={`${site.name} · Deep cleaning and pest control in Noida, Greater Noida and Indirapuram`}
@@ -28,11 +22,6 @@ const kinds = [
           <a class="btn btn--yellow" href="#quote"><Icon name="chat" size={18} /> Get a quote</a>
           <a class="btn btn--ghost" href={telHref}><Icon name="phone" size={18} /> Call {site.phoneDisplay}</a>
         </div>
-        <ul class="kinds" aria-label="What we do">
-          {kinds.map((k) => (
-            <li><a href={k.href}><span class="kinds__icon"><Icon name={k.icon} size={22} /></span>{k.label}</a></li>
-          ))}
-        </ul>
       </div>
       <img class="hero-navy__logo" src="/brand/logo.png" width="597" height="490" alt={`${site.shortName} logo`} fetchpriority="high" />
     </div>

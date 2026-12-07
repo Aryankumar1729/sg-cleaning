@@ -4,6 +4,7 @@ import Icon from './Icon.astro';
 import Photo from './Photo.astro';
 import VideoSlot from './VideoSlot.astro';
 import { site, services, groups, telHref } from '../config/site';
+import { videos } from '../config/media';
 
 interface Props {
   /** Show the round badge in a "Who we are" section. */
@@ -12,13 +13,21 @@ interface Props {
 const { badge = false } = Astro.props;
 
 const strengths = [
-  { icon: 'shield', title: 'Trained, verified staff', line: 'The same careful team, checked before they join.' },
-  { icon: 'wrench', title: 'We bring everything', line: 'Our own machines and products, nothing borrowed.' },
-  { icon: 'calendar', title: 'Same-day and next-day slots', line: 'For homes and for businesses.' },
-  { icon: 'redo', title: 'Free re-clean', line: 'Missed a spot? We come back for it.' },
-] as const;
+  { title: 'Trained, verified staff', line: 'The same careful team, checked before they join.' },
+  { title: 'We bring everything', line: 'Our own machines and products, nothing borrowed.' },
+  { title: 'Same-day and next-day slots', line: 'For homes and for businesses.' },
+  { title: 'Free re-clean', line: 'Missed a spot? We come back for it.' },
+];
 
-const groupCards = groups.map((g) => ({ ...g, items: services.filter((s) => s.group === g.id) }));
+// A group with one service (pest control) lists what that service covers instead of repeating its name.
+const groupCards = groups.map((g) => {
+  const items = services.filter((s) => s.group === g.id);
+  if (items.length !== 1) return { ...g, links: items.map((s) => ({ href: `/services#${s.id}`, label: s.name })) };
+  const parts = g.line.split(/, | and /);
+  return { ...g, links: parts.map((p) => ({ href: `/services#${items[0].id}`, label: p.charAt(0).toUpperCase() + p.slice(1) })) };
+});
+
+const homeVideo = videos['home-video'];
 ---
 <section class="strengths" aria-labelledby="strengths-title">
   <div class="container">
@@ -26,11 +35,8 @@ const groupCards = groups.map((g) => ({ ...g, items: services.filter((s) => s.gr
     <ul class="strengths__list">
       {strengths.map((s) => (
         <li>
-          <span class="strengths__icon"><Icon name={s.icon} size={20} /></span>
-          <div>
-            <h3>{s.title}</h3>
-            <p>{s.line}</p>
-          </div>
+          <h3>{s.title}</h3>
+          <p>{s.line}</p>
         </li>
       ))}
     </ul>
@@ -49,8 +55,8 @@ const groupCards = groups.map((g) => ({ ...g, items: services.filter((s) => s.gr
           <div class="card group-card">
             <h3>{g.name}</h3>
             <ul class="group-card__list">
-              {g.items.map((s) => (
-                <li><a href={`/services#${s.id}`}>{s.name}</a></li>
+              {g.links.map((l) => (
+                <li><a href={l.href}>{l.label}</a></li>
               ))}
             </ul>
           </div>
@@ -70,17 +76,12 @@ const groupCards = groups.map((g) => ({ ...g, items: services.filter((s) => s.gr
       <div class="who__text">
         <h2 id="who-title">{site.name}</h2>
         <p class="lead">One team for deep cleaning and pest control, across {site.areas.slice(0, -1).join(', ')} and {site.areas.at(-1)}.</p>
-        <ul class="who__list">
-          <li><Icon name="house" size={20} /> Home cleaning</li>
-          <li><Icon name="building" size={20} /> Office cleaning</li>
-          <li><Icon name="sofa" size={20} /> Sofa and carpet cleaning</li>
-          <li><Icon name="bug" size={20} /> Pest control</li>
-        </ul>
       </div>
     </div>
   </section>
 )}
 
+{homeVideo.src && (
 <section class:list={['section', { 'section--tint': !badge }, 'watch']} aria-labelledby="watch-title">
   <div class="container watch__grid">
     <div class="watch__head">
@@ -90,6 +91,7 @@ const groupCards = groups.map((g) => ({ ...g, items: services.filter((s) => s.gr
     <VideoSlot slot="home-video" sizes="(min-width: 60rem) 60vw, 100vw" />
   </div>
 </section>
+)}
 
 <section class="section" aria-labelledby="where-title">
   <div class="container where">
