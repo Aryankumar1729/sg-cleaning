@@ -1,6 +1,6 @@
 # Photos and videos
 
-Until real ones are added, the site shows free-licence stand-in photos from Wikimedia Commons, credited in the footer. Photos and videos of SG Cleaning's own work are the single biggest improvement the site can get.
+Until real ones are added, the site shows free-licence stand-in photos from Wikimedia Commons, credited in the footer. Photos and videos of S.G Shine and Shield's own work are the single biggest improvement the site can get.
 
 Every stand-in and video slot is set in one file: `src/config/media.ts`.
 
@@ -8,7 +8,6 @@ Every stand-in and video slot is set in one file: `src/config/media.ts`.
 
 | Slot | Where it shows | What to photograph | Shape |
 |---|---|---|---|
-| `hero` | Home page, behind the headline, full width | Your team at work in a bright room, in daylight, with the work on the right and calm space on the left for the headline | Landscape, at least 2400px wide |
 | `kit` | Home page, stage 3 "We bring everything" | Your team with its machines at a job (from behind or side-on, no faces needed) | 4:3 landscape |
 | `kitchen` | Services, Kitchen deep clean | A hob, chimney and counter right after a clean | 16:9 landscape |
 | `sofa` | Services, Sofa & upholstery | A sofa just shampooed, or the machine at work on it | 16:9 landscape |

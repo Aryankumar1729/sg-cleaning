@@ -52,7 +52,7 @@ describe('buildWhatsAppMessage', () => {
   it('lists every answer, one per line', () => {
     expect(buildWhatsAppMessage(complete)).toBe(
       [
-        'Hello SG Cleaning, I’d like to book a clean.',
+        'Hello S.G Shine & Shield, I’d like to book a clean.',
         '',
         'Name: Asha Verma',
         'Phone: 98765 43210',
@@ -92,18 +92,18 @@ describe('buildWhatsAppUrl', () => {
 describe('buildQuoteMessage', () => {
   it('lists every ticked service in one line', () => {
     expect(buildQuoteMessage(['Kitchen deep clean', 'Sofa & upholstery'])).toBe(
-      'Hello SG Cleaning, I’d like a quote for: Kitchen deep clean, Sofa & upholstery.',
+      'Hello S.G Shine & Shield, I’d like a quote for: Kitchen deep clean, Sofa & upholstery.',
     );
   });
 
   it('adds the area on its own line when one is chosen', () => {
     expect(buildQuoteMessage(['Water tank cleaning'], 'Noida')).toBe(
-      'Hello SG Cleaning, I’d like a quote for: Water tank cleaning.\nArea: Noida',
+      'Hello S.G Shine & Shield, I’d like a quote for: Water tank cleaning.\nArea: Noida',
     );
   });
 
   it('asks in general when nothing is ticked, and ignores blanks', () => {
-    expect(buildQuoteMessage([' ', ''], '  ')).toBe('Hello SG Cleaning, I’d like a quote for a deep clean.');
+    expect(buildQuoteMessage([' ', ''], '  ')).toBe('Hello S.G Shine & Shield, I’d like a quote for a deep clean.');
   });
 
   it('survives the WhatsApp URL with its "&" intact', () => {

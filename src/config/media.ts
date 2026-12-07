@@ -1,5 +1,5 @@
 // Stand-in photographs and video slots. Every stand-in is a free-licence photo from Wikimedia Commons,
-// credited in the footer. Swap them for SG Cleaning's own photos and videos (see docs/photos.md).
+// credited in the footer. Swap them for S.G Shine and Shield's own photos and videos (see docs/photos.md).
 
 export interface Credit {
   author: string;
@@ -15,7 +15,7 @@ export interface Picture {
   alt: string;
   /** CSS object-position, to keep the subject in frame when cropped. */
   position?: string;
-  /** Present while this is a stand-in; remove it when the photo is SG Cleaning's own. */
+  /** Present while this is a stand-in; remove it when the photo is S.G Shine and Shield's own. */
   credit?: Credit;
 }
 
@@ -27,17 +27,9 @@ export function srcsetFor(p: Picture): string | undefined {
   return [960, 1280, 1920].map((w) => `${p.src.replace('/1280px-', `/${w}px-`)} ${w}w`).join(', ');
 }
 
-export type PhotoSlot = 'hero' | 'kit' | 'kitchen' | 'sofa';
+export type PhotoSlot = 'kit' | 'kitchen' | 'sofa';
 
 export const photos: Record<PhotoSlot, Picture> = {
-  hero: {
-    src: commons('7/72/Cleaning_a_coffee_table_at_home_with_cleaning_supplies_and_worn_furniture.jpg/1280px-Cleaning_a_coffee_table_at_home_with_cleaning_supplies_and_worn_furniture.jpg'),
-    width: 6048,
-    height: 4032,
-    alt: 'A gloved hand wiping a coffee table with a cloth and spray in a sunlit living room',
-    position: '68% 45%',
-    credit: { author: 'Shixart1985', href: 'https://commons.wikimedia.org/wiki/File:Cleaning_a_coffee_table_at_home_with_cleaning_supplies_and_worn_furniture.jpg', license: 'CC BY 2.0' },
-  },
   kit: {
     src: commons('2/20/High-Pressure-Cleaning-with-Personal-Protective-Equipment-01.jpg/1280px-High-Pressure-Cleaning-with-Personal-Protective-Equipment-01.jpg'),
     width: 3758,

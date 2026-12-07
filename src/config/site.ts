@@ -1,19 +1,21 @@
 // Every business fact the site shows lives here, so it only changes in one place.
-// TODO: replace every value marked TODO with SG Cleaning's real details before launch.
+// TODO: replace every value marked TODO with S.G Shine and Shield's real details before launch.
 
 import type { PhotoSlot, VideoSlot } from './media';
 
 export const site = {
-  name: 'SG Cleaning',
+  /** The full brand name, for titles, the footer and anywhere it is said once. */
+  name: 'S.G Shine and Shield Cleaning Service',
+  /** The short name, as in the logo: greetings, labels and tight spaces. */
+  shortName: 'S.G Shine & Shield',
   description:
-    'Deep cleaning for homes, offices and kitchens in Noida, Greater Noida and Indirapuram: rooms, sofas, floors, windows and water tanks. Book on WhatsApp.',
+    'Deep cleaning and pest control for homes, offices and kitchens in Noida, Greater Noida and Indirapuram: rooms, sofas, floors, windows and water tanks. Book on WhatsApp.',
 
-  // TODO: real phone number, as shown to visitors and as dialled (digits with country code).
-  phoneDisplay: '+91 00000 00000',
-  phoneDial: '+910000000000',
+  phoneDisplay: '+91 95602 57792',
+  phoneDial: '+919560257792',
 
-  // TODO: real WhatsApp number: country code then number, digits only (wa.me format).
-  whatsapp: '910000000000',
+  // WhatsApp: the same number as the phone, digits only with the country code (wa.me format).
+  whatsapp: '919560257792',
 
   // TODO: real email address.
   email: 'hello@example.com',
@@ -35,14 +37,16 @@ export type ServiceId =
   | 'windows'
   | 'water-tank'
   | 'office'
-  | 'restaurant';
+  | 'restaurant'
+  | 'pest';
 
-export type ServiceGroup = 'whole-home' | 'rooms' | 'specialist' | 'business';
+export type ServiceGroup = 'whole-home' | 'rooms' | 'specialist' | 'pest' | 'business';
 
 export const groups: { id: ServiceGroup; name: string; line: string }[] = [
   { id: 'whole-home', name: 'Whole home', line: 'Every room in one visit' },
   { id: 'rooms', name: 'Rooms and fabrics', line: 'One room or one kind of furniture, done in depth' },
   { id: 'specialist', name: 'Floors, glass and tanks', line: 'Work that needs its own machines' },
+  { id: 'pest', name: 'Pest control', line: 'Cockroaches, ants, mosquitoes, bed bugs and rodents' },
   { id: 'business', name: 'For businesses', line: 'Offices, shops, clinics, schools and kitchens' },
 ];
 
@@ -215,6 +219,23 @@ export const services: Service[] = [
       'Grilles and balcony railings scrubbed',
       'Balcony floor and walls pressure-washed',
       'Glass doors and partitions cleaned',
+    ],
+  },
+  {
+    id: 'pest',
+    name: 'Pest control',
+    group: 'pest',
+    audience: 'homes',
+    line: 'Cockroaches, ants, mosquitoes, bed bugs and rodents, treated where they hide.',
+    forWhom: 'Homes, offices, shops and kitchens. On its own, or after a deep clean.',
+    // TODO: confirm with the owner: which pests, which treatments, and any follow-up visit.
+    included: [
+      'An inspection first, to find where the pests come from',
+      'Cockroach and ant treatment in the kitchen, bathrooms and drains',
+      'Mosquito treatment for corners, balconies and stagnant spots',
+      'Bed bug treatment for beds, mattresses and sofas',
+      'Rodent control around entry points',
+      'Advice on keeping them out after the visit',
     ],
   },
   {

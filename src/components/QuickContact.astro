@@ -7,12 +7,12 @@ import { site, telHref, whatsappHref } from '../config/site';
 ---
 <div class="quick" role="group" aria-label="Quick contact" data-quick>
   <a class="quick__btn quick__btn--wa" href={whatsappHref} aria-label="Chat on WhatsApp"><Icon name="chat" size={24} /></a>
-  <a class="quick__btn" href={telHref} aria-label={`Call ${site.name}`}><Icon name="phone" size={22} /></a>
+  <a class="quick__btn" href={telHref} aria-label={`Call ${site.shortName}`}><Icon name="phone" size={22} /></a>
 </div>
 
 <script>
   const quick = document.querySelector<HTMLElement>('[data-quick]');
-  const targets = Array.from(document.querySelectorAll<HTMLElement>('.hero, form button[type="submit"]'));
+  const targets = Array.from(document.querySelectorAll<HTMLElement>('.hero, .hero-navy, .hero-badge, [data-send], form button[type="submit"]'));
   if (quick && targets.length && 'IntersectionObserver' in window) {
     const onScreen = new Set<Element>();
     const io = new IntersectionObserver((entries) => {

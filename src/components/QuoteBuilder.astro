@@ -5,19 +5,13 @@ import Icon from './Icon.astro';
 import { site, services } from '../config/site';
 import { buildQuoteMessage, buildWhatsAppUrl } from '../lib/whatsapp';
 
-interface Props {
-  /** Set when the builder sits over the hero photograph: light text and chips for a dark ground. */
-  onPhoto?: boolean;
-}
-const { onPhoto = false } = Astro.props;
-
 const groups = [
   { label: 'For homes', items: services.filter((s) => s.audience === 'homes') },
   { label: 'For businesses', items: services.filter((s) => s.audience === 'businesses') },
 ];
 const initial = buildQuoteMessage([]);
 ---
-<div class:list={['builder', { 'builder--on-photo': onPhoto }]} data-builder data-whatsapp={site.whatsapp}>
+<div class="builder" data-builder data-whatsapp={site.whatsapp}>
   <div class="builder__intro">
     <slot />
     <fieldset class="builder__pick">

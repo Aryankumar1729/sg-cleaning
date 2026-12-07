@@ -43,7 +43,7 @@ export function formatDate(iso: string): string {
 
 export function buildWhatsAppMessage(b: Booking): string {
   const lines = [
-    'Hello SG Cleaning, I’d like to book a clean.',
+    'Hello S.G Shine & Shield, I’d like to book a clean.',
     '',
     `Name: ${b.name.trim()}`,
     `Phone: ${b.phone.trim()}`,
@@ -64,8 +64,8 @@ export function buildQuoteMessage(serviceNames: string[], area?: string): string
   const names = serviceNames.map((n) => n.trim()).filter(Boolean);
   const lines = [
     names.length
-      ? `Hello SG Cleaning, I’d like a quote for: ${names.join(', ')}.`
-      : 'Hello SG Cleaning, I’d like a quote for a deep clean.',
+      ? `Hello S.G Shine & Shield, I’d like a quote for: ${names.join(', ')}.`
+      : 'Hello S.G Shine & Shield, I’d like a quote for a deep clean.',
   ];
   if (area?.trim()) lines.push(`Area: ${area.trim()}`);
   return lines.join('\n');

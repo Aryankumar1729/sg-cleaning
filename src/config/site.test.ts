@@ -17,9 +17,9 @@ describe('site config', () => {
     expect(site.areas).toEqual(['Noida', 'Greater Noida', 'Indirapuram']);
   });
 
-  it('has eleven services, each with a group, a name, a line and a checklist', () => {
-    expect(services).toHaveLength(11);
-    expect(new Set(services.map((s) => s.id)).size).toBe(11);
+  it('has twelve services, each with a group, a name, a line and a checklist', () => {
+    expect(services).toHaveLength(12);
+    expect(new Set(services.map((s) => s.id)).size).toBe(12);
     const groupIds = groups.map((g) => g.id);
     for (const s of services) {
       expect(groupIds).toContain(s.group);
