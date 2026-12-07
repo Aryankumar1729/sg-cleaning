@@ -47,7 +47,7 @@ The three areas (Noida, Greater Noida, Indirapuram) in one row split by hairline
 
 **Group filter** under the headline: All · the four groups. With JavaScript it shows one group; without, it jumps to it.
 
-Then one block per group (heading and one line) holding a row per service, split by hairlines: name, then one line and who it's for, then **Get a quote on WhatsApp** (pre-filled with the service name), with **What’s included** under the text opening to the checklist in two columns. No photos on the rows until there are real ones. A link to `/services#<service>` opens that card's checklist.
+Then one block per group (heading and one line) holding a row per service, split by hairlines: its photo, name, then one line and who it's for, then **Get a quote on WhatsApp** (pre-filled with the service name), with **What’s included** under the text opening to the checklist in two columns. A link to `/services#<service>` opens that card's checklist.
 
 The lists below mirror `src/config/site.ts`, which is the source the site reads. Change them there.
 
@@ -61,7 +61,7 @@ Every room, top to bottom, including the corners a weekly clean skips.
 
 **For:** Before a festival or guests, or the clean the weekly help doesn’t cover. 1BHK to villas.
 
-**Media:** video slot `home`
+**Media:** photo slot `home`
 
 - Ceilings and walls dusted, cobwebs removed
 - Fans, lights and switchboards wiped
@@ -163,7 +163,7 @@ Dull stone and wood brought back to a shine with polishing machines.
 
 **For:** Marble or granite that has gone dull, scratched wooden floors, or stained grout.
 
-**Media:** video slot `floor`
+**Media:** photo slot `floor`
 
 - Marble floors ground, polished and buffed
 - Granite floors polished

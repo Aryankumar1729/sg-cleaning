@@ -1,8 +1,6 @@
 // Every business fact the site shows lives here, so it only changes in one place.
 // TODO: replace every value marked TODO with S.G Shine and Shield's real details before launch.
 
-import type { PhotoSlot, VideoSlot } from './media';
-
 export const site = {
   /** The full brand name, for titles, the footer and anywhere it is said once. */
   name: 'S.G Shine and Shield Cleaning Service',
@@ -58,8 +56,6 @@ export interface Service {
   line: string;
   forWhom: string;
   included: string[];
-  /** A stand-in photo slot or a video slot from src/config/media.ts. */
-  media?: { photo: PhotoSlot } | { video: VideoSlot };
 }
 
 export const services: Service[] = [
@@ -81,7 +77,6 @@ export const services: Service[] = [
       'Balcony swept, scrubbed and railings wiped',
       'Kitchen and bathrooms included',
     ],
-    media: { video: 'home' },
   },
   {
     id: 'move',
@@ -119,7 +114,6 @@ export const services: Service[] = [
       'Exhaust fan, lights and switchboards cleaned',
       'Floor scrubbed and mopped',
     ],
-    media: { photo: 'kitchen' },
   },
   {
     id: 'bathroom',
@@ -155,7 +149,6 @@ export const services: Service[] = [
       'Spot treatment of stains',
       'Pet hair lifted from fabric',
     ],
-    media: { photo: 'sofa' },
   },
   {
     id: 'carpet',
@@ -187,7 +180,6 @@ export const services: Service[] = [
       'Grout cleaned and restored',
       'Stains lifted from stone where possible',
     ],
-    media: { video: 'floor' },
   },
 
   {
