@@ -32,6 +32,16 @@ for (const { path, h1 } of PAGES) {
       expect(errors).toEqual([]);
     });
 
+    test('has a canonical link and a share preview', async ({ page }) => {
+      await page.goto(path);
+      const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
+      expect(new URL(canonical ?? '').pathname.replace(/\/$/, '')).toBe(path.replace(/\/$/, ''));
+      await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', /S.G Shine & Shield/);
+      const image = await page.locator('meta[property="og:image"]').getAttribute('content');
+      expect(new URL(image ?? '').pathname).toBe('/og.png');
+      expect((await page.request.get('/og.png')).status()).toBe(200);
+    });
+
     test('has no serious accessibility violations', async ({ page }) => {
       await page.goto(path);
       const results = await new AxeBuilder({ page }).analyze();
@@ -426,4 +436,30 @@ test.describe('home page sections', () => {
     await page.goto('/');
     await expect(page.getByRole('heading', { name: 'What customers say' })).toHaveCount(0);
   });
+});
+
+test('robots.txt points to the sitemap, and the sitemap lists every page', async ({ request }) => {
+  const robots = await request.get('/robots.txt');
+  expect(robots.status()).toBe(200);
+  const sitemapUrl = /Sitemap: (\S+)/.exec(await robots.text())?.[1] ?? '';
+  expect(new URL(sitemapUrl).pathname).toBe('/sitemap-index.xml');
+  expect((await request.get('/sitemap-index.xml')).status()).toBe(200);
+  const urls = await (await request.get('/sitemap-0.xml')).text();
+  for (const { path } of PAGES) expect(urls).toContain(`${path === '/' ? '/' : path.replace(/\/?$/, '/')}</loc>`);
+});
+
+test('the home page tells search engines about the business', async ({ page }) => {
+  await page.goto('/');
+  const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
+  const business = blocks.map((b) => JSON.parse(b)).find((b) => b['@type'] === 'LocalBusiness');
+  expect(business.name).toBe('S.G Shine & Shield');
+  expect(business.telephone).toBe('+919560257792');
+  expect(business.areaServed.map((a: { name: string }) => a.name)).toEqual(['Noida', 'Greater Noida', 'Indirapuram']);
+});
+
+test('photos are served by the site itself, never from another server', async ({ page }) => {
+  await page.goto('/services');
+  const sources = await page.locator('[data-slot] img').evaluateAll((imgs) => imgs.map((i) => (i as HTMLImageElement).currentSrc || (i as HTMLImageElement).src));
+  expect(sources.length).toBeGreaterThan(5);
+  for (const src of sources) expect(new URL(src).hostname).toBe('localhost');
 });

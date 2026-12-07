@@ -71,7 +71,7 @@ All of these live in one file, `src/config/site.ts`, so they only need changing 
 
 | Real (on the site) | Stand-in (replace later) | Absent (never on the site) |
 |---|---|---|
-| Name, services, areas, the four strengths, the three ways to book | Photos: library stand-ins in marked slots until real ones go in `public/photos/` | Customer counts, years in business, star ratings, reviews or testimonials, client logos, prices, certifications not listed above |
+| Name, services, areas, the four strengths, the three ways to book | Photos: library stand-ins in marked slots until real ones go in `src/assets/photos/` | Customer counts, years in business, star ratings, reviews or testimonials, client logos, prices, certifications not listed above |
 
 **Photos wanted, in order of value:**
 

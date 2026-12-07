@@ -25,9 +25,11 @@ Every service has one photo slot, named by its id in `src/config/site.ts`. It sh
 | `restaurant` | Restaurant & commercial kitchen | A hood or steel counter being degreased |
 
 **How to swap a photo in:**
-1. Save the file in `public/photos/`, e.g. `public/photos/kitchen.jpg`.
-2. In `src/config/media.ts`, set that slot's `src` to `/photos/kitchen.jpg`, and update `width`, `height` and `alt`.
+1. Save the photo over the stand-in in `src/assets/photos/`, keeping the slot's file name, e.g. `src/assets/photos/kitchen.jpg`. Landscape, at least 1920px wide. JPG straight from the phone is fine: the build resizes it and converts it to WebP.
+2. In `src/config/media.ts`, update that slot's `alt` (and `position` if the subject sits off-centre).
 3. Delete its `credit` line. The footer credit disappears by itself.
+
+The stand-ins are kept in the repo, so the live site never loads photos from Wikimedia or Pexels.
 
 ## Video slots
 
@@ -42,7 +44,7 @@ Until its video is set, the home page leaves out its "See a deep clean" section.
 **How to add a video:**
 1. Save it in `public/videos/`, e.g. `public/videos/deep-clean.mp4`.
 2. In `src/config/media.ts`, set that slot's `src` to `/videos/deep-clean.mp4`.
-3. Replace its `poster` with a frame from the video (saved in `public/photos/`) and delete the poster's `credit`.
+3. Replace its `poster` with a frame from the video (saved in `src/assets/photos/` and imported in `media.ts`) and delete the poster's `credit`.
 
 The video shows with controls, never autoplays, and only loads when someone presses play.
 

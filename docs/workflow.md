@@ -73,5 +73,5 @@ When CI is green and the preview looks right, merge the pull request. Vercel dep
 ## Before launch: replace the placeholders
 
 - **Real phone, WhatsApp number, email and hours:** `src/config/site.ts`, every value marked `TODO`.
-- **Real photos:** add them to `public/photos/`, then point each slot at its file (see `docs/photos.md`).
+- **Real photos:** save them over the stand-ins in `src/assets/photos/`, then point each slot at its file (see `docs/photos.md`).
 - **Site address:** `site` in `astro.config.mjs` is `https://sg-cleaning.vercel.app`. Change it when a custom domain is added.
