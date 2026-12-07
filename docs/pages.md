@@ -2,7 +2,11 @@
 
 Three pages. Every fact comes from [brief.md](brief.md). The copy below is a draft for you to change: edit the wording freely, but don't add facts that aren't in the brief.
 
-**Nav (every page):** logo and name (home) · Services · **Book a clean** (button, goes to the booking form on the contact page; no separate Contact link, since both went to the same page)
+**Nav (every page):**
+- Logo and name (home link).
+- Services, Pest control (`/services#pest`) and For businesses (`/services#business`). The group links open the services page filtered to that group.
+- The phone number on wide screens, and **Book a clean** (button, goes to the booking form on the contact page; no separate Contact link, since both went to the same page).
+- On phones and tablets the links and the phone number sit behind a menu button; Escape closes it.
 
 **Quick contact (every page):** round WhatsApp and Call buttons in the bottom-right corner. They hide while the home hero, the quote builder's Send button or the booking form's send button is on screen.
 

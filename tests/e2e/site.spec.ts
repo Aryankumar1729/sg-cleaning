@@ -96,6 +96,38 @@ test('the nav reaches every page', async ({ page, isMobile }) => {
   await expect(page).toHaveURL(/\/$/);
 });
 
+test('the top bar links the service groups and the phone, and folds into a menu on phones', async ({ page, isMobile }) => {
+  await page.goto('/');
+  const nav = page.getByRole('navigation', { name: 'Main' });
+  const menu = nav.getByRole('button', { name: 'Menu' });
+  if (isMobile) {
+    await expect(nav.getByRole('link', { name: 'Pest control' })).toBeHidden();
+    await expect(menu).toHaveAttribute('aria-expanded', 'false');
+    await menu.click();
+    await expect(menu).toHaveAttribute('aria-expanded', 'true');
+    await expect(nav.getByRole('link', { name: '+91 95602 57792' })).toHaveAttribute('href', 'tel:+919560257792');
+    await page.keyboard.press('Escape');
+    await expect(menu).toHaveAttribute('aria-expanded', 'false');
+    await expect(menu).toBeFocused();
+    await menu.click();
+  } else {
+    await expect(menu).toBeHidden();
+    await expect(nav.getByRole('link', { name: /Call \+91 95602 57792/ })).toHaveAttribute('href', 'tel:+919560257792');
+  }
+  await nav.getByRole('link', { name: 'Pest control' }).click();
+  await expect(page).toHaveURL(/\/services#pest$/);
+  await expect(page.locator('section.group#pest')).toBeVisible();
+  await expect(page.locator('section.group#rooms')).toBeHidden();
+});
+
+test('the top bar gains its shadow once the page scrolls', async ({ page }) => {
+  await page.goto('/services');
+  const bar = page.locator('[data-topbar]');
+  await expect(bar).not.toHaveAttribute('data-scrolled');
+  await page.evaluate(() => window.scrollTo(0, 600));
+  await expect(bar).toHaveAttribute('data-scrolled', '');
+});
+
 test.describe('floating call and WhatsApp buttons', () => {
   const quick = (page: Page) => page.getByRole('group', { name: 'Quick contact' });
 

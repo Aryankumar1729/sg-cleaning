@@ -36,16 +36,26 @@ const { title, description, current, noindex = false } = Astro.props;
   <body>
     <a class="skip" href="#main">Skip to content</a>
 
-    <header class="topbar">
+    <header class="topbar" data-topbar>
       <nav class="container topbar__inner" aria-label="Main">
         <a class="brand" href="/">
           <img class="brand__logo" src="/brand/logo.png" width="597" height="490" alt="" />
           <span class="brand__text"><span class="brand__name">{site.shortName}</span> <span class="brand__tag">Cleaning Service</span></span>
         </a>
-        <ul class="topbar__links">
+        <ul class="topbar__links" id="topbar-menu">
           <li><a href="/services" aria-current={current === 'services' ? 'page' : undefined}>Services</a></li>
+          <li><a href="/services#pest">Pest control</a></li>
+          <li><a href="/services#business">For businesses</a></li>
+          <li class="topbar__phone-item"><a class="topbar__phone" href={telHref}><Icon name="phone" size={16} /> {site.phoneDisplay}</a></li>
         </ul>
-        <a class="btn btn--yellow btn--sm" href="/contact#book" aria-current={current === 'contact' ? 'page' : undefined}>Book a clean</a>
+        <div class="topbar__end">
+          <a class="topbar__call" href={telHref} aria-label={`Call ${site.phoneDisplay}`}><Icon name="phone" size={16} /> <span>{site.phoneDisplay}</span></a>
+          <a class="btn btn--yellow topbar__book" href="/contact#book" aria-current={current === 'contact' ? 'page' : undefined}>Book a clean</a>
+          <button class="topbar__toggle" type="button" aria-expanded="false" aria-controls="topbar-menu" data-menu-toggle>
+            <span class="visually-hidden">Menu</span>
+            <span class="topbar__bars" aria-hidden="true"></span>
+          </button>
+        </div>
       </nav>
     </header>
 
@@ -101,6 +111,17 @@ const { title, description, current, noindex = false } = Astro.props;
     </footer>
 
     <script is:inline>
+      // Top bar: a hairline and shadow once the page scrolls, and the phone menu.
+      (() => {
+        const bar = document.querySelector('[data-topbar]');
+        const toggle = document.querySelector('[data-menu-toggle]');
+        const onScroll = () => bar.toggleAttribute('data-scrolled', window.scrollY > 8);
+        onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+        const set = (open) => { toggle.setAttribute('aria-expanded', String(open)); bar.toggleAttribute('data-open', open); };
+        toggle.addEventListener('click', () => set(toggle.getAttribute('aria-expanded') !== 'true'));
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && bar.hasAttribute('data-open')) { set(false); toggle.focus(); } });
+        bar.querySelectorAll('#topbar-menu a').forEach((a) => a.addEventListener('click', () => set(false)));
+      })();
       window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
       document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });
     </script>

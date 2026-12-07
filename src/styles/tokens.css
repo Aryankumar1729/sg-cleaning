@@ -17,6 +17,6 @@
   --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif; --font-body: "Archivo", ui-sans-serif, system-ui, sans-serif; --font-outlier: var(--font-display);
   --radius-card: 16px; --radius-control: 10px; --radius-sheet: 14px; --radius-pill: 999px; --rule-hair: 1px;
   --shadow-card: 0 1px 2px oklch(27% 0.04 222 / 0.05), 0 16px 40px -16px oklch(27% 0.04 222 / 0.22);
-  --shadow-sheet: 0 24px 48px -24px oklch(15% 0.08 262 / 0.55);
+  --shadow-bar: 0 12px 32px -20px oklch(12% 0.06 262 / 0.8); --shadow-sheet: 0 24px 48px -24px oklch(15% 0.08 262 / 0.55);
   --tracking-display: -0.025em; --stretch-display: 112%; --stretch-head: 106%;
 }

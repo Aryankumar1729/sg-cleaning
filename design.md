@@ -28,7 +28,8 @@ The spacing and type scales, easings and durations live in `tokens.css`. Page ru
 ## Type
 - One family, Archivo, with contrast from width and weight. Headings: 600, widened (h1 112%, section heads and names 106%), tight tracking, sentence case, no final period.
 - Body and labels: Archivo 400 at normal width, 500 for nav, buttons and labels. Sentence case, untracked.
-- Brand in the header: the logo (`public/brand/logo.png`, white and yellow, only ever on navy), then "S.G Shine & Shield" in Archivo 600, widened, with "Cleaning Service" in yellow under it.
+- Top bar: navy, 76px, flush with the hero, a hairline under it and a soft shadow once the page scrolls. Logo and name (split by a hairline) on the left; Services, Pest control and For businesses in the middle (the current page underlined in yellow); the phone number (from 1200px up) and a yellow "Book a clean" on the right. Under 896px the links and the phone number fold into a menu button; under 480px the name hides visually and the logo carries it.
+- Brand in the header: the logo (`public/brand/logo.png`, white and yellow, only ever on navy), then "S.G Shine & Shield" in Archivo 600, widened, with "Cleaning Service" in soft white under it.
 
 ## Controls
 - Primary: navy fill, white text, 48px, 10px radius. On navy grounds the action is yellow with navy text.
