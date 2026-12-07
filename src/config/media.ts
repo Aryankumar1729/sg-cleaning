@@ -1,10 +1,12 @@
 // Stand-in photographs and video slots. Every stand-in is a free-licence photo from Wikimedia Commons,
-// credited in the footer. Swap them for S.G Shine and Shield's own photos and videos (see docs/photos.md).
+// credited in the footer. Swap them for S.G Shine & Shield's own photos and videos (see docs/photos.md).
 
 export interface Credit {
   author: string;
   href: string;
   license: string;
+  /** Where the photo comes from, when it isn't Wikimedia Commons. */
+  source?: 'Pexels';
 }
 
 export interface Picture {
@@ -15,20 +17,24 @@ export interface Picture {
   alt: string;
   /** CSS object-position, to keep the subject in frame when cropped. */
   position?: string;
-  /** Present while this is a stand-in; remove it when the photo is S.G Shine and Shield's own. */
+  /** Present while this is a stand-in; remove it when the photo is S.G Shine & Shield's own. */
   credit?: Credit;
 }
 
 const commons = (file: string) => `https://upload.wikimedia.org/wikipedia/commons/thumb/${file}`;
 
-/** A srcset for Wikimedia thumbnails (960, 1280 and 1920 wide); a single entry for any other file. */
+/** A srcset (960, 1280 and 1920 wide) for Wikimedia thumbnails and Pexels photos; a single entry for any other file. */
 export function srcsetFor(p: Picture): string | undefined {
+  if (p.src.startsWith('https://images.pexels.com/') && p.src.includes('w=1280')) {
+    return [960, 1280, 1920].map((w) => `${p.src.replace('w=1280', `w=${w}`)} ${w}w`).join(', ');
+  }
   if (!p.src.includes('/1280px-')) return undefined;
   return [960, 1280, 1920].map((w) => `${p.src.replace('/1280px-', `/${w}px-`)} ${w}w`).join(', ');
 }
 
-/** One stand-in photo per service, keyed by the service id in src/config/site.ts. */
+/** The home hero's background, plus one stand-in photo per service, keyed by the service id in src/config/site.ts. */
 export type PhotoSlot =
+  | 'hero'
   | 'home'
   | 'move'
   | 'kitchen'
@@ -43,6 +49,15 @@ export type PhotoSlot =
   | 'restaurant';
 
 export const photos: Record<PhotoSlot, Picture> = {
+  'hero': {
+    // Pexels License: free to use, credit not required but given
+    src: 'https://images.pexels.com/photos/6197108/pexels-photo-6197108.jpeg?auto=compress&cs=tinysrgb&w=1280',
+    width: 6123,
+    height: 4082,
+    alt: '',
+    position: '80% 35%',
+    credit: { author: 'Tima Miroshnichenko', href: 'https://www.pexels.com/photo/group-of-people-cleaning-a-dining-room-6197108/', license: 'Pexels License', source: 'Pexels' },
+  },
   'home': {
     src: commons('9/9d/Person_cleaning_living_room_floor_with_vacuum_cleaner_in_modern_home.jpg/1280px-Person_cleaning_living_room_floor_with_vacuum_cleaner_in_modern_home.jpg'),
     width: 6048,

@@ -1,10 +1,10 @@
-# S.G Shine and Shield: site brief
+# S.G Shine & Shield: site brief
 
 The source of truth for every fact on the site. If something isn't written here, the site doesn't say it. Edit this file first, then the pages.
 
 ## The business
 
-- **Name:** S.G Shine and Shield Cleaning Service (short: S.G Shine & Shield, as on the logo)
+- **Name:** S.G Shine & Shield (short: S.G Shine & Shield, as on the logo)
 - **What it does:** deep cleaning for homes and businesses.
 - **Where:** Delhi NCR, specifically:
   - Noida
@@ -35,7 +35,7 @@ Twelve services in five groups (full checklists in `src/config/site.ts`):
 
 No prices on the site. Every quote happens after contact.
 
-## Why S.G Shine and Shield (all confirmed true)
+## Why S.G Shine & Shield (all confirmed true)
 
 - **Trained, verified staff.**
 - **Own equipment and products**: the team brings everything.
@@ -87,5 +87,5 @@ All of these live in one file, `src/config/site.ts`, so they only need changing 
 - No logos of clients, partners or "as seen in".
 - No "eco-friendly", "certified" or "insured" until confirmed.
 - No areas beyond the three listed.
-- No "sanitise", "disinfect", "germ-free" or "mould" claims: S.G Shine and Shield doesn't offer them.
+- No "sanitise", "disinfect", "germ-free" or "mould" claims: S.G Shine & Shield doesn't offer them.
 - No promises about drinking-water safety or water tests for tank cleaning.

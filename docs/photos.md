@@ -1,6 +1,6 @@
 # Photos and videos
 
-Until real ones are added, the site shows free-licence stand-in photos from Wikimedia Commons, credited in the footer. Photos and videos of S.G Shine and Shield's own work are the single biggest improvement the site can get.
+Until real ones are added, the site shows free-licence stand-in photos from Wikimedia Commons (and, for the home hero, Pexels), credited in the footer. Photos and videos of S.G Shine & Shield's own work are the single biggest improvement the site can get.
 
 Every stand-in and video slot is set in one file: `src/config/media.ts`.
 
@@ -10,6 +10,7 @@ Every service has one photo slot, named by its id in `src/config/site.ts`. It sh
 
 | Slot | Service | What to photograph (landscape, at least 1600px wide) |
 |---|---|---|
+| `hero` | Home page hero (behind the headline, under a navy mask) | The team at work in a bright, finished room, with calm space on the left for the text (landscape, at least 2400px wide) |
 | `home` | Home deep clean | A crew member machine-scrubbing or vacuuming a living room |
 | `move` | Move-in & move-out | Inside an empty cupboard or kitchen being wiped down |
 | `kitchen` | Kitchen deep clean | A hob, chimney and counter right after a clean |

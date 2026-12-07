@@ -1,4 +1,4 @@
-# Design: S.G Shine and Shield
+# Design: S.G Shine & Shield
 
 The locked system. Every Hallmark run reads this first and pages share it. Change it on purpose; the file is the rule.
 
@@ -7,7 +7,7 @@ The locked system. Every Hallmark run reads this first and pages share it. Chang
 - Idea: tick what needs cleaning, and the WhatsApp message writes itself
 - Signature: the tick. A ticked chip adds a service to the live message; checklist items use the same tick
 - Axes: light / geometric-sans / chromatic-navy · posture: restrained
-- Brand: S.G Shine and Shield Cleaning Service. Colours come from the owner's logo: navy, royal blue and yellow
+- Brand: S.G Shine & Shield. Colours come from the owner's logo: navy, royal blue and yellow
 
 ## Tokens
 `src/styles/tokens.css` is the source of truth. The roles:
@@ -43,7 +43,7 @@ The spacing and type scales, easings and durations live in `tokens.css`. Page ru
 - Royal blue marks links and ticks; yellow is the one action on navy; navy fills the primary action on white.
 
 ## Hero and quick contact
-- Home hero: flat navy (the owner's call after the second audit, replacing the earlier gradient), so the white service sheet is the one bright thing. White text, a yellow "Get a quote" and a ghost "Call". On the right, the service sheet: a white card listing what a home deep clean covers (the first six checklist items), the one bright thing on the page. The logo lives in the header and footer. The quote builder sits in its own section below.
+- Home hero: a full-bleed photo under the logo's navy as a mask (about 92% behind the text, thinning to almost clear on the right), white text, a yellow "Get a quote", a ghost "Call" and three ticked promises. A white booking bar (name, phone, service, area, send) overlaps the hero's bottom edge. The quote builder sits in its own section below.
 - The round badge (`public/brand/badge.jpg`) appears once, in "Who we are", and as the browser icon.
 - Footer: navy, four columns: the logo, full name and one paragraph; Quick links; Our services (six, each to its row on /services); Contact us (areas, email, phone, hours with yellow icons, then a yellow "Call now" and a ghost "WhatsApp"). A hairline, then the copyright and the stand-in photo credits. No social icons until there are real accounts.
 - Quick contact: round WhatsApp (navy) and Call (white) buttons, 56px, fixed bottom right with a soft neutral shadow. They step aside while the hero, a form's send button or the footer's Call now and WhatsApp buttons are on screen.

@@ -1,0 +1,94 @@
+---
+// The short booking form right under the home hero: four answers and one button,
+// sent as the same WhatsApp booking message the contact page's form sends.
+import Icon from './Icon.astro';
+import { site, services, whatsappHref } from '../config/site';
+---
+<form
+  class="bookbar"
+  id="quick-form"
+  action={whatsappHref}
+  method="get"
+  target="_blank"
+  novalidate
+  data-whatsapp={site.whatsapp}
+  aria-labelledby="quick-title"
+>
+  <div class="bookbar__head">
+    <h2 id="quick-title" class="bookbar__title">Book a clean</h2>
+    <p class="bookbar__note">We reply with a time and a quote.</p>
+  </div>
+  <div class="field">
+    <label for="qf-name">Name</label>
+    <input id="qf-name" name="name" type="text" autocomplete="name" required aria-describedby="qf-name-help" />
+    <p class="field__help" id="qf-name-help" aria-live="polite"></p>
+  </div>
+  <div class="field">
+    <label for="qf-phone">Phone</label>
+    <input id="qf-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="qf-phone-help" />
+    <p class="field__help" id="qf-phone-help" aria-live="polite"></p>
+  </div>
+  <div class="field">
+    <label for="qf-service">Service</label>
+    <select id="qf-service" name="service" required aria-describedby="qf-service-help">
+      <option value="">Choose a service</option>
+      <optgroup label="Homes">
+        {services.filter((s) => s.audience === 'homes').map((s) => <option value={s.name}>{s.name}</option>)}
+      </optgroup>
+      <optgroup label="Businesses">
+        {services.filter((s) => s.audience === 'businesses').map((s) => <option value={s.name}>{s.name}</option>)}
+      </optgroup>
+    </select>
+    <p class="field__help" id="qf-service-help" aria-live="polite"></p>
+  </div>
+  <div class="field">
+    <label for="qf-area">Area</label>
+    <select id="qf-area" name="area" required aria-describedby="qf-area-help">
+      <option value="">Choose your area</option>
+      {site.areas.map((a) => <option value={a}>{a}</option>)}
+    </select>
+    <p class="field__help" id="qf-area-help" aria-live="polite"></p>
+  </div>
+  <button class="btn btn--primary bookbar__send" type="submit"><Icon name="chat" size={18} /> Send on WhatsApp</button>
+</form>
+
+<script>
+  import { buildWhatsAppMessage, buildWhatsAppUrl, validateBooking, type Booking, type BookingField } from '../lib/whatsapp';
+
+  const form = document.getElementById('quick-form') as HTMLFormElement | null;
+  if (form) {
+    const number = form.dataset.whatsapp ?? '';
+    const control = (name: string) => form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement | null;
+    // the order the fields appear in, so the first missing one gets focus
+    const order: BookingField[] = ['name', 'phone', 'service', 'area'];
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const booking: Booking = {
+        name: control('name')?.value ?? '',
+        phone: control('phone')?.value ?? '',
+        service: control('service')?.value ?? '',
+        area: control('area')?.value ?? '',
+      };
+      const errors = validateBooking(booking);
+      let first: HTMLElement | null = null;
+      for (const field of order) {
+        const el = control(field);
+        const help = document.getElementById(`qf-${field}-help`);
+        const message = errors[field];
+        if (!el) continue;
+        if (message) el.setAttribute('aria-invalid', 'true');
+        else el.removeAttribute('aria-invalid');
+        if (help) help.textContent = message ?? '';
+        if (message && !first) first = el;
+      }
+      if (first) {
+        first.focus();
+        return;
+      }
+      const url = buildWhatsAppUrl(number, buildWhatsAppMessage(booking));
+      form.dataset.lastUrl = url;
+      window.open(url, '_blank', 'noopener');
+    });
+  }
+</script>
