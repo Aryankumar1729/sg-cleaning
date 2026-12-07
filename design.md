@@ -45,7 +45,8 @@ The spacing and type scales, easings and durations live in `tokens.css`. Page ru
 ## Hero and quick contact
 - Home hero: one blue gradient, deep navy behind the text opening to royal blue, with a faint sky glow. White text, a yellow "Get a quote" and a ghost "Call". On the right, the service sheet: a white card listing what a home deep clean covers (the first six checklist items), the one bright thing on the page. The logo lives in the header and footer. The quote builder sits in its own section below.
 - The round badge (`public/brand/badge.jpg`) appears once, in "Who we are", and as the browser icon.
-- Quick contact: round WhatsApp (navy) and Call (white) buttons, 56px, fixed bottom right with a soft neutral shadow. They step aside while the hero or the booking form's send button is on screen.
+- Footer: navy, four columns: the logo, full name and one paragraph; Quick links; Our services (six, each to its row on /services); Contact us (areas, email, phone, hours with yellow icons, then a yellow "Call now" and a ghost "WhatsApp"). A hairline, then the copyright and the stand-in photo credits. No social icons until there are real accounts.
+- Quick contact: round WhatsApp (navy) and Call (white) buttons, 56px, fixed bottom right with a soft neutral shadow. They step aside while the hero, a form's send button or the footer's Call now and WhatsApp buttons are on screen.
 
 ## Content rules
 - Short pages: a checklist stays closed behind "What’s included" until asked for.

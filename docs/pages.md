@@ -8,7 +8,9 @@ Four pages. Every fact comes from [brief.md](brief.md). The copy below is a draf
 - The phone number on wide screens, and **Book a clean** (button, goes to the booking form on the contact page; no separate Contact link, since both went to the same page).
 - On phones and tablets the links and the phone number sit behind a menu button; Escape closes it.
 
-**Quick contact (every page):** round WhatsApp and Call buttons in the bottom-right corner. They hide while the home hero, the quote builder's Send button or the booking form's send button is on screen.
+**Footer (every page):** logo, full name and a short line about the business · Quick links (Home, Services, For businesses, Book a clean) · Our services (Home deep clean, Kitchen deep clean, Bathroom deep clean, Sofa & upholstery, Pest control, Office & commercial) · Contact us (areas, email, phone, hours, **Call now** and **WhatsApp**) · copyright and photo credits. Social media icons go here once the business has accounts to link.
+
+**Quick contact (every page):** round WhatsApp and Call buttons in the bottom-right corner. They hide while the home hero, the quote builder's Send button, a form's send button or the footer's Call now and WhatsApp buttons are on screen.
 
 **Footer (every page):** S.G Shine and Shield · the three areas · phone · WhatsApp · email · hours
 

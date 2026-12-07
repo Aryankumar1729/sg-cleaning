@@ -2,7 +2,7 @@
 import '../styles/site.css';
 import Icon from '../components/Icon.astro';
 import QuickContact from '../components/QuickContact.astro';
-import { site, telHref, whatsappHref } from '../config/site';
+import { site, services, telHref, whatsappHref } from '../config/site';
 import { standInCredits } from '../config/media';
 
 interface Props {
@@ -14,6 +14,10 @@ interface Props {
 }
 
 const { title, description, current, noindex = false } = Astro.props;
+// The footer's service list: the six most asked-for, each linking to its row on /services.
+const footServices = ['home', 'kitchen', 'bathroom', 'sofa', 'pest', 'office']
+  .map((id) => services.find((sv) => sv.id === id))
+  .filter((sv) => sv !== undefined);
 ---
 <!doctype html>
 <html lang="en">
@@ -72,41 +76,48 @@ const { title, description, current, noindex = false } = Astro.props;
               <img src="/brand/logo.png" width="597" height="490" alt={`${site.shortName} logo, home`} loading="lazy" />
             </a>
             <p class="foot__name">{site.name}</p>
-            <p>Deep cleaning and pest control for homes and businesses in {site.areas.slice(0, -1).join(', ')} and {site.areas.at(-1)}.</p>
+            <p>Deep cleaning and pest control for homes and businesses in {site.areas.slice(0, -1).join(', ')} and {site.areas.at(-1)}. Tell us what needs cleaning and we reply with a time and a quote.</p>
           </div>
-          <div class="foot__col">
-            <h2 class="foot__head">Book</h2>
-            <ul>
-              <li><a href="/contact#book">Booking form</a></li>
-              <li><a href={whatsappHref}>WhatsApp</a></li>
-              <li><a href={telHref}>Call {site.phoneDisplay}</a></li>
-            </ul>
-          </div>
-          <div class="foot__col">
-            <h2 class="foot__head">Pages</h2>
+          <nav class="foot__col" aria-labelledby="foot-links">
+            <h2 class="foot__head" id="foot-links">Quick links</h2>
             <ul>
               <li><a href="/">Home</a></li>
               <li><a href="/services">Services</a></li>
               <li><a href="/business">For businesses</a></li>
+              <li><a href="/contact#book">Book a clean</a></li>
             </ul>
-          </div>
-          <div class="foot__col">
-            <h2 class="foot__head">Hours and email</h2>
+          </nav>
+          <nav class="foot__col" aria-labelledby="foot-services">
+            <h2 class="foot__head" id="foot-services">Our services</h2>
             <ul>
-              <li>{site.hours ?? 'Hours: ask on WhatsApp'}</li>
-              <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+              {footServices.map((sv) => <li><a href={`/services#${sv.id}`}>{sv.name}</a></li>)}
             </ul>
+          </nav>
+          <div class="foot__col foot__contact">
+            <h2 class="foot__head">Contact us</h2>
+            <ul class="foot__facts">
+              <li><Icon name="pin" size={18} /> <span>{site.areas.join(', ')}</span></li>
+              <li><Icon name="mail" size={18} /> <a href={`mailto:${site.email}`}>{site.email}</a></li>
+              <li><Icon name="phone" size={18} /> <a href={telHref}>{site.phoneDisplay}</a></li>
+              <li><Icon name="clock" size={18} /> <span>{site.hours ?? 'Hours: ask on WhatsApp'}</span></li>
+            </ul>
+            <div class="foot__actions">
+              <a class="btn btn--yellow" href={telHref}><Icon name="phone" size={18} /> Call now</a>
+              <a class="btn btn--ghost" href={whatsappHref}><Icon name="chat" size={18} /> WhatsApp</a>
+            </div>
           </div>
         </div>
-        <p class="credits" data-credits>
-          Photographs (stand-ins):{' '}
-          {standInCredits.map((c, n) => (
-            <>
-              <a href={c.href}>{c.author}</a> ({c.license}, Wikimedia Commons){n < standInCredits.length - 1 ? ', ' : '.'}{' '}
-            </>
-          ))}
-          © {new Date().getFullYear()} {site.name}.
-        </p>
+        <div class="foot__base">
+          <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
+          <p class="credits" data-credits>
+            Photographs (stand-ins):{' '}
+            {standInCredits.map((c, n) => (
+              <>
+                <a href={c.href}>{c.author}</a> ({c.license}, Wikimedia Commons){n < standInCredits.length - 1 ? ', ' : '.'}{' '}
+              </>
+            ))}
+          </p>
+        </div>
       </div>
     </footer>
 
