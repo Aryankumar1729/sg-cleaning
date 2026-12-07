@@ -5,6 +5,8 @@ export interface Credit {
   author: string;
   href: string;
   license: string;
+  /** Where the photo comes from, when it isn't Wikimedia Commons. */
+  source?: 'Pexels';
 }
 
 export interface Picture {
@@ -21,8 +23,11 @@ export interface Picture {
 
 const commons = (file: string) => `https://upload.wikimedia.org/wikipedia/commons/thumb/${file}`;
 
-/** A srcset for Wikimedia thumbnails (960, 1280 and 1920 wide); a single entry for any other file. */
+/** A srcset (960, 1280 and 1920 wide) for Wikimedia thumbnails and Pexels photos; a single entry for any other file. */
 export function srcsetFor(p: Picture): string | undefined {
+  if (p.src.startsWith('https://images.pexels.com/') && p.src.includes('w=1280')) {
+    return [960, 1280, 1920].map((w) => `${p.src.replace('w=1280', `w=${w}`)} ${w}w`).join(', ');
+  }
   if (!p.src.includes('/1280px-')) return undefined;
   return [960, 1280, 1920].map((w) => `${p.src.replace('/1280px-', `/${w}px-`)} ${w}w`).join(', ');
 }
@@ -45,12 +50,13 @@ export type PhotoSlot =
 
 export const photos: Record<PhotoSlot, Picture> = {
   'hero': {
-    src: commons('7/76/Middle-aged_woman_cleaning_a_living_room.jpg/1280px-Middle-aged_woman_cleaning_a_living_room.jpg'),
-    width: 5849,
-    height: 3899,
+    // Pexels License: free to use, credit not required but given
+    src: 'https://images.pexels.com/photos/6197108/pexels-photo-6197108.jpeg?auto=compress&cs=tinysrgb&w=1280',
+    width: 6123,
+    height: 4082,
     alt: '',
-    position: '72% 45%',
-    credit: { author: 'Shixart1985', href: 'https://commons.wikimedia.org/wiki/File:Middle-aged_woman_cleaning_a_living_room.jpg', license: 'CC BY 2.0' },
+    position: '80% 35%',
+    credit: { author: 'Tima Miroshnichenko', href: 'https://www.pexels.com/photo/group-of-people-cleaning-a-dining-room-6197108/', license: 'Pexels License', source: 'Pexels' },
   },
   'home': {
     src: commons('9/9d/Person_cleaning_living_room_floor_with_vacuum_cleaner_in_modern_home.jpg/1280px-Person_cleaning_living_room_floor_with_vacuum_cleaner_in_modern_home.jpg'),

@@ -108,10 +108,10 @@ const footServices = ['home', 'kitchen', 'bathroom', 'sofa', 'pest', 'office']
           <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
           {standInCredits.length > 0 && (
             <details class="credits" data-credits>
-              <summary>Photos: free-licence stand-ins from Wikimedia Commons</summary>
+              <summary>Photos: free-licence stand-ins from Wikimedia Commons and Pexels</summary>
               <ul class="credits__list">
                 {standInCredits.map((c) => (
-                  <li><a href={c.href}>{c.author}</a>, {c.license}</li>
+                  <li><a href={c.href}>{c.author}</a>, {c.license}{c.source ? ` (${c.source})` : ''}</li>
                 ))}
               </ul>
             </details>

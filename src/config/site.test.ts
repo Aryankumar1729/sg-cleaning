@@ -53,9 +53,9 @@ describe('site config', () => {
     for (const p of shown) if (p.credit) expect(standInCredits.map((c) => c.href)).toContain(p.credit.href);
     expect(new Set(standInCredits.map((c) => c.href)).size).toBe(standInCredits.length);
     for (const c of standInCredits) {
-      expect(c.href).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+      expect(c.href).toMatch(/^https:\/\/(commons\.wikimedia\.org\/wiki\/File:|www\.pexels\.com\/photo\/)/);
       expect(c.author.trim()).not.toBe('');
-      expect(c.license).toMatch(/^(CC|Public domain)/);
+      expect(c.license).toMatch(/^(CC|Public domain|Pexels License)/);
     }
   });
 

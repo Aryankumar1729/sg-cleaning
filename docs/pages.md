@@ -19,7 +19,7 @@ Four pages. Every fact comes from [brief.md](brief.md). The copy below is a draf
 ## 1. Home (`/`)
 
 ### Hero: a photo under a navy mask
-- **Background:** a full-width photo (stand-in: a cleaner at work in a bright living room, mirrored so she stands right of the text), under the logo's navy: nearly solid behind the text, thinning toward the right so the room shows through.
+- **Background:** a full-width photo (stand-in from Pexels: a uniformed team cleaning a modern dining room and its glass), under the logo's navy: nearly solid behind the text, thinning toward the right so the room shows through.
 - **Headline:** Deep cleaning and pest control, booked on WhatsApp
 - **Line under it:** Homes and businesses across Noida, Greater Noida and Indirapuram.
 - **Actions:** **Get a quote** (jumps to the quote builder) · Call +91 95602 57792

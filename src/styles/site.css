@@ -339,8 +339,6 @@ html:not(.js) .builder__pick, html:not(.js) .builder__area { display: none; }
   padding-block: var(--space-3xl) calc(var(--space-3xl) + var(--space-2xl)); }
 .hero-photo__img { position: absolute; inset: 0; z-index: -2; margin: 0; }
 .hero-photo__img img { width: 100%; height: 100%; object-fit: cover; }
-/* mirrored, so the person in the stand-in stands to the right of the headline, not behind it */
-.hero-photo__img--mirror img { transform: scaleX(-1); }
 .hero-photo::before { content: ""; position: absolute; inset: 0; z-index: -1;
   background:
     linear-gradient(90deg,
