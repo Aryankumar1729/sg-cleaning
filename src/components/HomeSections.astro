@@ -48,6 +48,28 @@ const faqs: { q: string; a: string; link?: { href: string; label: string } }[] =
   { q: 'Do you clean offices and restaurants?', a: 'Yes: offices, shops, clinics, schools and restaurant kitchens. One-off deep cleans, or weekly and monthly visits on contract.', link: { href: '/business', label: 'Cleaning for businesses' } },
 ];
 
+// The business itself, for Google: only facts the site already states. The email joins once it is real,
+// and opening hours wait until the owner confirms them.
+const home = Astro.site ? new URL('/', Astro.site).href : '/';
+const businessSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  '@id': `${home}#business`,
+  name: site.name,
+  description: site.description,
+  url: home,
+  telephone: site.phoneDial,
+  image: new URL('/og.png', home).href,
+  logo: new URL('/brand/logo.png', home).href,
+  ...(site.email.endsWith('@example.com') ? {} : { email: site.email }),
+  areaServed: site.areas.map((a) => ({ '@type': 'City', name: a })),
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Cleaning and pest control services',
+    itemListElement: services.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name } })),
+  },
+};
+
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -198,3 +220,5 @@ const faqSchema = {
     </div>
   </div>
 </section>
+
+<script type="application/ld+json" set:html={JSON.stringify(businessSchema)} />

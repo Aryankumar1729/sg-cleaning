@@ -1,5 +1,7 @@
 ---
 // A photo slot: a stand-in from src/config/media.ts now, S.G Shine & Shield's own photo later.
+// Photos kept in the repo are resized (640 to 1920 wide) and converted to WebP when the site builds.
+import { Image } from 'astro:assets';
 import { photos, srcsetFor, type PhotoSlot } from '../config/media';
 
 interface Props {
@@ -13,17 +15,32 @@ interface Props {
 
 const { slot, class: className = '', want, sizes = '(min-width: 60rem) 55vw, 100vw', eager = false } = Astro.props;
 const p = photos[slot];
+const style = p.position ? `object-position: ${p.position}` : undefined;
 ---
 <figure class:list={['photo', className]} data-slot={slot} data-alt={want}>
-  <img
-    src={p.src}
-    srcset={srcsetFor(p)}
-    sizes={sizes}
-    width={p.width}
-    height={p.height}
-    alt={p.alt}
-    style={p.position ? `object-position: ${p.position}` : undefined}
-    loading={eager ? 'eager' : 'lazy'}
-    fetchpriority={eager ? 'high' : undefined}
-  />
+  {typeof p.src === 'string' ? (
+    <img
+      src={p.src}
+      srcset={srcsetFor(p)}
+      sizes={sizes}
+      width={p.width}
+      height={p.height}
+      alt={p.alt}
+      style={style}
+      loading={eager ? 'eager' : 'lazy'}
+      fetchpriority={eager ? 'high' : undefined}
+    />
+  ) : (
+    <Image
+      src={p.src}
+      widths={[640, 960, 1280, 1920]}
+      sizes={sizes}
+      format="webp"
+      quality={78}
+      alt={p.alt}
+      style={style}
+      loading={eager ? 'eager' : 'lazy'}
+      fetchpriority={eager ? 'high' : undefined}
+    />
+  )}
 </figure>
