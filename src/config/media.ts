@@ -1,5 +1,5 @@
 // Stand-in photographs and video slots. Every stand-in is a free-licence photo from Wikimedia Commons,
-// credited in the footer. Swap them for S.G Shine and Shield's own photos and videos (see docs/photos.md).
+// credited in the footer. Swap them for S.G Shine & Shield's own photos and videos (see docs/photos.md).
 
 export interface Credit {
   author: string;
@@ -15,7 +15,7 @@ export interface Picture {
   alt: string;
   /** CSS object-position, to keep the subject in frame when cropped. */
   position?: string;
-  /** Present while this is a stand-in; remove it when the photo is S.G Shine and Shield's own. */
+  /** Present while this is a stand-in; remove it when the photo is S.G Shine & Shield's own. */
   credit?: Credit;
 }
 
@@ -27,8 +27,9 @@ export function srcsetFor(p: Picture): string | undefined {
   return [960, 1280, 1920].map((w) => `${p.src.replace('/1280px-', `/${w}px-`)} ${w}w`).join(', ');
 }
 
-/** One stand-in photo per service, keyed by the service id in src/config/site.ts. */
+/** The home hero's background, plus one stand-in photo per service, keyed by the service id in src/config/site.ts. */
 export type PhotoSlot =
+  | 'hero'
   | 'home'
   | 'move'
   | 'kitchen'
@@ -43,6 +44,14 @@ export type PhotoSlot =
   | 'restaurant';
 
 export const photos: Record<PhotoSlot, Picture> = {
+  'hero': {
+    src: commons('7/76/Middle-aged_woman_cleaning_a_living_room.jpg/1280px-Middle-aged_woman_cleaning_a_living_room.jpg'),
+    width: 5849,
+    height: 3899,
+    alt: '',
+    position: '72% 45%',
+    credit: { author: 'Shixart1985', href: 'https://commons.wikimedia.org/wiki/File:Middle-aged_woman_cleaning_a_living_room.jpg', license: 'CC BY 2.0' },
+  },
   'home': {
     src: commons('9/9d/Person_cleaning_living_room_floor_with_vacuum_cleaner_in_modern_home.jpg/1280px-Person_cleaning_living_room_floor_with_vacuum_cleaner_in_modern_home.jpg'),
     width: 6048,

@@ -1,9 +1,9 @@
 // Every business fact the site shows lives here, so it only changes in one place.
-// TODO: replace every value marked TODO with S.G Shine and Shield's real details before launch.
+// TODO: replace every value marked TODO with S.G Shine & Shield's real details before launch.
 
 export const site = {
   /** The full brand name, for titles, the footer and anywhere it is said once. */
-  name: 'S.G Shine and Shield Cleaning Service',
+  name: 'S.G Shine & Shield',
   /** The short name, as in the logo: greetings, labels and tight spaces. */
   shortName: 'S.G Shine & Shield',
   description:

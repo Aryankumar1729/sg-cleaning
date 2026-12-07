@@ -1,44 +1,44 @@
 ---
-// Home: a navy-to-blue hero with the headline and two actions, and beside them the service sheet:
-// what a home deep clean covers, the checklist the crew works through. Then the quote builder
+// Home: a full-bleed photo hero under a navy mask, the headline and two actions on the calm side,
+// then the short booking form lifted over the hero's bottom edge, then the quote builder
 // in its own section, then the shared sections with the round badge.
 import Base from '../layouts/Base.astro';
 import HomeSections from '../components/HomeSections.astro';
 import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
+import QuickForm from '../components/QuickForm.astro';
 import QuoteBuilder from '../components/QuoteBuilder.astro';
-import { site, services, telHref } from '../config/site';
+import { site, telHref } from '../config/site';
 
-const home = services.find((s) => s.id === 'home')!;
-const sheet = home.included.slice(0, 6);
-
+const promises = ['Same-day and next-day slots', 'We bring everything', 'Free re-clean'];
 ---
 <Base
   title={`${site.name} · Deep cleaning and pest control in Noida, Greater Noida and Indirapuram`}
   description={site.description}
   current="home"
 >
-  <section class="hero hero-navy" aria-labelledby="hero-title">
-    <div class="container hero-navy__grid">
-      <div class="hero-navy__text">
+  <section class="hero hero-photo" aria-labelledby="hero-title">
+    <Photo slot="hero" class="hero-photo__img hero-photo__img--mirror" eager sizes="100vw" want={`The ${site.shortName} team at work in a bright, finished room, landscape, at least 2400px wide, with calm space on the left`} />
+    <div class="container hero-photo__inner">
+      <div class="hero-photo__text">
         <h1 id="hero-title">Deep cleaning and pest control, booked on WhatsApp</h1>
         <p class="lead">Homes and businesses across {site.areas.slice(0, -1).join(', ')} and {site.areas.at(-1)}.</p>
         <div class="actions">
           <a class="btn btn--yellow" href="#quote"><Icon name="chat" size={18} /> Get a quote</a>
           <a class="btn btn--ghost" href={telHref}><Icon name="phone" size={18} /> Call {site.phoneDisplay}</a>
         </div>
-      </div>
-      <aside class="sheet" aria-labelledby="sheet-title">
-        <div class="sheet__head">
-          <h2 id="sheet-title" class="sheet__title">{home.name}</h2>
-          <p class="sheet__sub">What one visit covers</p>
-        </div>
-        <ul class="sheet__list">
-          {sheet.map((item) => <li><Icon name="check" size={18} /> {item}</li>)}
+        <ul class="hero-photo__promises" aria-label="What every booking gets">
+          {promises.map((p) => <li><Icon name="check" size={16} /> {p}</li>)}
         </ul>
-        <a class="sheet__more textlink" href="/services#home">The full checklist, and {services.length - 1} more services</a>
-      </aside>
+      </div>
     </div>
   </section>
+
+  <div class="bookbar-wrap">
+    <div class="container">
+      <QuickForm />
+    </div>
+  </div>
 
   <section class="section quote" id="quote" aria-labelledby="quote-title">
     <div class="container">

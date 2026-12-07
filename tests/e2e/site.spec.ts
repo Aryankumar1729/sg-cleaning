@@ -25,7 +25,7 @@ for (const { path, h1 } of PAGES) {
       const errors = watchConsole(page);
       const res = await page.goto(path);
       expect(res?.status()).toBe(200);
-      await expect(page).toHaveTitle(/S.G Shine and Shield/);
+      await expect(page).toHaveTitle(/S.G Shine & Shield/);
       await expect(page.locator('html')).toHaveAttribute('lang', 'en');
       await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /\S{10,}/);
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(h1);
@@ -57,21 +57,59 @@ for (const { path, h1 } of PAGES) {
   });
 }
 
-test('the hero shows the headline, both actions and the service sheet without scrolling', async ({ page, isMobile }) => {
+test('the hero shows the headline and both actions over its photo, with the booking form on the first screen', async ({ page, isMobile }) => {
   await page.setViewportSize(isMobile ? { width: 375, height: 812 } : { width: 1280, height: 800 });
   await page.goto('/');
   const hero = page.locator('.hero');
   await expect(hero.getByRole('heading', { level: 1 })).toBeInViewport();
+  await expect(hero.locator('[data-slot="hero"] img')).toBeVisible();
   if (!isMobile) {
     await expect(hero.getByRole('link', { name: 'Get a quote' })).toBeInViewport();
     await expect(hero.getByRole('link', { name: /^Call / })).toBeInViewport();
+    await expect(page.locator('#quick-form').getByRole('button', { name: 'Send on WhatsApp' })).toBeInViewport();
   }
-  const sheet = hero.getByRole('complementary', { name: 'Home deep clean' });
-  if (!isMobile) await expect(sheet).toBeInViewport();
-  await expect(sheet.getByRole('listitem')).toHaveCount(6);
-  await expect(sheet.getByRole('link')).toHaveAttribute('href', '/services#home');
-  // two actions and the sheet's one link, nothing else
-  await expect(hero.getByRole('link')).toHaveCount(3);
+  // two actions, nothing else
+  await expect(hero.getByRole('link')).toHaveCount(2);
+});
+
+test.describe('home booking form', () => {
+  test.beforeEach(async ({ page }) => {
+    // Capture the WhatsApp URL instead of opening it.
+    await page.addInitScript(() => {
+      (window as unknown as { __opened: string[] }).__opened = [];
+      window.open = ((url?: string | URL) => {
+        (window as unknown as { __opened: string[] }).__opened.push(String(url));
+        return null;
+      }) as typeof window.open;
+    });
+  });
+
+  test('an empty send focuses the first missing field and opens nothing', async ({ page }) => {
+    await page.goto('/');
+    const form = page.locator('#quick-form');
+    await form.getByRole('button', { name: 'Send on WhatsApp' }).click();
+    await expect(form.getByLabel('Name')).toBeFocused();
+    await expect(form.getByLabel('Name')).toHaveAttribute('aria-invalid', 'true');
+    expect(await page.evaluate(() => (window as unknown as { __opened: string[] }).__opened)).toEqual([]);
+  });
+
+  test('a complete booking opens WhatsApp with the message filled in', async ({ page }) => {
+    await page.goto('/');
+    const form = page.locator('#quick-form');
+    await form.getByLabel('Name').fill('Asha');
+    await form.getByLabel('Phone').fill('98765 43210');
+    await form.getByLabel('Service').selectOption('Kitchen deep clean');
+    await form.getByLabel('Area').selectOption('Noida');
+    await form.getByRole('button', { name: 'Send on WhatsApp' }).click();
+    const opened = await page.evaluate(() => (window as unknown as { __opened: string[] }).__opened);
+    expect(opened).toHaveLength(1);
+    const url = new URL(opened[0]);
+    const text = url.searchParams.get('text') ?? '';
+    expect(text).toContain('Hello S.G Shine & Shield');
+    expect(text).toContain('Name: Asha');
+    expect(text).toContain('Service: Kitchen deep clean');
+    expect(text).toContain('Area: Noida');
+  });
 });
 
 test('"Get a quote" leads to the quote builder', async ({ page }) => {
