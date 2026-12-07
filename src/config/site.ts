@@ -267,5 +267,22 @@ export const services: Service[] = [
   },
 ];
 
+/** A customer review, word for word, with the customer's permission. */
+export interface Review {
+  quote: string;
+  /** As the customer agreed to be named, e.g. "Asha V." */
+  name: string;
+  /** Where they are, e.g. "Sector 62, Noida" */
+  place: string;
+  /** Which service it was for, from the list above. */
+  service?: string;
+}
+
+/**
+ * Real reviews only. The home page's "What customers say" section stays hidden while this is empty.
+ * TODO: add reviews from WhatsApp or Google once customers agree to be quoted.
+ */
+export const reviews: Review[] = [];
+
 export const telHref = `tel:${site.phoneDial}`;
 export const whatsappHref = `https://wa.me/${site.whatsapp}`;

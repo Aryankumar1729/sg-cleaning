@@ -35,11 +35,20 @@ One slim row of four, text only, split by hairlines: trained, verified staff · 
 ### Eleven kinds of deep clean
 The groups as rows split by hairlines, each listing its services as links to their rows on `/services`, with the kitchen photo beside them. The Pest control card lists what it treats (cockroaches, ants, mosquitoes, bed bugs, rodents) instead of repeating its name. Link: See every checklist.
 
+### How a booking works
+Four numbered steps, each over a stand-in photo: tell us what needs cleaning · get a time and a quote · the team arrives with everything · missed a spot? we come back. Link: Book a clean.
+
 ### See a deep clean
 Shown only once the home video is set in `src/config/media.ts`; left out until then.
 
 ### Where we work
 The three areas (Noida, Greater Noida, Indirapuram) in one row split by hairlines and the hours ("ask on WhatsApp" until set).
+
+### What customers say
+Shown only once real reviews are added to `reviews` in `src/config/site.ts` (quote, name, area, optional service). Left out until then: no reviews are invented.
+
+### Questions, answered
+Seven questions as hairline rows that open in place (areas, how soon, pricing, what to provide, missed spots, what pest control covers, offices and restaurants), with FAQ schema for search engines. Answers use only facts already on the site.
 
 ### Closing band
 - **Line:** Missed a spot? We come back and re-clean it, free

@@ -351,3 +351,33 @@ test('the home page links every service and hides the video section until a vide
   await expect(page.locator('[data-video-slot="home-video"]')).toHaveCount(0);
   await expect(page.getByText('Video coming soon')).toHaveCount(0);
 });
+
+test.describe('home page sections', () => {
+  test('"How a booking works" shows four numbered steps in order', async ({ page }) => {
+    await page.goto('/');
+    const steps = page.getByRole('region', { name: 'How a booking works' }).getByRole('listitem');
+    await expect(steps).toHaveCount(4);
+    await expect(steps.first().getByRole('heading', { level: 3 })).toHaveText('Tell us what needs cleaning');
+    await expect(steps.last().getByRole('heading', { level: 3 })).toHaveText('Missed a spot? We come back');
+  });
+
+  test('every question opens to its answer, and the answers are marked up for search', async ({ page }) => {
+    await page.goto('/');
+    const faq = page.getByRole('region', { name: 'Questions, answered' });
+    const items = faq.locator('details');
+    await expect(items).toHaveCount(7);
+    const first = items.first();
+    await expect(first.locator('.faq__answer')).toBeHidden();
+    await first.locator('summary').click();
+    await expect(first.locator('.faq__answer')).toBeVisible();
+    await expect(first.locator('.faq__answer')).toContainText('Noida');
+    const schema = JSON.parse((await faq.locator('script[type="application/ld+json"]').textContent()) ?? '{}');
+    expect(schema['@type']).toBe('FAQPage');
+    expect(schema.mainEntity).toHaveLength(7);
+  });
+
+  test('shows no reviews section until there are real reviews', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.getByRole('heading', { name: 'What customers say' })).toHaveCount(0);
+  });
+});

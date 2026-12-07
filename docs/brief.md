@@ -64,7 +64,7 @@ All of these live in one file, `src/config/site.ts`, so they only need changing 
 ## Tone and look
 
 - **Tone:** fresh and bright: light, friendly and exact. Plain sentences, short lines, no hype, no exclamation marks.
-- **Colour and type:** navy, royal blue and yellow from the owner's logo, set in one family, Archivo (widened semi-bold headings, normal-width text). See [design.md](../design.md).
+- **Colour and type:** navy, royal blue and yellow from the owner's logo, set in one family, Satoshi (bold headings, regular text). See [design.md](../design.md).
 - **Never:** sparkle emoji, "✨ spotless", stock photos of smiling people in gloves, cartoon bubbles.
 
 ## Material

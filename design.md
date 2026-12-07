@@ -19,17 +19,17 @@ The locked system. Every Hallmark run reads this first and pages share it. Chang
   --color-navy: oklch(24% 0.11 258);  --color-navy-2: oklch(30% 0.13 257);  --color-blue: oklch(47% 0.19 256);  --color-sky: oklch(70% 0.13 245);
   --color-yellow: oklch(87% 0.17 95);  --color-on-yellow: oklch(22% 0.1 265);  --color-focus: oklch(55% 0.19 258);
   --color-royal: oklch(45% 0.17 260);  /* links and ticks only */
-  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;  --font-body: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Satoshi", ui-sans-serif, system-ui, sans-serif;  --font-body: "Satoshi", ui-sans-serif, system-ui, sans-serif;
   --radius-card: 16px;  --radius-control: 10px;  --radius-sheet: 14px;  --radius-pill: 999px;
 }
 ```
 The spacing and type scales, easings and durations live in `tokens.css`. Page rules live in `src/styles/site.css`.
 
 ## Type
-- One family, Archivo, with contrast from width and weight. Headings: 600, widened (h1 112%, section heads and names 106%), tight tracking, sentence case, no final period.
-- Body and labels: Archivo 400 at normal width, 500 for nav, buttons and labels. Sentence case, untracked.
+- One family, Satoshi (Fontshare, free for commercial use), loaded at 400, 500 and 700. Headings: 700, tight tracking (h1 -0.03em), sentence case, no final period.
+- Body and labels: Satoshi 400, 500 for nav, buttons and labels. Sentence case, untracked.
 - Top bar: navy, 76px, flush with the hero, a hairline under it and a soft shadow once the page scrolls. Logo and name (split by a hairline) on the left; Services and For businesses (its own page, `/business`) in the middle (the current page underlined in yellow); the phone number (from 1200px up) and a yellow "Book a clean" on the right. Under 896px the links and the phone number fold into a menu button; under 480px the name hides visually and the logo carries it.
-- Brand in the header: the logo (`public/brand/logo.png`, white and yellow, only ever on navy), then "S.G Shine & Shield" in Archivo 600, widened, with "Cleaning Service" in soft white under it.
+- Brand in the header: the logo (`public/brand/logo.png`, white and yellow, only ever on navy), then "S.G Shine & Shield" in Satoshi 700 with "Cleaning Service" in soft white under it.
 
 ## Controls
 - Primary: navy fill, white text, 48px, 10px radius. On navy grounds the action is yellow with navy text.

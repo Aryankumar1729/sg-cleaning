@@ -3,7 +3,7 @@
 import Icon from './Icon.astro';
 import Photo from './Photo.astro';
 import VideoSlot from './VideoSlot.astro';
-import { site, services, groups, telHref } from '../config/site';
+import { site, services, groups, reviews, telHref } from '../config/site';
 import { videos } from '../config/media';
 
 interface Props {
@@ -28,6 +28,30 @@ const groupCards = groups.map((g) => {
 });
 
 const homeVideo = videos['home-video'];
+
+// How a booking goes, in order. Every line is a fact the site already states.
+const steps = [
+  { photo: 'home', title: 'Tell us what needs cleaning', line: 'Tick it in the quote builder above, fill in the booking form, or just message us on WhatsApp.' },
+  { photo: 'sofa', title: 'Get a time and a quote', line: 'We reply with a slot and a price, with the exact scope spelled out before anyone arrives.' },
+  { photo: 'floor', title: 'The team arrives with everything', line: 'Our own machines and products, nothing borrowed. Same-day and next-day slots.' },
+  { photo: 'bathroom', title: 'Missed a spot? We come back', line: 'Tell us what we missed and we re-clean it, free.' },
+] as const;
+
+const faqs: { q: string; a: string; link?: { href: string; label: string } }[] = [
+  { q: 'Which areas do you cover?', a: `${site.areas.slice(0, -1).join(', ')} and ${site.areas.at(-1)}, in Delhi NCR.` },
+  { q: 'How soon can you come?', a: `We keep same-day and next-day slots, ${site.hours ? site.hours.charAt(0).toLowerCase() + site.hours.slice(1) : 'every day'}.` },
+  { q: 'How do you price a clean?', a: 'Send us what needs cleaning on WhatsApp, or tick it in the quote builder. We reply with a time and a quote, with the exact scope spelled out.' },
+  { q: 'Do I need to provide anything?', a: 'No. We bring our own machines and cleaning products.' },
+  { q: 'What if you miss a spot?', a: 'Tell us and we come back and re-clean it, free.' },
+  { q: 'What does pest control cover?', a: 'Cockroaches, ants, mosquitoes, bed bugs and rodents, in homes, offices, shops and kitchens. Book it on its own or after a deep clean.', link: { href: '/services#pest', label: 'See the pest control checklist' } },
+  { q: 'Do you clean offices and restaurants?', a: 'Yes: offices, shops, clinics, schools and restaurant kitchens. One-off deep cleans, or weekly and monthly visits on contract.', link: { href: '/business', label: 'Cleaning for businesses' } },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
 ---
 <section class="strengths" aria-labelledby="strengths-title">
   <div class="container">
@@ -67,6 +91,27 @@ const homeVideo = videos['home-video'];
   </div>
 </section>
 
+<section class="section steps-section" aria-labelledby="steps-title">
+  <div class="container">
+    <div class="section__head">
+      <h2 id="steps-title">How a booking works</h2>
+      <a class="textlink" href="/contact#book">Book a clean</a>
+    </div>
+    <ol class="steps">
+      {steps.map((st, n) => (
+        <li class="step">
+          <div class="step__media">
+            <Photo slot={st.photo} class="step__photo" want={st.title} sizes="(min-width: 60rem) 25vw, (min-width: 40rem) 50vw, 100vw" />
+            <span class="step__num" aria-hidden="true">{n + 1}</span>
+          </div>
+          <h3 class="step__title">{st.title}</h3>
+          <p class="step__line">{st.line}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
 {badge && (
   <section class="section who-section" aria-labelledby="who-title">
     <div class="container who">
@@ -91,6 +136,22 @@ const homeVideo = videos['home-video'];
 </section>
 )}
 
+{reviews.length > 0 && (
+  <section class="section reviews-section" aria-labelledby="reviews-title">
+    <div class="container">
+      <h2 id="reviews-title">What customers say</h2>
+      <ul class="reviews">
+        {reviews.map((r) => (
+          <li class="review">
+            <blockquote><p>{r.quote}</p></blockquote>
+            <p class="review__by">{r.name}, {r.place}{r.service && <span class="review__service">{r.service}</span>}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+
 <section class="section" aria-labelledby="where-title">
   <div class="container where">
     <div class="where__head">
@@ -102,6 +163,27 @@ const homeVideo = videos['home-video'];
     </ul>
     <p class="caption">Three areas of Delhi NCR, for now.</p>
   </div>
+</section>
+
+<section class="section faq-section" aria-labelledby="faq-title">
+  <div class="container faq">
+    <div class="faq__head">
+      <h2 id="faq-title">Questions, answered</h2>
+      <p class="lead">Anything else, ask on WhatsApp or call {site.phoneDisplay}.</p>
+    </div>
+    <div class="faq__list">
+      {faqs.map((f) => (
+        <details class="faq__item">
+          <summary>{f.q} <Icon name="chevron" size={18} class="included__chevron" /></summary>
+          <div class="faq__answer">
+            <p>{f.a}</p>
+            {f.link && <a class="textlink" href={f.link.href}>{f.link.label}</a>}
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 </section>
 
 <section class="section section--flush" aria-labelledby="close-title">
