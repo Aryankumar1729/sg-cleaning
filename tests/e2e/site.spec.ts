@@ -83,8 +83,11 @@ test('the nav reaches every page', async ({ page, isMobile }) => {
   const links = isMobile ? page.locator('footer') : nav;
   await links.getByRole('link', { name: 'Services' }).click();
   await expect(page).toHaveURL(/\/services$/);
-  await (isMobile ? page.locator('footer') : nav).getByRole('link', { name: 'Contact' }).click();
-  await expect(page).toHaveURL(/\/contact$/);
+  // "Book a clean" is the one way to the contact page from the top bar; there is no separate Contact link.
+  await expect(nav.getByRole('link', { name: 'Contact', exact: true })).toHaveCount(0);
+  await nav.getByRole('link', { name: 'Book a clean' }).click();
+  await expect(page).toHaveURL(/\/contact#book$/);
+  await expect(nav.getByRole('link', { name: 'Book a clean' })).toHaveAttribute('aria-current', 'page');
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: /S\.G Shine & Shield/ }).click();
   await expect(page).toHaveURL(/\/$/);
 });

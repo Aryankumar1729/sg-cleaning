@@ -44,9 +44,8 @@ const { title, description, current, noindex = false } = Astro.props;
         </a>
         <ul class="topbar__links">
           <li><a href="/services" aria-current={current === 'services' ? 'page' : undefined}>Services</a></li>
-          <li><a href="/contact" aria-current={current === 'contact' ? 'page' : undefined}>Contact</a></li>
         </ul>
-        <a class="btn btn--yellow btn--sm" href="/contact#book">Book a clean</a>
+        <a class="btn btn--yellow btn--sm" href="/contact#book" aria-current={current === 'contact' ? 'page' : undefined}>Book a clean</a>
       </nav>
     </header>
 
@@ -79,7 +78,6 @@ const { title, description, current, noindex = false } = Astro.props;
             <ul>
               <li><a href="/">Home</a></li>
               <li><a href="/services">Services</a></li>
-              <li><a href="/contact">Contact</a></li>
             </ul>
           </div>
           <div class="foot__col">
